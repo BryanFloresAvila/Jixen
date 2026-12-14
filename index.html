@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="css/style.css?v=3.1.116">
 <link rel="stylesheet" href="css/ui-refresh.css?v=3.1.116">
 <link rel="stylesheet" href="css/clean.css?v=3.1.116">
-<link rel="stylesheet" href="css/obsidian-dark.css?v=1">
+<link rel="stylesheet" href="css/obsidian-dark.css?v=2">
 <!-- webOS 1.0-3.5 polyfills for legacy WebKit / Chromium -->
 <script>
 if (typeof Symbol === 'undefined') {
@@ -102,10 +102,18 @@ if (!Array.prototype.findIndex) {
        design_width 1920 / design_width_in_dp 1280  ->  1dp = 1.5px
        ============================================================ -->
   <section id="screen-welcome" class="screen is-active">
-    <div class="welcome-logo"><img src="images/logo-mark.png" alt="Xuper"></div>
-    <div class="welcome-name">Xuper</div>
-    <div class="welcome-version">v3.1.123</div>
-    <div class="welcome-loading"><img id="welcome-loading-img" alt="" src="assets/original/welcome/img_welcome_loading1.png"></div>
+    <div class="welcome-stage">
+      <div class="welcome-logo"><img src="images/logo-mark.png" alt="Xuper"></div>
+      <div class="welcome-wordmark">
+        <div class="welcome-name">XUPER</div>
+        <div class="welcome-version">v3.1.123</div>
+      </div>
+      <div class="welcome-loader" role="progressbar" aria-label="Cargando aplicación">
+        <div class="welcome-loader-track"><div class="welcome-loader-bar"></div></div>
+        <div class="welcome-loader-label">Preparando catálogo y canales...</div>
+      </div>
+    </div>
+    <img id="welcome-loading-img" alt="" src="" style="display:none" aria-hidden="true">
     <div class="welcome-free">Samsung Smart TV · Sincronización automática activa</div>
   </section>
 
