@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-14T15:03:08Z",
+  "upstreamVersion": "3.1.123",
+  "source": "https://github.com/cristianco7/XUPER-HYDRA-PORT-WEBOS/releases/download/v3.1.123/com.webosflux.xuptertv.fidelity_3.1.123_all.ipk",
+  "keyHex": "db5ddfdb869cff5e1beffe1cd37fdadb4f7fdfcdde69dd5b",
+  "hosts": [
+    "edastu.udigkkrc.com",
+    "brkhzs.udigkkrc.com",
+    "mptec.dhkrxuzcy.com",
+    "ftmrmy.jdfey0cd.com",
+    "fuxok.nguvmqhpk.com",
+    "eajmnp.hcgv1dt8.com",
+    "hinumz.a878kkoyc.com",
+    "krdwvd.swcaw7qx.com",
+    "osuhk.m3x8o50te.com",
+    "oogoy.f30c96w8.com"
+  ],
+  "portalCode": "masnew",
+  "appId": "com.android.msandroid",
+  "apkVersion": "49920",
+  "apkVerHeader": "49920",
+  "spkgVer": "2024-12-06 10:43:45_33_13_",
+  "clientMetaSalt": "213f24ac-14b7-4c03-a209-383ead1b014f",
+  "sntokenSalt": "ntFT65w6itH!lHCPw7D=@qnsFC5adD28",
+  "uaCdn": "Ranger/4.9.4-17294ac0",
+  "kinoSeedUrl": "https://x.xkplugins.site/seed",
+  "kinoBearer": "UPdTgzYTsjit9K1MvT_KbCMnXOLOXeeWn3fYzluESfY",
+  "rootCodes": {
+    "featured": "masnew_featured",
+    "movies": "masnew_movies",
+    "series": "masnew_series",
+    "anime": "masnew_anime",
+    "kids": "masnew_kids",
+    "free": "masnew_free"
+  },
+  "seedUrls": [
+    "https://raw.githubusercontent.com/BryanFloresAvila/xuper-tizen-tv/main/seeds.json",
+    "https://cdn.jsdelivr.net/gh/BryanFloresAvila/xuper-tizen-tv@main/seeds.json",
+    "https://raw.githubusercontent.com/cristianco7/XUPER-HYDRA-PORT-WEBOS/seeds/seeds.json"
+  ]
+}

@@ -1,0 +1,70 @@
+name: auto-sync
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync upstream seeds and protocol config
+        id: sync
+        run: python3 scripts/sync_upstream.py --write-github-output
+
+      - name: Build unsigned WGT package
+        run: python3 scripts/build_wgt.py --out XuperMH-unsigned.wgt --update-manifests
+
+      - name: Commit and push updated catalog/protocol files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add remote-config.json seeds.json service/seeds-fallback.json version.json manifest.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(sync): update seeds and protocol config (v${{ steps.sync.outputs.version }})"
+            git push
+          else
+            echo "No tracked changes to commit."
+          fi
+
+      - name: Check if release exists
+        id: relcheck
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "v${{ steps.sync.outputs.version }}" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish or update WGT GitHub Release
+        if: github.event_name == 'workflow_dispatch' || steps.sync.outputs.new_release == 'true' || steps.relcheck.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v${{ steps.sync.outputs.version }}"
+          if [ "${{ steps.relcheck.outputs.exists }}" = "true" ]; then
+            gh release upload "$TAG" XuperMH-unsigned.wgt --clobber
+          else
+            gh release create "$TAG" XuperMH-unsigned.wgt \
+              --title "XuperMH Tizen $TAG" \
+              --notes "Paquete WGT compilado automáticamente desde $TAG con soporte de configuración remota y semillas actualizadas."
+          fi
