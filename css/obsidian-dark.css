@@ -712,6 +712,14 @@ html body #app #catalog-feedback .catalog-feedback-mark {
   background: transparent !important;
 }
 
+html body #app #catalog-feedback .catalog-feedback-mark.is-error,
+html body #app #catalog-feedback .catalog-feedback-mark.is-empty {
+  -webkit-animation: none !important;
+  animation: none !important;
+  -webkit-transform: none !important;
+  transform: none !important;
+}
+
 html body #app #catalog-feedback .catalog-feedback-mark.is-error {
   border: 1px solid rgba(229, 9, 20, 0.45) !important;
   background: rgba(229, 9, 20, 0.16) !important;
@@ -1343,6 +1351,13 @@ html body #app .settings-item:hover .settings-icon svg {
   color: var(--ds-focus-fg) !important;
   stroke: var(--ds-focus-fg) !important;
   fill: none !important;
+}
+
+html body #app .account-avatar {
+  background: var(--ds-surface-2) !important;
+  border: 1px solid var(--ds-border-strong) !important;
+  box-shadow: none !important;
+  color: var(--ds-fg-primary) !important;
 }
 
 html body #app .account-metric-card,
