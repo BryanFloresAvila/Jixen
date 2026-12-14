@@ -497,16 +497,37 @@ if (!Array.prototype.findIndex) {
 </div>
 <!-- Tizen compatibility bridge (PalmSystem + webOS.service.request + remote keys) -->
 <script>
-window.PalmSystem = window.PalmSystem || {
-  identifier: "XuperMHTV1.XuperMH 1",
-  country: '{"country":"PE","smartServiceCountry":"PE"}',
-  timeZone: "America/Lima",
-  deviceInfo: '{"modelName":"QN65Q7FAAGXPE","platformVersion":"9.0","screenWidth":1920,"screenHeight":1080}',
-  isKeyboardVisible: false,
-  platformBack: function () {
-    try { if (window.tizen && tizen.application) tizen.application.getCurrentApplication().exit(); } catch (e) {}
-  }
-};
+(function () {
+  if (window.PalmSystem) return;
+  var model = "Samsung Tizen TV";
+  var ver = "9.0";
+  var tz = "America/Lima";
+  try {
+    if (window.webapis && webapis.productinfo && typeof webapis.productinfo.getModel === "function") {
+      model = webapis.productinfo.getModel() || model;
+    }
+  } catch (e) {}
+  try {
+    if (window.tizen && tizen.systeminfo && typeof tizen.systeminfo.getCapability === "function") {
+      ver = String(tizen.systeminfo.getCapability("http://tizen.org/feature/platform.version") || ver);
+    }
+  } catch (e) {}
+  try {
+    if (window.Intl && Intl.DateTimeFormat) {
+      tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz;
+    }
+  } catch (e) {}
+  window.PalmSystem = {
+    identifier: "XuperMHTV1.XuperMH 1",
+    country: '{"country":"PE","smartServiceCountry":"PE"}',
+    timeZone: tz,
+    deviceInfo: JSON.stringify({ modelName: model, platformVersion: ver, screenWidth: 1920, screenHeight: 1080 }),
+    isKeyboardVisible: false,
+    platformBack: function () {
+      try { if (window.tizen && tizen.application) tizen.application.getCurrentApplication().exit(); } catch (e) {}
+    }
+  };
+})();
 </script>
 <script type="module">import { Service } from 'wrt:service'; window.__tizenWrtService = Service;</script>
 <script src="js/webOSTV.js"></script>

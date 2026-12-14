@@ -191,11 +191,23 @@
     }
 
     if (serviceName === "com.webos.service.tv.systemproperty") {
+      var detectedModel = "Samsung Tizen TV";
+      var detectedVer = "9.0";
+      try {
+        if (window.webapis && webapis.productinfo && typeof webapis.productinfo.getModel === "function") {
+          detectedModel = webapis.productinfo.getModel() || detectedModel;
+        }
+      } catch (e) {}
+      try {
+        if (window.tizen && tizen.systeminfo && typeof tizen.systeminfo.getCapability === "function") {
+          detectedVer = String(tizen.systeminfo.getCapability("http://tizen.org/feature/platform.version") || detectedVer);
+        }
+      } catch (e) {}
       var sysRes = {
         returnValue: true,
-        modelName: "QN65Q7FAAGXPE",
-        firmwareVersion: "Tizen 9.0",
-        sdkVersion: "9.0",
+        modelName: detectedModel,
+        firmwareVersion: "Tizen " + detectedVer,
+        sdkVersion: detectedVer,
         UHD: "true"
       };
       setTimeout(function () {
