@@ -1,0 +1,544 @@
+/* =============================================================================
+   Xuper — Obsidian Cinema Dark Theme (loaded last)
+   True OLED matte dark (#08090C) + carbon glass (#12141A) + pure white focus
+   ============================================================================= */
+
+:root {
+  --obs-bg: #08090c;
+  --obs-rail: #0e1015;
+  --obs-surface: #12141a;
+  --obs-elevated: #191c24;
+  --obs-border: rgba(255, 255, 255, 0.085);
+  --obs-border-strong: rgba(255, 255, 255, 0.18);
+  --obs-text: #f5f6f8;
+  --obs-muted: #8e95a5;
+  --obs-focus-bg: #ffffff;
+  --obs-focus-fg: #08090c;
+  --obs-live: #e50914;
+  --obs-ok: #22c55e;
+}
+
+html,
+body,
+#app,
+.screen,
+#screen-home,
+#screen-detail,
+#screen-search,
+#screen-section,
+#screen-settings,
+.settings-right,
+.account-panel,
+.history-panel,
+.addons-panel {
+  background-color: var(--obs-bg) !important;
+  color: var(--obs-text);
+}
+
+/* --- Welcome Splash ------------------------------------------------------- */
+#screen-welcome {
+  background: radial-gradient(circle at 50% 42%, #131722 0%, #08090c 68%) !important;
+}
+.welcome-name {
+  color: var(--obs-text) !important;
+  letter-spacing: 0.5px;
+}
+.welcome-version,
+.welcome-free {
+  color: var(--obs-muted) !important;
+}
+
+/* --- Left Collapsible Sidebar (#home-tabs) -------------------------------- */
+.home-sidebar-bg {
+  background: linear-gradient(to right, rgba(8, 9, 12, 0.98) 0%, rgba(8, 9, 12, 0.92) 48%, rgba(8, 9, 12, 0) 100%) !important;
+}
+.home-tabs {
+  background: rgba(14, 16, 21, 0.96) !important;
+  border-right: 1px solid var(--obs-border);
+}
+.tabs-word {
+  color: var(--obs-text) !important;
+  letter-spacing: 2px;
+}
+.tabs-tag {
+  color: var(--obs-muted) !important;
+}
+.tabs-group {
+  color: #6b7280 !important;
+  letter-spacing: 1.8px;
+}
+.tab-item {
+  background: rgba(255, 255, 255, 0.03) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05) !important;
+  border-radius: 14px !important;
+}
+.tab-item .tab-pill {
+  background: var(--obs-focus-bg) !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+}
+.tab-item .tab-icon,
+.tab-item .tab-title {
+  color: var(--obs-muted) !important;
+}
+.tab-item.is-selected {
+  background: rgba(255, 255, 255, 0.11) !important;
+  box-shadow: inset 0 0 0 1px var(--obs-border-strong) !important;
+}
+.tab-item.is-selected .tab-icon,
+.tab-item.is-selected .tab-title {
+  color: var(--obs-text) !important;
+}
+.tab-item.is-focused {
+  background: var(--obs-focus-bg) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65) !important;
+}
+.tab-item.is-focused .tab-icon,
+.tab-item.is-focused .tab-title {
+  color: var(--obs-focus-fg) !important;
+  font-weight: 700;
+}
+
+/* --- Top-Right Utility Pill (#home-notify) -------------------------------- */
+#home-notify {
+  background: rgba(14, 16, 21, 0.86) !important;
+  border: 1px solid var(--obs-border) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+}
+#home-notify .notify-item {
+  border-radius: 999px !important;
+  color: var(--obs-muted) !important;
+}
+#home-notify .notify-item.is-focused {
+  background: var(--obs-focus-bg) !important;
+  color: var(--obs-focus-fg) !important;
+  box-shadow: 0 0 0 2px #ffffff !important;
+}
+.notify-wifi,
+.notify-time {
+  color: var(--obs-text) !important;
+}
+
+/* --- VOD Home Hero, Section Headings & Posters ---------------------------- */
+.kids-subtitle::before {
+  background: #ffffff !important;
+}
+.poster,
+.poster .p-img {
+  border-radius: 14px !important;
+  background-color: var(--obs-surface) !important;
+}
+.poster {
+  box-shadow: inset 0 0 0 1px var(--obs-border);
+}
+.poster.is-focused {
+  border: 3px solid var(--obs-focus-bg) !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.9) !important;
+}
+.poster .p-title {
+  color: var(--obs-text) !important;
+  background: linear-gradient(to bottom, rgba(8, 9, 12, 0), rgba(8, 9, 12, 0.92)) !important;
+}
+.catalog-pager-btn {
+  background: var(--obs-surface) !important;
+  border: 1px solid var(--obs-border) !important;
+  color: var(--obs-text) !important;
+}
+.catalog-pager-btn.is-focused {
+  background: var(--obs-focus-bg) !important;
+  color: var(--obs-focus-fg) !important;
+  box-shadow: 0 0 0 2px #ffffff !important;
+}
+
+/* --- Live TV Tab Layout --------------------------------------------------- */
+.live-list {
+  background: rgba(14, 16, 21, 0.72);
+  border-radius: 16px;
+}
+.live-row {
+  background: var(--obs-surface) !important;
+  border: 1px solid var(--obs-border) !important;
+  border-radius: 14px !important;
+}
+.live-row .row-name {
+  color: var(--obs-text) !important;
+}
+.live-row.is-current {
+  background: var(--obs-elevated) !important;
+  border-color: var(--obs-border-strong) !important;
+}
+.live-row.is-focused {
+  background: var(--obs-focus-bg) !important;
+  border-color: var(--obs-focus-bg) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75) !important;
+}
+.live-row.is-focused .row-name,
+.live-row.is-focused .row-num,
+.live-row.is-focused .row-sub {
+  color: var(--obs-focus-fg) !important;
+  font-weight: 700;
+}
+.live-main {
+  background: var(--obs-surface) !important;
+  border: 1px solid var(--obs-border) !important;
+  border-radius: 18px !important;
+}
+.live-info {
+  background: rgba(14, 16, 21, 0.92) !important;
+  border-top: 1px solid var(--obs-border);
+}
+.live-info .live-fullscreen {
+  background: var(--obs-elevated) !important;
+  color: var(--obs-text) !important;
+  border: 1px solid var(--obs-border-strong) !important;
+  border-radius: 999px !important;
+}
+.live-info .live-fullscreen.is-focused {
+  background: var(--obs-focus-bg) !important;
+  color: var(--obs-focus-fg) !important;
+}
+
+/* --- Detail Screen (#screen-detail) --------------------------------------- */
+.detail-row .val.is-focused,
+.chip.is-focused,
+.detail-btn.is-focused,
+.detail-episode.is-playing,
+.detail-episode.is-focused,
+.detail-season.is-focused,
+.detail-range.is-focused,
+.season-popup-item.is-focused {
+  background: var(--obs-focus-bg) !important;
+  border-color: var(--obs-focus-bg) !important;
+  color: var(--obs-focus-fg) !important;
+  font-weight: 700;
+}
+.detail-btn {
+  background: var(--obs-elevated) !important;
+  border: 1px solid var(--obs-border-strong) !important;
+  color: var(--obs-text) !important;
+  border-radius: 999px !important;
+}
+.detail-btn.is-selected {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+}
+.detail-more,
+.season-popup-item.is-selected .season-item-text {
+  color: var(--obs-text) !important;
+  background-color: var(--obs-bg) !important;
+}
+.detail-player.is-focused::after {
+  border-color: var(--obs-focus-bg) !important;
+  box-shadow: 0 0 0 3px #ffffff !important;
+}
+
+/* --- Search Screen (#screen-search) --------------------------------------- */
+.kb-key,
+.kb-action,
+.kb-feedback,
+.search-sug-chip {
+  background: var(--obs-surface) !important;
+  border: 1px solid var(--obs-border) !important;
+  color: var(--obs-text) !important;
+  border-radius: 12px !important;
+}
+.kb-key.is-focused,
+.kb-key.space.is-focused,
+.kb-action.is-focused,
+.kb-action.go.is-focused,
+.kb-feedback.is-focused,
+.search-sug-chip.is-focused {
+  background-color: var(--obs-focus-bg) !important;
+  border-color: var(--obs-focus-bg) !important;
+  color: var(--obs-focus-fg) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7) !important;
+}
+
+/* --- Settings Shell (#screen-settings) ------------------------------------ */
+.settings-menu {
+  background: #0c0e13 !important;
+  border-right: 1px solid var(--obs-border);
+}
+.settings-group {
+  color: #6b7280 !important;
+}
+.settings-item {
+  color: var(--obs-muted) !important;
+  border-radius: 14px !important;
+}
+.settings-item.is-selected {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: var(--obs-text) !important;
+  box-shadow: inset 0 0 0 1px var(--obs-border) !important;
+}
+.settings-item.is-focused {
+  background: var(--obs-focus-bg) !important;
+  color: var(--obs-focus-fg) !important;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.75) !important;
+}
+.settings-item.is-focused .settings-desc {
+  color: #3f4654 !important;
+}
+.settings-panel .sp-hr {
+  background: var(--obs-border) !important;
+}
+.account-metric-card,
+.account-card,
+.pb-row,
+.dg-note,
+.sp-about-update-box {
+  background: var(--obs-surface) !important;
+  border: 1px solid var(--obs-border) !important;
+  border-radius: 16px !important;
+}
+.dg-note {
+  border-left: 3px solid #ffffff !important;
+}
+.account-badge.badge-vip {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+}
+.account-badge.badge-free {
+  background: rgba(34, 197, 94, 0.14) !important;
+  color: #4ade80 !important;
+  border: 1px solid rgba(34, 197, 94, 0.35) !important;
+}
+.account-badge.badge-device {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #cbd5e1 !important;
+  border: 1px solid var(--obs-border) !important;
+}
+.account-action-btn,
+.pb-opt,
+.sp-switch,
+.cr-btn,
+.pl-box,
+.dg-btn,
+.sp-about-update-btn,
+.account-history-btn {
+  background: var(--obs-elevated) !important;
+  border: 1px solid var(--obs-border-strong) !important;
+  color: var(--obs-text) !important;
+  border-radius: 12px !important;
+}
+.account-action-btn.is-focused,
+.pb-opt.is-focused,
+.sp-switch.is-focused,
+.cr-head .sw.is-focused,
+.cr-btn.is-focused,
+.pl-box.is-focused,
+.dg-btn.is-focused,
+.sp-about-update-btn.is-focused,
+.account-history-btn.is-focused {
+  background: var(--obs-focus-bg) !important;
+  border-color: var(--obs-focus-bg) !important;
+  color: var(--obs-focus-fg) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7) !important;
+  outline: none !important;
+}
+.pb-opt.is-selected,
+.subs-pill.is-checked {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  color: #ffffff !important;
+}
+.cr-warn,
+.pl-note {
+  color: #fca5a5 !important;
+}
+
+/* --- Intuitive History & Favorites (Mi lista) ----------------------------- */
+.history-panel {
+  background: var(--obs-bg) !important;
+}
+.history-tabs {
+  left: 40px !important;
+  top: 40px !important;
+  height: 60px !important;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--obs-surface);
+  border: 1px solid var(--obs-border);
+}
+.history-tab {
+  height: 48px !important;
+  margin-right: 8px !important;
+  padding: 0 28px !important;
+  border-radius: 999px !important;
+  border-bottom: none !important;
+  font-size: 24px !important;
+  line-height: 48px !important;
+  color: var(--obs-muted) !important;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+.history-tab:last-child {
+  margin-right: 0 !important;
+}
+.history-tab.is-selected {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: var(--obs-text) !important;
+  font-weight: 700;
+}
+.history-tab.is-focused {
+  background: var(--obs-focus-bg) !important;
+  color: var(--obs-focus-fg) !important;
+  font-weight: 700;
+}
+.history-rule {
+  left: 40px !important;
+  right: 40px !important;
+  top: 124px !important;
+  background: var(--obs-border) !important;
+}
+.history-total {
+  left: 40px !important;
+  top: 146px !important;
+  color: var(--obs-muted) !important;
+  font-size: 22px !important;
+}
+.history-total span {
+  color: var(--obs-text) !important;
+  font-weight: 700;
+}
+.history-grid {
+  top: 204px !important;
+  overflow-y: auto !important;
+  padding-top: 10px;
+}
+.history-card {
+  background: var(--obs-surface);
+  border: 1px solid var(--obs-border);
+  border-radius: 14px !important;
+  overflow: hidden;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+}
+.history-poster {
+  border-radius: 12px 12px 0 0;
+  background: #161922 !important;
+}
+.history-progress {
+  background: linear-gradient(to top, rgba(8, 9, 12, 0.94), rgba(8, 9, 12, 0.55)) !important;
+  color: #f5f6f8 !important;
+  font-size: 18px !important;
+  font-weight: 600;
+}
+.history-card-title {
+  padding: 12px 12px 0 !important;
+  font-size: 23px !important;
+  color: var(--obs-text) !important;
+}
+.history-card.is-focused {
+  transform: scale(1.04) !important;
+  background: var(--obs-focus-bg) !important;
+  border-color: var(--obs-focus-bg) !important;
+  outline: 3px solid #ffffff !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.88) !important;
+}
+.history-card.is-focused .history-card-title {
+  color: var(--obs-focus-fg) !important;
+  font-weight: 700;
+}
+.history-grid-empty {
+  margin-top: 28px;
+  padding: 36px 42px;
+  border-radius: 18px;
+  background: var(--obs-surface);
+  border: 1px solid var(--obs-border);
+  color: var(--obs-muted) !important;
+  font-size: 26px !important;
+  line-height: 36px;
+}
+
+/* --- Addons & URL Keyboard Modals (#dialog-addons, #dialog-url-kb) -------- */
+.dialog-addons-overlay,
+.dialog-url-kb-overlay {
+  background: rgba(4, 5, 8, 0.88) !important;
+}
+.dialog-addons-box,
+.dialog-url-kb-box {
+  background: #0e1015 !important;
+  border: 1px solid var(--obs-border-strong) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.95) !important;
+}
+.da-preset-item,
+.da-installed-item,
+.da-custom-box,
+.url-kb-input-wrap {
+  background: var(--obs-surface) !important;
+  border: 1px solid var(--obs-border) !important;
+  border-radius: 14px !important;
+}
+.da-preset-btn.is-installed {
+  background: rgba(34, 197, 94, 0.16) !important;
+  border: 1px solid rgba(34, 197, 94, 0.4) !important;
+  color: #4ade80 !important;
+}
+.da-preset-btn,
+.da-btn,
+.da-exit-btn,
+.url-kb-act-btn,
+.url-kb-key {
+  background: var(--obs-elevated) !important;
+  border: 1px solid var(--obs-border-strong) !important;
+  color: var(--obs-text) !important;
+  border-radius: 12px !important;
+}
+.da-preset-btn.is-focused,
+.da-btn.is-focused,
+.da-exit-btn.is-focused,
+.url-kb-act-btn.is-focused,
+.url-kb-key.is-focused {
+  background: var(--obs-focus-bg) !important;
+  border-color: var(--obs-focus-bg) !important;
+  color: var(--obs-focus-fg) !important;
+  outline: none !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.75) !important;
+}
+
+/* --- Fullscreen Player HUD & Subtitles/Audio Dialog ----------------------- */
+.player-infobar,
+.player-vod-infobar,
+.player-channels,
+.player-playsetting-view,
+.dialog-playsettings-box {
+  background: rgba(14, 16, 21, 0.94) !important;
+  border-color: var(--obs-border-strong) !important;
+}
+.pi-seek .bar,
+.vod-seek-progress {
+  background: var(--obs-live) !important;
+}
+.pi-badge,
+.live-badge {
+  background: var(--obs-live) !important;
+  color: #ffffff !important;
+}
+.pc-cat-pill,
+.psv-btn,
+.dps-btn,
+.dps-exit-btn,
+.pcat-tile {
+  background: var(--obs-elevated) !important;
+  border: 1px solid var(--obs-border) !important;
+  color: var(--obs-text) !important;
+  border-radius: 12px !important;
+}
+.pc-cat-pill.is-selected,
+.pcat-tile.is-selected {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+}
+.pc-row.is-focused,
+.pc-cat-pill.is-focused,
+.psv-btn.is-focused,
+.psv-ep-btn.is-focused,
+.dps-btn.is-focused,
+.dps-exit-btn.is-focused,
+.pcat-tile.is-focused {
+  background: var(--obs-focus-bg) !important;
+  border-color: var(--obs-focus-bg) !important;
+  color: var(--obs-focus-fg) !important;
+}
