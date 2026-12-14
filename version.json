@@ -6,6 +6,6 @@
   "appId": "XuperMHTV1.XuperMH",
   "updatedAt": "2026-12-14T15:03:08Z",
   "wgtUrl": "https://github.com/BryanFloresAvila/xuper-tizen-tv/releases/download/v3.1.123/XuperMH-unsigned.wgt",
-  "wgtSha256": "818885bb33b051b373b0de82c63a24d349ea65662d81017a1ad00aa411773a93",
+  "wgtSha256": "2d29eb5a3af0d0d617230fc3f18bf990232da565b15cc419caf0e0e7a56a9b37",
   "changelog": "v3.1.123: Modo Fluido deja de interrumpirse solo. En varias TVs los contadores del decodificador informan 0 cuadros aunque la imagen se vea perfecta; con Modo Fluido elegido a mano, la v3.1.122 hacia un reintento automatico de contenedor que cortaba una reproduccion sana y la dejaba en 'Conectando' con readyState 0. Ahora, si el modo lo eligio el espectador, esos contadores no disparan ninguna recarga: la reproduccion sigue sin interrupciones. La red de seguridad de arranque (15 s) se mantiene. Ademas la telemetria muestra el contenedor real del relay (MPEG-TS o fMP4) en lugar de una etiqueta fija, y el diagnostico informa la version de webOS detectada y el contenedor previsto. Incluye v3.1.122, 3.1.121, 3.1.120, 3.1.118 y 3.1.117."
 }

@@ -6,7 +6,7 @@
   "upstreamVersion": "3.1.123",
   "updatedAt": "2026-12-14T15:03:08Z",
   "downloadUrl": "https://github.com/BryanFloresAvila/xuper-tizen-tv/releases/download/v3.1.123/XuperMH-unsigned.wgt",
-  "sha256": "818885bb33b051b373b0de82c63a24d349ea65662d81017a1ad00aa411773a93",
+  "sha256": "2d29eb5a3af0d0d617230fc3f18bf990232da565b15cc419caf0e0e7a56a9b37",
   "remoteConfigUrl": "https://raw.githubusercontent.com/BryanFloresAvila/xuper-tizen-tv/main/remote-config.json",
   "seedsUrl": "https://raw.githubusercontent.com/BryanFloresAvila/xuper-tizen-tv/main/seeds.json"
 }
