@@ -54,7 +54,7 @@ body,
 }
 .home-tabs {
   background: rgba(14, 16, 21, 0.96) !important;
-  border-right: 1px solid var(--obs-border);
+  border-bottom: 1px solid var(--obs-border);
 }
 .tabs-word {
   color: var(--obs-text) !important;
@@ -149,6 +149,24 @@ body,
   background: var(--obs-focus-bg) !important;
   color: var(--obs-focus-fg) !important;
   box-shadow: 0 0 0 2px #ffffff !important;
+}
+#catalog-feedback {
+  background: rgba(18, 20, 26, 0.96) !important;
+  border: 1px solid var(--obs-border-strong) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.85) !important;
+}
+.catalog-feedback-retry {
+  background: var(--obs-elevated) !important;
+  border: 1px solid var(--obs-border-strong) !important;
+  color: var(--obs-text) !important;
+  border-radius: 999px !important;
+}
+.catalog-feedback-retry.is-focused {
+  background: var(--obs-focus-bg) !important;
+  border-color: var(--obs-focus-bg) !important;
+  color: var(--obs-focus-fg) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75) !important;
 }
 
 /* --- Live TV Tab Layout --------------------------------------------------- */
