@@ -145,6 +145,10 @@
     currentDurSec = 0;
     paused = false;
 
+    // Critical on Tizen: <object type="application/avplayer"> must be display:block
+    // and laid out BEFORE avplay.open() / prepareAsync(), otherwise prepareAsync stalls.
+    setHtmlPlane(true);
+
     try {
       av.open(currentUrl);
     } catch (e) {
@@ -161,12 +165,6 @@
     } catch (e) {
       console.warn("[avplay] setDisplayRect note:", e && e.message);
     }
-
-    try {
-      if (currentMode === "live" && av.setStreamingProperty) {
-        av.setStreamingProperty("ADAPTIVE_INFO", "FIXED_MAX_RESOLUTION=1920X1080");
-      }
-    } catch (e) {}
 
     var settled = false;
     function fallbackNow(reason) {
@@ -232,7 +230,6 @@
           settled = true;
           clearTimers();
           active = true;
-          setHtmlPlane(true);
 
           try {
             var durMs = Number(av.getDuration()) || 0;
