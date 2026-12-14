@@ -35,7 +35,7 @@
       var v = localStorage.getItem(ENGINE_KEY);
       if (v === "html5" || v === "avplay") return v;
     } catch (e) {}
-    return isSupported() ? "avplay" : "html5";
+    return "html5";
   }
 
   function setMode(mode) {
@@ -218,10 +218,10 @@
 
     prepareTimer = setTimeout(function () {
       if (!settled && seq === mySeq) {
-        console.warn("[avplay] prepareAsync timeout (6.5s) -> falling back to HTML5");
+        console.warn("[avplay] prepareAsync timeout (3.5s) -> falling back to HTML5");
         fallbackNow("prepare_timeout");
       }
-    }, 6500);
+    }, 3500);
 
     try {
       av.prepareAsync(
