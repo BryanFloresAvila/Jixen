@@ -1849,19 +1849,26 @@ html.is-live-seamless-fs #app #screen-home .home-page.is-current {
   transform: none !important;
 }
 
-html.is-live-seamless-fs #app #home-tabs,
-html.is-live-seamless-fs #app #home-notify,
-html.is-live-seamless-fs #app #catalog-feedback,
-html.is-live-seamless-fs #app .home-sidebar-bg,
-html.is-live-seamless-fs #app .live-list,
-html.is-live-seamless-fs #app .live-fast,
-html.is-live-seamless-fs #app .live-info,
-html.is-live-seamless-fs #app .live-arrow-up,
-html.is-live-seamless-fs #app .live-arrow-down,
-html.is-live-seamless-fs #app .live-frame,
-html.is-live-seamless-fs #app .live-logo,
-html.is-live-seamless-fs #app .live-preview-status {
+html.is-live-seamless-fs body #app #home-tabs,
+html.is-live-seamless-fs body #app #home-tabs.is-collapsed,
+html.is-live-seamless-fs body #app #home-tabs.is-expanded,
+html.is-live-seamless-fs body #app #home-notify,
+html.is-live-seamless-fs body #app #catalog-feedback,
+html.is-live-seamless-fs body #app .home-sidebar-bg,
+html.is-live-seamless-fs body #app #screen-home > *:not(.home-page),
+html.is-live-seamless-fs body #app #screen-home .home-page:not(.is-current),
+html.is-live-seamless-fs body #app .live-list,
+html.is-live-seamless-fs body #app .live-fast,
+html.is-live-seamless-fs body #app .live-info,
+html.is-live-seamless-fs body #app .live-arrow-up,
+html.is-live-seamless-fs body #app .live-arrow-down,
+html.is-live-seamless-fs body #app .live-frame,
+html.is-live-seamless-fs body #app .live-logo,
+html.is-live-seamless-fs body #app .live-preview-status {
   display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 
 html.is-live-seamless-fs #app .live-main {
