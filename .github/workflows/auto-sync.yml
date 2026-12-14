@@ -29,22 +29,31 @@ jobs:
         id: sync
         run: python3 scripts/sync_upstream.py --write-github-output
 
-      - name: Validate JS syntax
+      - name: Build Rust WebAssembly Core (wasm32)
+        run: |
+          rustup target add wasm32-unknown-unknown
+          cargo build --manifest-path rust/xuper-core/Cargo.toml --target wasm32-unknown-unknown --release
+          mkdir -p service/wasm
+          cp rust/xuper-core/target/wasm32-unknown-unknown/release/xuper_core.wasm service/wasm/xuper_core.wasm
+          ls -lh service/wasm/xuper_core.wasm
+
+      - name: Validate JS syntax & Rust WASM parity/benchmarks
         run: |
           for f in service/*.js service/node_modules/webos-service/*.js js/*.js config/*.js; do
             node --check "$f"
           done
+          node scripts/test_wasm_and_service.js
 
       - name: Build unsigned WGT package
         run: python3 scripts/build_wgt.py --out XuperMH-unsigned.wgt --update-manifests
 
-      - name: Commit and push updated catalog/protocol files
+      - name: Commit and push updated catalog/protocol/wasm files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add remote-config.json seeds.json service/seeds-fallback.json version.json manifest.json
+          git add remote-config.json seeds.json service/seeds-fallback.json version.json manifest.json service/wasm/xuper_core.wasm
           if ! git diff --cached --quiet; then
-            git commit -m "chore(sync): update seeds and protocol config (v${{ steps.sync.outputs.version }})"
+            git commit -m "chore(sync): update seeds, protocol config & rust wasm (v${{ steps.sync.outputs.version }})"
             git push
           else
             echo "No tracked changes to commit."

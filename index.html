@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="css/style.css?v=3.1.116">
 <link rel="stylesheet" href="css/ui-refresh.css?v=3.1.116">
 <link rel="stylesheet" href="css/clean.css?v=3.1.116">
-<link rel="stylesheet" href="css/obsidian-dark.css?v=2">
+<link rel="stylesheet" href="css/obsidian-dark.css?v=3">
 <!-- webOS 1.0-3.5 polyfills for legacy WebKit / Chromium -->
 <script>
 if (typeof Symbol === 'undefined') {
@@ -187,6 +187,7 @@ if (!Array.prototype.findIndex) {
   <section id="screen-player" class="screen">
     <div class="player-stage" id="player-stage">
       <div class="player-frame"></div>
+      <object id="av-player" type="application/avplayer" class="avplay-object"></object>
       <!-- Starfish honours preload="none" very aggressively: it starts VOD
            with almost no decoded reserve, which makes a local authenticated
            proxy look like it is stuttering.  Keep a normal media buffer. -->
@@ -491,12 +492,13 @@ if (!Array.prototype.findIndex) {
 <script src="js/tizen-shim.js"></script>
 <!-- Real Magis portal catalog snapshot (anonymous session, generated at
      build time). Provides an instant first paint with the real catalog. -->
-<script src="data/portal.js"></script>
+<script src="data/portal.js" defer></script>
 <!-- Bundled sample catalog (open movies). Replace it or point
      config/api.js at an authorized backend to load your own VOD catalog. -->
-<script src="data/catalog.js"></script>
+<script src="data/catalog.js" defer></script>
 <!-- Local, authorized VOD endpoint configuration.  Keep this file before app.js. -->
-<script src="config/api.js"></script>
-<script src="js/app.js?v=3.1.116"></script>
+<script src="config/api.js" defer></script>
+<script src="js/avplay-engine.js" defer></script>
+<script src="js/app.js?v=3.1.123" defer></script>
 </body>
 </html>

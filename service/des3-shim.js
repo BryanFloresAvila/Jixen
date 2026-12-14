@@ -1,6 +1,16 @@
 "use strict";
 
 var crypto = require("crypto");
+var _wasmBridge = null;
+function getWasm() {
+  if (_wasmBridge !== null) return _wasmBridge || null;
+  try {
+    _wasmBridge = require("./wasm-bridge");
+  } catch (e) {
+    _wasmBridge = false;
+  }
+  return _wasmBridge || null;
+}
 
 // Standard FIPS 46-3 DES tables (bit positions 1-based)
 var IP = [
@@ -205,19 +215,27 @@ function createDes3Ecb(keyBuf, isDecrypt) {
     update: function (data, inputEnc, outputEnc) {
       var chunk = Buffer.isBuffer(data) ? data : Buffer.from(String(data), inputEnc || "utf8");
       pending = Buffer.concat([pending, chunk]);
-      var out = [];
-      if (!isDecrypt) {
-        while (pending.length >= 8) {
-          out.push(runBlock(pending.slice(0, 8)));
-          pending = pending.slice(8);
+      var usable = isDecrypt
+        ? (pending.length > 8 ? pending.length - (((pending.length - 1) % 8) + 1) : 0)
+        : (pending.length - (pending.length % 8));
+      var res;
+      if (usable > 0) {
+        var batch = pending.slice(0, usable);
+        pending = pending.slice(usable);
+        var wb = getWasm();
+        var wOut = wb && wb.ready ? wb.des3EcbBlocks(k, batch, isDecrypt) : null;
+        if (wOut) {
+          res = wOut;
+        } else {
+          var out = [];
+          for (var off = 0; off < batch.length; off += 8) {
+            out.push(runBlock(batch.slice(off, off + 8)));
+          }
+          res = Buffer.concat(out);
         }
       } else {
-        while (pending.length > 8) {
-          out.push(runBlock(pending.slice(0, 8)));
-          pending = pending.slice(8);
-        }
+        res = Buffer.alloc(0);
       }
-      var res = Buffer.concat(out);
       return outputEnc ? res.toString(outputEnc) : res;
     },
     final: function (outputEnc) {

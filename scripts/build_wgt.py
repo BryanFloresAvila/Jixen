@@ -7,7 +7,7 @@ import json
 import os
 import zipfile
 
-EXCLUDE_TOP_DIRS = {".git", ".github", "scripts", "__pycache__"}
+EXCLUDE_TOP_DIRS = {".git", ".github", "scripts", "rust", "__pycache__"}
 EXCLUDE_ROOT_FILES = {
     "README.md",
     ".gitignore",

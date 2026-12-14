@@ -13,6 +13,9 @@ try {
   var probe = path.join(dataDir, ".probe");
   fs.writeFileSync(probe, "1");
   fs.unlinkSync(probe);
+  if (!process.env.XUPER_DATA_DIR) {
+    process.env.XUPER_DATA_DIR = dataDir;
+  }
   if (!process.env.XUPER_DEVICE_FILE) {
     process.env.XUPER_DEVICE_FILE = path.join(dataDir, "xuper-device.json");
   }

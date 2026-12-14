@@ -1713,3 +1713,105 @@ html body #app .dps-switch.is-on {
   background: #ffffff !important;
   border-color: #ffffff !important;
 }
+
+/* =============================================================================
+   16. GPU PERFORMANCE, CSS CONTAINMENT & HARDWARE AVPLAY PLANE
+   - Zero backdrop-filter blur readbacks on ARMv7 GPU
+   - Zero transition:all layout thrashing on D-Pad navigation
+   - Strict layout/paint containment for 60fps scrolling & focus transitions
+   ============================================================================= */
+html body #app *,
+html body #app *::before,
+html body #app *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html body #app .live-row,
+html body #app .pc-row,
+html body #app .poster,
+html body #app .bento,
+html body #app .history-card,
+html body #app .settings-item,
+html body #app .detail-episode,
+html body #app .detail-btn,
+html body #app .detail-season-btn,
+html body #app .detail-range,
+html body #app .tab-item,
+html body #app .notify-item,
+html body #app .fast-btn,
+html body #app .live-fullscreen,
+html body #app .kb-key,
+html body #app .kb-action,
+html body #app .url-kb-key,
+html body #app .url-kb-act-btn,
+html body #app .da-btn,
+html body #app .da-preset-btn,
+html body #app .da-exit-btn,
+html body #app .dps-btn,
+html body #app .pcat-tile,
+html body #app .pb-opt,
+html body #app .section-cat-item {
+  -webkit-transition: none !important;
+  transition: none !important;
+}
+
+html body #app .live-row,
+html body #app .pc-row,
+html body #app .poster,
+html body #app .bento,
+html body #app .history-card,
+html body #app .settings-item,
+html body #app .detail-episode,
+html body #app .da-preset-item,
+html body #app .da-installed-item {
+  contain: layout style paint;
+}
+
+html body #app .live-list,
+html body #app .settings-menu,
+html body #app .settings-right,
+html body #app .home-page,
+html body #app .history-grid {
+  contain: layout style;
+}
+
+html body #app .poster:not(.is-focused),
+html body #app .bento:not(.is-focused),
+html body #app .live-row:not(.is-focused),
+html body #app .pc-row:not(.is-focused),
+html body #app .settings-item:not(.is-focused),
+html body #app .history-card:not(.is-focused) {
+  box-shadow: none !important;
+}
+
+/* Samsung Hardware AVPlay video plane (punch-through under UI chrome) */
+html body #app .avplay-object {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  pointer-events: none;
+  z-index: 0;
+  background: transparent;
+}
+
+html.is-avplay-active,
+html.is-avplay-active body,
+html.is-avplay-active #app,
+html.is-avplay-active #app #screen-player,
+html.is-avplay-active #app #screen-player .player-stage,
+html.is-avplay-active #app #screen-player .player-frame {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+html.is-avplay-active #app .avplay-object {
+  display: block !important;
+}
+
+html.is-avplay-active #app #player-video {
+  display: none !important;
+}
