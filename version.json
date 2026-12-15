@@ -6,6 +6,6 @@
   "appId": "XuperMHTV1.XuperMH",
   "updatedAt": "2026-12-15T06:17:34Z",
   "wgtUrl": "https://github.com/BryanFloresAvila/xuper-tizen-tv/releases/download/v3.1.123/XuperMH-unsigned.wgt",
-  "wgtSha256": "a3240c9f5f8acac6e27abbd42295e30f7a846546c8752c840944a87317e19ecf",
+  "wgtSha256": "509e8d51db75785e0f3d4ca8436c2a9f7a328096972c6d6b1d5da326ebd3281c",
   "changelog": "v3.1.127: el capitulo nuevo ya no hereda la posicion del anterior. La reanudacion se decide por la identidad del capitulo (id o numero) y no por x(e): una serie mal tipada como pelicula arrastraba el minuto del capitulo viejo al siguiente (si cambiabas en el minuto 15, el nuevo empezaba en 15). Mantiene v3.1.126: reintento del seek de reanudacion, guardado de posicion al apagar o minimizar la TV y auto-avance que busca el capitulo en todas las listas y pide la temporada si hace falta. Incluye v3.1.125 (marca de agua de distribucion), v3.1.124 (integridad del build) y anteriores."
 }
