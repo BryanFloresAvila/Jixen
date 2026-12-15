@@ -1,11 +1,11 @@
 {
   "version": "3.1.123",
-  "upstreamVersion": "3.1.125",
+  "upstreamVersion": "3.1.127",
   "name": "XuperMH",
   "packageId": "XuperMHTV1",
   "appId": "XuperMHTV1.XuperMH",
-  "updatedAt": "2026-12-15T00:25:24Z",
+  "updatedAt": "2026-12-15T06:17:34Z",
   "wgtUrl": "https://github.com/BryanFloresAvila/xuper-tizen-tv/releases/download/v3.1.123/XuperMH-unsigned.wgt",
-  "wgtSha256": "2df7d1d36f60b1251b8a4ad8c9a4a9e5a73f45eca3886814651369f4264500e4",
-  "changelog": "v3.1.125: marca de agua de distribucion. tools/build-ipk.ps1 acepta -Channel <id> y graba un identificador legible dentro del IPK; el diagnostico de Modo Fluido muestra 'Canal del build: <id> (<fecha>)'. Sirve para saber de que copia salio un IPK reempaquetado por terceros: el canal viaja dentro del paquete y un port que borre el archivo se delata como 'desconocido'. Incluye v3.1.124 (verificacion de integridad del build), 3.1.123, 3.1.122, 3.1.121, 3.1.120, 3.1.118 y 3.1.117."
+  "wgtSha256": "d238e054f189cc4ad4b9e8339cb580d93f3d08875485593716f1d019bd0a59b2",
+  "changelog": "v3.1.127: el capitulo nuevo ya no hereda la posicion del anterior. La reanudacion se decide por la identidad del capitulo (id o numero) y no por x(e): una serie mal tipada como pelicula arrastraba el minuto del capitulo viejo al siguiente (si cambiabas en el minuto 15, el nuevo empezaba en 15). Mantiene v3.1.126: reintento del seek de reanudacion, guardado de posicion al apagar o minimizar la TV y auto-avance que busca el capitulo en todas las listas y pide la temporada si hace falta. Incluye v3.1.125 (marca de agua de distribucion), v3.1.124 (integridad del build) y anteriores."
 }
