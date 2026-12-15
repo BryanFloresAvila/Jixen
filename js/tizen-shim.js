@@ -285,16 +285,6 @@
       ev.key = "Back";
       ev.__tizenMapped = true;
       (document.activeElement || document.body || window).dispatchEvent(ev);
-    } else if (k === 10252) {
-      e.preventDefault();
-      e.stopPropagation();
-      var pev = document.createEvent("Event");
-      pev.initEvent("keydown", true, true);
-      pev.keyCode = 415;
-      pev.which = 415;
-      pev.key = "MediaPlayPause";
-      pev.__tizenMapped = true;
-      (document.activeElement || document.body || window).dispatchEvent(pev);
     }
   }, true);
 

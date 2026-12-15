@@ -19,6 +19,7 @@ Adaptación de XuperTV / XuperMH para televisores Samsung Smart TV (Tizen OS 3.0
 - `service/`: Servicio Node.js (`tizen-entry.js`, `index.js`, `magis.js`, `remote-config.js`, `proxy.js`, `des3-shim.js`, `dnsx.js`).
 - `scripts/sync_upstream.py`: Sincroniza semillas, protocolo y manifiestos (`version.json`, `manifest.json`).
 - `scripts/build_wgt.py`: Empaqueta `XuperMH-unsigned.wgt` sin incluir secretos ni archivos de desarrollo.
+- `scripts/dev_emulator.py`: Emulador web local/LAN (1920×1080 + mando Samsung + remux fMP4 HLS para Safari) para pruebas en iPad/iPhone/navegador sin desplegar `.wgt` (excluido del empaquetado).
 - `.github/workflows/auto-sync.yml`: Workflow automático cada 6 horas + publicación de Releases.
 
 ## Instalación en TV Samsung
