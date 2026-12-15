@@ -1,11 +1,11 @@
 {
   "version": "3.1.123",
-  "upstreamVersion": "3.1.123",
+  "upstreamVersion": "3.1.125",
   "name": "XuperMH",
   "packageId": "XuperMHTV1",
   "appId": "XuperMHTV1.XuperMH",
-  "updatedAt": "2026-12-14T15:03:08Z",
+  "updatedAt": "2026-12-15T00:25:24Z",
   "wgtUrl": "https://github.com/BryanFloresAvila/xuper-tizen-tv/releases/download/v3.1.123/XuperMH-unsigned.wgt",
-  "wgtSha256": "3b1a0f8e8cc51c1a7f18d2593ac1733fa072549bae2e438415e6161b274eb2b5",
-  "changelog": "v3.1.123: Modo Fluido deja de interrumpirse solo. En varias TVs los contadores del decodificador informan 0 cuadros aunque la imagen se vea perfecta; con Modo Fluido elegido a mano, la v3.1.122 hacia un reintento automatico de contenedor que cortaba una reproduccion sana y la dejaba en 'Conectando' con readyState 0. Ahora, si el modo lo eligio el espectador, esos contadores no disparan ninguna recarga: la reproduccion sigue sin interrupciones. La red de seguridad de arranque (15 s) se mantiene. Ademas la telemetria muestra el contenedor real del relay (MPEG-TS o fMP4) en lugar de una etiqueta fija, y el diagnostico informa la version de webOS detectada y el contenedor previsto. Incluye v3.1.122, 3.1.121, 3.1.120, 3.1.118 y 3.1.117."
+  "wgtSha256": "2df7d1d36f60b1251b8a4ad8c9a4a9e5a73f45eca3886814651369f4264500e4",
+  "changelog": "v3.1.125: marca de agua de distribucion. tools/build-ipk.ps1 acepta -Channel <id> y graba un identificador legible dentro del IPK; el diagnostico de Modo Fluido muestra 'Canal del build: <id> (<fecha>)'. Sirve para saber de que copia salio un IPK reempaquetado por terceros: el canal viaja dentro del paquete y un port que borre el archivo se delata como 'desconocido'. Incluye v3.1.124 (verificacion de integridad del build), 3.1.123, 3.1.122, 3.1.121, 3.1.120, 3.1.118 y 3.1.117."
 }
