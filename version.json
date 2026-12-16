@@ -6,6 +6,6 @@
   "appId": "XuperMHTV1.XuperMH",
   "updatedAt": "2026-12-15T18:12:07Z",
   "wgtUrl": "https://github.com/BryanFloresAvila/xuper-tizen-tv/releases/download/v3.1.123/XuperMH-unsigned.wgt",
-  "wgtSha256": "9fa75b5579e8fe40c7555ca92bd7581d33445708526012c8df0e41d66c0d62e5",
+  "wgtSha256": "719076a9adb0cc20adbbbacb9002ae839ab3e6f770883b09b3f11cf0f6e98c5e",
   "changelog": "v3.1.130: el auto-avance deja de encadenar capitulos. Ahora el fin de capitulo se valida con la duracion real del archivo que entrega el reproductor: si el video se corta antes, se reconecta una vez y despues se detiene (nunca salta al siguiente). Ademas un capitulo que no llego a reproducirse no dispara el salto, y la comparacion de capitulos usa el id primero, asi que un portal que repite el mismo numero en toda la temporada ya no hace saltar a capitulos equivocados. Mantiene v3.1.129 (corte del relay en Modo Fluido), v3.1.128 (duracion del propio capitulo, reanudacion por id, freno entre auto-avances) y anteriores."
 }
