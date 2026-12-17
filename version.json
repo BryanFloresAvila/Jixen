@@ -6,6 +6,6 @@
   "appId": "XuperMHTV1.XuperMH",
   "updatedAt": "2026-12-17T00:18:14Z",
   "wgtUrl": "https://github.com/BryanFloresAvila/xuper-tizen-tv/releases/download/v3.1.123/XuperMH-unsigned.wgt",
-  "wgtSha256": "91bcc4b31d3f3c6baa40c37359352ea8f30b901490fe6a930a90b21c25c763c4",
+  "wgtSha256": "927df8ef0f023966c7fa81255f22f12e6e270f96aa4d3b4806b18cfd7b28c93f",
   "changelog": "v3.1.132: el remux local con ffmpeg queda exclusivamente en Modo Fluido; Modo Normal vuelve al proxy directo de siempre (sin remux local). Se mantiene la correccion de cambio de temporada en series. Mejoras de Modo Dev LG: el diagnostico informa el estado real (activo, registrado, error y ultimo intento) y avisa si el token no se renueva; se agrego el boton Renovar Modo Dev para reintentar el registro manualmente; ante fallos el servicio reintenta a los 30 min (luego cada 12 h) y ya no expone el token en las respuestas. Modo Fluido conserva fMP4, watchdog anti-pantalla-negra y demas reglas. Mantiene v3.1.130 y anteriores."
 }
