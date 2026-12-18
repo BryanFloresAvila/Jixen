@@ -1615,9 +1615,9 @@ PLATFORM_MOCK_JS = r"""(function () {
     var ev = document.createEvent("Event");
     ev.initEvent(type, true, true);
     try {
-      Object.defineProperty(ev, "keyCode", { value: code });
-      Object.defineProperty(ev, "which", { value: code });
-      Object.defineProperty(ev, "key", { value: key || "" });
+      Object.defineProperty(ev, "keyCode", { value: code, configurable: true });
+      Object.defineProperty(ev, "which", { value: code, configurable: true });
+      Object.defineProperty(ev, "key", { value: key || "", configurable: true });
     } catch (e) {
       ev.keyCode = code;
       ev.which = code;

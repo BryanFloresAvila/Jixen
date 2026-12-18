@@ -293,6 +293,11 @@ function checkBrandAndVersion() {
     }
   }
   assert.strictEqual(violations.length, 0, "Brand hygiene violations:\n  " + violations.join("\n  "));
+  const appSrc = fs.readFileSync(path.join(ROOT, "js/app.js"), "utf8");
+  assert(
+    appSrc.includes("function _isBackKey") && appSrc.includes("10009 === code") && appSrc.includes('"Return" === key'),
+    "js/app.js must handle Back keyCode 10009 and key 'Return' in _isBackKey"
+  );
   pass(`Brand hygiene & v1.0.0 checks passed (${targets.length} files clean)`);
 }
 

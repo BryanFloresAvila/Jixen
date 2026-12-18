@@ -887,11 +887,14 @@ function _esc(v) {
   }
 
   /* === SECTION: NAVIGATION & REMOTE KEYS === */
+  function _isBackKey(code, key, allowBackspace) {
+    return 461 === code || 10009 === code || 27 === code || (allowBackspace && 8 === code) || "Back" === key || "GoBack" === key || "Escape" === key || "Return" === key || "XF86Back" === key
+  }
   function Ut(e) {
     var t = e.keyCode || e.which, a = e.key || "", n = !0;
     if ("welcome" === te.screen)return zt(), void (e.preventDefault && e.preventDefault());
     if (window.DialogManager && window.DialogManager.isOpen("urlKeyboard")) {
-      if (461 === t || 27 === t || "Back" === a || "GoBack" === a || "Escape" === a)return Vt = Date.now(), Ft = Date.now()+250, Ln(!1), void (e.preventDefault && e.preventDefault());
+      if (_isBackKey(t, a, !1))return Vt = Date.now(), Ft = Date.now()+250, Ln(!1), void (e.preventDefault && e.preventDefault());
       if (8 === t || "Backspace" === a)return xn && xn.length > 0 && (xn = xn.slice(0, -1), kn()), void (e.preventDefault && e.preventDefault());
       if (a && 1 === a.length && 13 !== t && 32 !== t && !e.ctrlKey && !e.altKey && !e.metaKey)return xn += a, kn(), void (e.preventDefault && e.preventDefault());
       if (32 === t)return xn += " ", kn(), void (e.preventDefault && e.preventDefault())
@@ -904,7 +907,7 @@ function _esc(v) {
       if (t >= 48 && t <= 57 && !a)return kr(te.searchQuery+String.fromCharCode(t)), void (e.preventDefault && e.preventDefault());
       if (t >= 65 && t <= 90 && !a)return kr(te.searchQuery+String.fromCharCode(t)), void (e.preventDefault && e.preventDefault())
     }
-    if ("search" === te.screen && (461 === t || 27 === t || 8 === t || "Back" === a || "GoBack" === a || "Escape" === a)) {
+    if ("search" === te.screen && _isBackKey(t, a, !0)) {
       Ft = Date.now()+350, Vt = Date.now(), e.preventDefault && e.preventDefault(), e.stopPropagation && e.stopPropagation();
       try {
         De && De.blur && De.blur()
@@ -916,12 +919,12 @@ function _esc(v) {
       var r = te.searchReturn;
       if (te.searchReturn = null, r && "section" === r.screen) {
         qt("section");
-        var i = r.focus || t("screen-section") && t("screen-section").querySelector(".section-sidebar-btn");
+        var i = r.focus || document.getElementById("screen-section") && document.getElementById("screen-section").querySelector(".section-sidebar-btn");
         return void (i && kt(i))
       }
-      return qt("home"), ea(l = "number" == typeof te.tab && te.tab >= 0 ? te.tab: 0, !1), void ((s = tt && tt[l] || tt && tt[0] || Tt(t("screen-home"))) && kt(s))
+      return qt("home"), ea(l = "number" == typeof te.tab && te.tab >= 0 ? te.tab: 0, !1), void ((s = tt && tt[l] || tt && tt[0] || Tt(document.getElementById("screen-home"))) && kt(s))
     }
-    if ("settings" === te.screen && (461 === t || 27 === t || 8 === t || "Back" === a || "GoBack" === a || "Escape" === a)) {
+    if ("settings" === te.screen && _isBackKey(t, a, !0)) {
       var l, s;
       if (Vt = Date.now(), Ot && Ot.isOpen())if (Ft = Date.now()+250, Ot.handleBack())return e.preventDefault && e.preventDefault(), void (e.stopPropagation && e.stopPropagation());
       if (te.focus && function(e) {
@@ -930,12 +933,12 @@ function _esc(v) {
         } return null
       }(te.focus)) {
         e.preventDefault && e.preventDefault(), e.stopPropagation && e.stopPropagation(), Ft = Date.now()+250, Vt = Date.now();
-        var d = document.querySelector(".settings-item.is-selected") || it && it[0] || t("settings-menu") && t("settings-menu").querySelector(".focusable") || null;
+        var d = document.querySelector(".settings-item.is-selected") || it && it[0] || document.getElementById("settings-menu") && document.getElementById("settings-menu").querySelector(".focusable") || null;
         if (d)return void kt(d)
       }
-      return e.preventDefault && e.preventDefault(), e.stopPropagation && e.stopPropagation(), Ft = Date.now()+250, Vt = Date.now(), qt("home"), ea(l = "number" == typeof te.tab && te.tab >= 0 ? te.tab: 0, !1), void ((s = tt && tt[l] || tt && tt[0] || Tt(t("screen-home"))) && kt(s))
+      return e.preventDefault && e.preventDefault(), e.stopPropagation && e.stopPropagation(), Ft = Date.now()+250, Vt = Date.now(), qt("home"), ea(l = "number" == typeof te.tab && te.tab >= 0 ? te.tab: 0, !1), void ((s = tt && tt[l] || tt && tt[0] || Tt(document.getElementById("screen-home"))) && kt(s))
     }
-    if (461 === t || 27 === t || 8 === t || "Back" === a || "GoBack" === a || "Escape" === a) {
+    if (_isBackKey(t, a, !0)) {
       if (Vt = Date.now(), Ot && Ot.isOpen())if (Ft = Date.now()+250, Ot.handleBack())return e.preventDefault && e.preventDefault(), void (e.stopPropagation && e.stopPropagation());
       return Da ? (Ft = Date.now(), Sn(), e.preventDefault && e.preventDefault(), void (e.stopPropagation && e.stopPropagation())): te.categoryPickerOpen ? (Yl(), e.preventDefault && e.preventDefault(), void (e.stopPropagation && e.stopPropagation())): te.episodeBrowserOpen ? (al(), e.preventDefault && e.preventDefault(), void (e.stopPropagation && e.stopPropagation())): pt ? (Ft = Date.now()+350, br(), e.preventDefault && e.preventDefault(), void (e.stopPropagation && e.stopPropagation())): vt ? (ts(), e.preventDefault && e.preventDefault(), void (e.stopPropagation && e.stopPropagation())): Ia ? (Ft = Date.now(), Oa || an(), e.preventDefault && e.preventDefault(), void (e.stopPropagation && e.stopPropagation())): Hi ? (Ft = Date.now(), Tl(), e.preventDefault && e.preventDefault(), void (e.stopPropagation && e.stopPropagation())): Bi ? (Ft = Date.now(), $o(), e.preventDefault && e.preventDefault(), void (e.stopPropagation && e.stopPropagation())): (Rt(), e.preventDefault && e.preventDefault(), void (e.stopPropagation && e.stopPropagation()))
     }
@@ -6218,7 +6221,7 @@ function _esc(v) {
   function Rd() {
     var t = n("screen-welcome");
     (t = t && t.querySelector(".welcome-version")) && (t.textContent = "v"+e), Vd(), window.addEventListener("resize", Vd, !1), window.addEventListener("orientationchange", Vd, !1), document.addEventListener("visibilitychange", Vd, !1), setTimeout(Vd, 250), setTimeout(Vd, 1200), setTimeout(Vd, 3e3), document.addEventListener("keydown", Ut, !1), document.addEventListener("keyup", function(e) {
-      if (461 === (e.keyCode || e.which) || "Back" === e.key || "GoBack" === e.key) {
+      if (_isBackKey(e.keyCode || e.which, e.key || "", !1)) {
         if (Date.now()-Vt < 450)return e.preventDefault && e.preventDefault(), void (e.stopPropagation && e.stopPropagation());Ut(e)
       }
     }, !1), window.addEventListener("popstate", function() {

@@ -3,10 +3,10 @@
   "appId": "JixenTV001.Jixen",
   "name": "Jixen",
   "version": "1.0.0",
-  "upstreamVersion": "3.1.132",
-  "updatedAt": "2026-12-18T23:33:57Z",
+  "upstreamVersion": "1.0.0",
+  "updatedAt": "2026-12-18T23:15:00Z",
   "downloadUrl": "https://github.com/BryanFloresAvila/xuper-tizen-tv/releases/download/v1.0.0/Jixen-unsigned.wgt",
-  "sha256": "88fe9978abf9274613c577237d343339f84fb6c542989882a0656f482f4bd1a8",
+  "sha256": "a2483545656b8ae0c1534cd1027b8170f8f3d7aff0d002eb6c2ef60001de4362",
   "remoteConfigUrl": "https://raw.githubusercontent.com/BryanFloresAvila/xuper-tizen-tv/main/remote-config.json",
   "seedsUrl": "https://raw.githubusercontent.com/BryanFloresAvila/xuper-tizen-tv/main/seeds.json"
 }
