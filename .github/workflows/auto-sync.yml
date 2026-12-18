@@ -37,11 +37,9 @@ jobs:
           cp rust/xuper-core/target/wasm32-unknown-unknown/release/xuper_core.wasm service/wasm/xuper_core.wasm
           ls -lh service/wasm/xuper_core.wasm
 
-      - name: Validate JS syntax & Rust WASM parity/benchmarks
+      - name: Validate JS syntax, CI checks & Rust WASM parity/benchmarks
         run: |
-          for f in service/*.js service/node_modules/webos-service/*.js js/*.js config/*.js; do
-            node --check "$f"
-          done
+          node scripts/test_ci.js
           node scripts/test_wasm_and_service.js
 
       - name: Build unsigned WGT package

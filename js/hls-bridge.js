@@ -26,12 +26,13 @@
     detach(videoEl);
 
     var HlsCtor = window.Hls;
+    var isLive = !!opts.isLive;
     var hls = new HlsCtor({
       enableWorker: false,
       lowLatencyMode: false,
-      maxBufferLength: 15,
-      maxMaxBufferLength: 30,
-      backBufferLength: 10,
+      maxBufferLength: isLive ? 10 : 12,
+      maxMaxBufferLength: isLive ? 16 : 20,
+      backBufferLength: isLive ? 4 : 6,
       startFragPrefetch: true,
       manifestLoadingTimeOut: 12000,
       fragLoadingTimeOut: 15000
@@ -63,6 +64,9 @@
         try { hls.recoverMediaError(); } catch (e) {}
         return;
       }
+      if (window.XuperDiag && window.XuperDiag.log) {
+        window.XuperDiag.log("hls.fatal", (data.type || "") + ":" + (data.details || ""));
+      }
       detach(videoEl);
       if (typeof opts.onError === "function") {
         try { opts.onError(data); } catch (e) {}
@@ -74,6 +78,9 @@
       hls.attachMedia(videoEl);
       return true;
     } catch (e) {
+      if (window.XuperDiag && window.XuperDiag.log) {
+        window.XuperDiag.log("hls.attach", e);
+      }
       detach(videoEl);
       return false;
     }

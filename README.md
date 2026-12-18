@@ -15,13 +15,15 @@ Adaptación de XuperTV / XuperMH para televisores Samsung Smart TV (Tizen OS 3.0
 
 ## Estructura
 
-- `index.html`, `js/`, `data/`, `config/`: Interfaz web TV y puente Tizen (`js/tizen-shim.js`).
-- `css/`: Arquitectura modular CSS con `@layer` (`main.css` como entrada única), tokens (`tokens.css`), base (`base.css`), componentes (`components/buttons.css`, `components/cards.css`), pantallas (`screens/*.css` con Flexbox/CSS Grid en `rem`) y estados (`states.css`), con **0 `!important`** y la capa legacy (`style.css`, `ui-refresh.css`, `clean.css`) aislada en `@layer legacy`.
-- `service/`: Servicio Node.js (`tizen-entry.js`, `index.js`, `magis.js`, `remote-config.js`, `proxy.js`, `des3-shim.js`, `dnsx.js`) con allowlist de `Origin` en APIs locales y protección SSRF en el proxy de imágenes.
+- `index.html`, `js/`, `data/`, `config/`: Interfaz web TV con código fuente legible y formateado (`scripts/format_js.js`), arranque modular (`js/tizen-boot.js` con ring buffer `XuperDiag`, `js/html-safe.js`, `js/portal-loader.js` para carga diferida de `data/portal.json` solo en fallback/offline), buffer HLS optimizado para RAM de TV (`js/hls-bridge.js`) y puente Tizen (`js/tizen-shim.js`).
+- `css/`: Arquitectura modular CSS con `@layer` (`main.css` como entrada única), tokens (`tokens.css`), base (`base.css`), componentes (`components/buttons.css`, `components/cards.css`), pantallas (`screens/*.css` con Flexbox/CSS Grid en `rem`) y estados (`states.css`), con **0 `!important`** y capa legacy podada (`style.css`, `clean.css`; `ui-refresh.css` fusionado y eliminado).
+- `service/`: Servicio Node.js formateado y legible (`tizen-entry.js`, `index.js`, `magis.js`, `remote-config.js`, `proxy.js`, `des3-shim.js`, `dnsx.js`, `ts-indexer.js`) con allowlist de `Origin` en APIs locales y protección SSRF en el proxy de imágenes.
+- `scripts/test_ci.js`: Suite unificada de CI (sintaxis JS, auditoría CSS, invariantes de seguridad, snapshot `portal.json`, test unitario MPEG-TS de `ts-indexer.js`, SSRF y allowlist `Origin`).
+- `scripts/format_js.js`: Formateador JS con verificación estricta de paridad de tokens y `node --check`.
 - `scripts/sync_upstream.py`: Sincroniza semillas, protocolo y manifiestos (`version.json`, `manifest.json`).
 - `scripts/build_wgt.py`: Empaqueta `XuperMH-unsigned.wgt` sin incluir secretos ni archivos de desarrollo.
 - `scripts/dev_emulator.py`: Emulador web local/LAN a pantalla completa (mando flotante, modo trackpad transparente y modo limpio + remux fMP4 HLS para Safari) para pruebas en iPad/iPhone/navegador sin desplegar `.wgt` (excluido del empaquetado).
-- `.github/workflows/auto-sync.yml`: Workflow automático cada 6 horas + publicación de Releases.
+- `.github/workflows/ci.yml` y `.github/workflows/auto-sync.yml`: CI automático en cada push/PR + sincronización cada 6 horas y publicación de Releases.
 
 ## Instalación en TV Samsung
 
