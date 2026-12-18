@@ -15,7 +15,7 @@
     });
   }
 
-  window.XuperSafe = {
+  window.JixenSafe = {
     escapeHtml: escapeHtml
   };
 })();

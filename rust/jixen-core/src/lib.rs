@@ -1,4 +1,4 @@
-//! Xuper Core — Rust/WebAssembly acceleration module (wasm32-unknown-unknown)
+//! Jixen Core — Rust/WebAssembly acceleration module (wasm32-unknown-unknown)
 //! Zero external crates: FIPS 46-3 3DES-ECB, streaming M3U->JSON parser, accent-folded search scorer.
 
 use core::slice;

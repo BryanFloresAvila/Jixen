@@ -32,24 +32,24 @@ jobs:
       - name: Build Rust WebAssembly Core (wasm32)
         run: |
           rustup target add wasm32-unknown-unknown
-          cargo build --manifest-path rust/xuper-core/Cargo.toml --target wasm32-unknown-unknown --release
+          cargo build --manifest-path rust/jixen-core/Cargo.toml --target wasm32-unknown-unknown --release
           mkdir -p service/wasm
-          cp rust/xuper-core/target/wasm32-unknown-unknown/release/xuper_core.wasm service/wasm/xuper_core.wasm
-          ls -lh service/wasm/xuper_core.wasm
+          cp rust/jixen-core/target/wasm32-unknown-unknown/release/jixen_core.wasm service/wasm/jixen_core.wasm
+          ls -lh service/wasm/jixen_core.wasm
 
-      - name: Validate JS syntax, CI checks & Rust WASM parity/benchmarks
+      - name: Validate CI checks & Rust WASM parity/benchmarks
         run: |
           node scripts/test_ci.js
           node scripts/test_wasm_and_service.js
 
       - name: Build unsigned WGT package
-        run: python3 scripts/build_wgt.py --out XuperMH-unsigned.wgt --update-manifests
+        run: python3 scripts/build_wgt.py --out Jixen-unsigned.wgt --update-manifests
 
       - name: Commit and push updated catalog/protocol/wasm files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add remote-config.json seeds.json service/seeds-fallback.json version.json manifest.json service/wasm/xuper_core.wasm
+          git add remote-config.json seeds.json service/seeds-fallback.json version.json manifest.json service/wasm/jixen_core.wasm
           if ! git diff --cached --quiet; then
             git commit -m "chore(sync): update seeds, protocol config & rust wasm (v${{ steps.sync.outputs.version }})"
             git push
@@ -68,16 +68,16 @@ jobs:
             echo "exists=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Publish or update WGT GitHub Release
+      - name: Publish or update Jixen Release
         if: github.event_name == 'workflow_dispatch' || steps.sync.outputs.new_release == 'true' || steps.relcheck.outputs.exists == 'false'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="v${{ steps.sync.outputs.version }}"
           if [ "${{ steps.relcheck.outputs.exists }}" = "true" ]; then
-            gh release upload "$TAG" XuperMH-unsigned.wgt --clobber
+            gh release upload "$TAG" Jixen-unsigned.wgt --clobber
           else
-            gh release create "$TAG" XuperMH-unsigned.wgt \
-              --title "XuperMH Tizen $TAG" \
-              --notes "Paquete WGT compilado automáticamente desde $TAG con soporte de configuración remota y semillas actualizadas."
+            gh release create "$TAG" Jixen-unsigned.wgt \
+              --title "Jixen $TAG" \
+              --notes "Paquete Jixen compilado automáticamente desde $TAG con configuración remota, semillas actualizadas y núcleo Rust WASM."
           fi

@@ -12,9 +12,9 @@
 
   function detach(videoEl) {
     if (!videoEl) return;
-    var hls = videoEl.__xuperHls;
-    videoEl.__xuperHls = null;
-    videoEl.__xuperHlsUrl = "";
+    var hls = videoEl.__jixenHls;
+    videoEl.__jixenHls = null;
+    videoEl.__jixenHlsUrl = "";
     if (hls) {
       try { hls.destroy(); } catch (e) {}
     }
@@ -41,11 +41,11 @@
     var netRetries = 0;
     var mediaRecovered = false;
 
-    videoEl.__xuperHls = hls;
-    videoEl.__xuperHlsUrl = url;
+    videoEl.__jixenHls = hls;
+    videoEl.__jixenHlsUrl = url;
 
     hls.on(HlsCtor.Events.MANIFEST_PARSED, function () {
-      if (videoEl.__xuperHls !== hls) return;
+      if (videoEl.__jixenHls !== hls) return;
       try {
         var p = videoEl.play();
         if (p && typeof p.catch === "function") p.catch(function () {});
@@ -53,7 +53,7 @@
     });
 
     hls.on(HlsCtor.Events.ERROR, function (_ev, data) {
-      if (videoEl.__xuperHls !== hls || !data || !data.fatal) return;
+      if (videoEl.__jixenHls !== hls || !data || !data.fatal) return;
       if (data.type === HlsCtor.ErrorTypes.NETWORK_ERROR && netRetries < 2) {
         netRetries++;
         try { hls.startLoad(); } catch (e) {}
@@ -64,8 +64,8 @@
         try { hls.recoverMediaError(); } catch (e) {}
         return;
       }
-      if (window.XuperDiag && window.XuperDiag.log) {
-        window.XuperDiag.log("hls.fatal", (data.type || "") + ":" + (data.details || ""));
+      if (window.JixenDiag && window.JixenDiag.log) {
+        window.JixenDiag.log("hls.fatal", (data.type || "") + ":" + (data.details || ""));
       }
       detach(videoEl);
       if (typeof opts.onError === "function") {
@@ -78,15 +78,15 @@
       hls.attachMedia(videoEl);
       return true;
     } catch (e) {
-      if (window.XuperDiag && window.XuperDiag.log) {
-        window.XuperDiag.log("hls.attach", e);
+      if (window.JixenDiag && window.JixenDiag.log) {
+        window.JixenDiag.log("hls.attach", e);
       }
       detach(videoEl);
       return false;
     }
   }
 
-  window.XuperHLS = {
+  window.JixenHLS = {
     isSupported: isSupported,
     isHlsUrl: isHlsUrl,
     attach: attach,

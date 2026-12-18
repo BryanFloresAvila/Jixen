@@ -1,12 +1,12 @@
 {
-  "id": "XuperMHTV1",
-  "appId": "XuperMHTV1.XuperMH",
-  "name": "XuperMH",
-  "version": "3.1.130",
-  "upstreamVersion": "3.1.132",
-  "updatedAt": "2026-12-17T00:18:14Z",
-  "downloadUrl": "https://github.com/BryanFloresAvila/xuper-tizen-tv/releases/download/v3.1.130/XuperMH-unsigned.wgt",
-  "sha256": "a58b4a591ccd7abb8c3692856fd5355382d32be9a80134d1bae60f0ef0a8a1fc",
+  "id": "JixenTV001",
+  "appId": "JixenTV001.Jixen",
+  "name": "Jixen",
+  "version": "1.0.0",
+  "upstreamVersion": "1.0.0",
+  "updatedAt": "2026-12-18T23:15:00Z",
+  "downloadUrl": "https://github.com/BryanFloresAvila/xuper-tizen-tv/releases/download/v1.0.0/Jixen-unsigned.wgt",
+  "sha256": "b0c5c55bcee629c4acccf44e2ff002c4d00a85baa0ca076c0e2fa8d7423b2663",
   "remoteConfigUrl": "https://raw.githubusercontent.com/BryanFloresAvila/xuper-tizen-tv/main/remote-config.json",
   "seedsUrl": "https://raw.githubusercontent.com/BryanFloresAvila/xuper-tizen-tv/main/seeds.json"
 }

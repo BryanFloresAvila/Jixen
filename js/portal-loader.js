@@ -10,8 +10,8 @@
       try {
         q[i](err, data);
       } catch (e) {
-        if (window.XuperDiag && window.XuperDiag.log) {
-          window.XuperDiag.log("portal-loader", e);
+        if (window.JixenDiag && window.JixenDiag.log) {
+          window.JixenDiag.log("portal-loader", e);
         }
       }
     }
@@ -19,8 +19,8 @@
 
   function load(cb) {
     cb = typeof cb === "function" ? cb : function () {};
-    if (window.XUPERTV_PORTAL) {
-      return cb(null, window.XUPERTV_PORTAL);
+    if (window.JIXEN_PORTAL) {
+      return cb(null, window.JIXEN_PORTAL);
     }
     if (waiters) {
       waiters.push(cb);
@@ -40,11 +40,11 @@
         }
         try {
           var parsed = JSON.parse(xhr.responseText);
-          window.XUPERTV_PORTAL = parsed;
+          window.JIXEN_PORTAL = parsed;
           notify(null, parsed);
         } catch (err) {
-          if (window.XuperDiag && window.XuperDiag.log) {
-            window.XuperDiag.log("portal-loader", err);
+          if (window.JixenDiag && window.JixenDiag.log) {
+            window.JixenDiag.log("portal-loader", err);
           }
           notify(err, null);
         }
@@ -54,12 +54,12 @@
       };
       xhr.send(null);
     } catch (err) {
-      if (window.XuperDiag && window.XuperDiag.log) {
-        window.XuperDiag.log("portal-loader", err);
+      if (window.JixenDiag && window.JixenDiag.log) {
+        window.JixenDiag.log("portal-loader", err);
       }
       notify(err, null);
     }
   }
 
-  window.XuperPortalLoader = { load: load };
+  window.JixenPortalLoader = { load: load };
 })();

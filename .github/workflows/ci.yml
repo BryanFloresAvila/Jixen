@@ -24,11 +24,11 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run unified CI checks (syntax, CSS, security, SSRF, Origin, TS indexer)
+      - name: Run Jixen CI checks (syntax, CSS, security, brand hygiene, SSRF, Origin, TS indexer)
         run: node scripts/test_ci.js
 
       - name: Run Rust WASM parity & benchmarks
         run: node scripts/test_wasm_and_service.js
 
-      - name: Verify WGT build
-        run: python3 scripts/build_wgt.py --out /tmp/XuperMH-ci.wgt
+      - name: Verify Jixen WGT build
+        run: python3 scripts/build_wgt.py --out /tmp/Jixen-ci.wgt

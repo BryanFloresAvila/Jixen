@@ -1,7 +1,7 @@
 {
-  "name": "com.webosflux.xuptertv.fidelity.service",
-  "version": "3.1.130",
-  "description": "XuperTV portal catalog and playback resolver",
+  "name": "app.jixen.media.service",
+  "version": "1.0.0",
+  "description": "Jixen Media Player local catalog and playback service",
   "main": "index.js",
   "private": true
 }

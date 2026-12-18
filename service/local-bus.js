@@ -2,8 +2,9 @@
 
 var http = require("http");
 
-var PORT = Number(process.env.XUPER_SHIM_PORT || 18550);
+var PORT = Number(process.env.JIXEN_BUS_PORT || 18550);
 var HOST = "127.0.0.1";
+
 function isAllowedOrigin(origin) {
   if (!origin) return true;
   var o = String(origin).trim().toLowerCase();
@@ -20,8 +21,8 @@ function corsHeaders(origin) {
   };
 }
 
-function Service(serviceId) {
-  this.serviceId = serviceId || "com.webosflux.xuptertv.fidelity.service";
+function LocalBus(serviceId) {
+  this.serviceId = serviceId || "app.jixen.media.service";
   this.handlers = {};
   this.activityManager = {
     idleTimeout: 86400,
@@ -32,11 +33,11 @@ function Service(serviceId) {
   this._startHttpServer();
 }
 
-Service.prototype.register = function (name, fn) {
+LocalBus.prototype.register = function (name, fn) {
   this.handlers[name] = fn;
 };
 
-Service.prototype._startHttpServer = function () {
+LocalBus.prototype._startHttpServer = function () {
   var self = this;
   var server = http.createServer(function (req, res) {
     var origin = (req.headers && req.headers.origin) || "";
@@ -65,7 +66,7 @@ Service.prototype._startHttpServer = function () {
       return res.end(JSON.stringify({ ok: true, service: self.serviceId, commands: Object.keys(self.handlers) }));
     }
 
-    var match = /^\/luna\/([A-Za-z0-9_.-]+)$/.exec(pathname);
+    var match = /^\/rpc\/([A-Za-z0-9_.-]+)$/.exec(pathname);
     if (!match) {
       res.writeHead(404, Object.assign({ "Content-Type": "application/json" }, headers));
       return res.end(JSON.stringify({ returnValue: false, errorText: "Unknown endpoint" }));
@@ -84,7 +85,7 @@ Service.prototype._startHttpServer = function () {
       var payload = {};
       var raw = Buffer.concat(chunks).toString("utf8").trim();
       if (raw) {
-        try { payload = JSON.parse(raw); } catch (e) { payload = {}; }
+        try { payload = JSON.parse(raw); } catch (_e) { payload = {}; }
       }
 
       var responded = false;
@@ -113,12 +114,12 @@ Service.prototype._startHttpServer = function () {
   });
 
   server.on("error", function (err) {
-    console.error("[webos-service-shim] HTTP server error:", err && err.message);
+    console.error("[jixen-bus] HTTP server error:", err && err.message);
   });
 
   server.listen(PORT, HOST, function () {
-    console.log("[webos-service-shim] listening on http://" + HOST + ":" + PORT);
+    console.log("[jixen-bus] listening on http://" + HOST + ":" + PORT);
   });
 };
 
-module.exports = Service;
+module.exports = LocalBus;

@@ -44,7 +44,7 @@ function httpsCheck(e, r, t) {
   try {
     var i = https.request({
       hostname: r, servername: e, rejectUnauthorized: !1, port: 443, path: "/", method: "GET", headers: {
-        "User-Agent": "XuperTV/webOS", Host: e, Connection: "close"
+        "User-Agent": "Jixen/1.0", Host: e, Connection: "close"
       }
     }, function(t) {
       var o = t.statusCode;t.resume(), t.on("end", function() {

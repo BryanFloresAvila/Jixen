@@ -11,7 +11,7 @@ import tarfile
 import urllib.request
 
 UPSTREAM_REPO = "cristianco7/XUPER-HYDRA-PORT-WEBOS"
-SELF_REPO = "BryanFloresAvila/xuper-tizen-tv"
+SELF_REPO = os.environ.get("GITHUB_REPOSITORY", "BryanFloresAvila/xuper-tizen-tv")
 
 SEEDS_SOURCE_URL = f"https://raw.githubusercontent.com/{UPSTREAM_REPO}/seeds/seeds.json"
 UPSTREAM_VERSION_URL = f"https://raw.githubusercontent.com/{UPSTREAM_REPO}/main/version.json"
@@ -20,7 +20,7 @@ UPSTREAM_MAGIS_URLS = [
     f"https://raw.githubusercontent.com/{UPSTREAM_REPO}/main/services/magis.js",
 ]
 
-USER_AGENT = "XuperTV-Tizen-Sync/1.0"
+USER_AGENT = "Jixen-Sync/1.0"
 
 
 def fetch_bytes(url, timeout=20):
@@ -209,14 +209,14 @@ def main():
             old_wgt_sha = json.load(open(old_ver_path, encoding="utf-8")).get("wgtSha256", "")
         except Exception:
             pass
-    wgt_url = f"https://github.com/{SELF_REPO}/releases/download/v{app_ver}/XuperMH-unsigned.wgt"
+    wgt_url = f"https://github.com/{SELF_REPO}/releases/download/v{app_ver}/Jixen-unsigned.wgt"
 
     ver_obj = {
         "version": app_ver,
         "upstreamVersion": up_ver_str,
-        "name": "XuperMH",
-        "packageId": "XuperMHTV1",
-        "appId": "XuperMHTV1.XuperMH",
+        "name": "Jixen",
+        "packageId": "JixenTV001",
+        "appId": "JixenTV001.Jixen",
         "updatedAt": now_iso,
         "wgtUrl": wgt_url,
         "wgtSha256": old_wgt_sha,
@@ -226,9 +226,9 @@ def main():
         changed = True
 
     manifest_obj = {
-        "id": "XuperMHTV1",
-        "appId": "XuperMHTV1.XuperMH",
-        "name": "XuperMH",
+        "id": "JixenTV001",
+        "appId": "JixenTV001.Jixen",
+        "name": "Jixen",
         "version": app_ver,
         "upstreamVersion": up_ver_str,
         "updatedAt": now_iso,

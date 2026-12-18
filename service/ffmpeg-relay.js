@@ -1,7 +1,7 @@
 "use strict";
 
 var execState = "noexec";
-var execError = "Modo Fluido (ffmpeg) no soportado por seguridad del kernel en Tizen 9";
+var execError = "Modo Fluido (ffmpeg) no soportado por seguridad del kernel en este dispositivo";
 var relayLog = [execError];
 
 module.exports = {

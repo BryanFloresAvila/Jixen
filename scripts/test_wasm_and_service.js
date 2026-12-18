@@ -6,7 +6,7 @@ var crypto = require("crypto");
 var wasmBridge = require("../service/wasm-bridge");
 var des3Shim = require("../service/des3-shim");
 
-console.log("=== Xuper Rust WASM Status ===");
+console.log("=== Jixen Rust WASM Status ===");
 console.log(JSON.stringify(wasmBridge.status(), null, 2));
 assert.strictEqual(wasmBridge.ready, true, "Rust WASM module must be compiled and loaded");
 assert.strictEqual(wasmBridge.status().engine, "rust-wasm");
@@ -42,7 +42,7 @@ for (var t = 0; t < 25; t++) {
   );
 
   // Also test full PKCS#7 createDes3Ecb().update/final path
-  var msg = "XuperTizen-9-WASM-Check-#" + t + "-" + "x".repeat(t * 3 + 5);
+  var msg = "Jixen-WASM-Check-#" + t + "-" + "x".repeat(t * 3 + 5);
   var c1 = des3Shim.createDes3Ecb(key, false);
   var enc = Buffer.concat([c1.update(msg, "utf8"), c1.final()]);
   var d1 = des3Shim.createDes3Ecb(key, true);

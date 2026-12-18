@@ -73,8 +73,7 @@ function checkJsSyntax() {
   const files = [
     ...walkFiles(path.join(ROOT, "js"), ".js", skip),
     ...walkFiles(path.join(ROOT, "service"), ".js", skip),
-    ...walkFiles(path.join(ROOT, "config"), ".js", skip),
-    ...walkFiles(path.join(ROOT, "service/node_modules/webos-service"), ".js", new Set())
+    ...walkFiles(path.join(ROOT, "config"), ".js", skip)
   ];
   for (const f of files) {
     execFileSync(process.execPath, ["--check", f], { stdio: "pipe" });
@@ -151,11 +150,11 @@ async function checkProxySsrf() {
 
 async function checkOriginAllowlist() {
   const freePort = await getFreePort();
-  process.env.XUPER_SHIM_PORT = String(freePort);
-  const shimPath = path.join(ROOT, "service/node_modules/webos-service/index.js");
-  delete require.cache[require.resolve(shimPath)];
-  const Service = require(shimPath);
-  const svc = new Service("test.ci.service");
+  process.env.JIXEN_BUS_PORT = String(freePort);
+  const busPath = path.join(ROOT, "service/local-bus.js");
+  delete require.cache[require.resolve(busPath)];
+  const LocalBus = require(busPath);
+  const svc = new LocalBus("test.ci.service");
   svc.register("ping", (m) => m.respond({ returnValue: true }));
   await new Promise((r) => setTimeout(r, 100));
 
@@ -170,7 +169,7 @@ async function checkOriginAllowlist() {
     const ok = await httpGet(freePort, "/health", hdrs);
     assert.strictEqual(ok.status, 200, `Expected 200 for ${label} Origin, got ${ok.status}`);
   }
-  pass("webos-service Origin allowlist passed (evil -> 403; null/empty/localhost -> 200)");
+  pass("local-bus Origin allowlist passed (evil -> 403; null/empty/localhost -> 200)");
 }
 
 function encodePts(pts) {
@@ -256,15 +255,45 @@ async function checkTsIndexer() {
 }
 
 function checkNoLegacyUrlRequire() {
-  const files = [
-    ...walkFiles(path.join(ROOT, "service"), ".js", new Set(["node_modules"])),
-    path.join(ROOT, "service/node_modules/webos-service/index.js")
-  ];
+  const files = walkFiles(path.join(ROOT, "service"), ".js", new Set(["node_modules"]));
   for (const f of files) {
     const txt = fs.readFileSync(f, "utf8");
     assert(!/require\(\s*["']url["']\s*\)/.test(txt), `${path.relative(ROOT, f)} still uses legacy require("url")`);
   }
   pass(`No legacy require("url") across ${files.length} service files`);
+}
+
+function checkBrandAndVersion() {
+  const cfg = fs.readFileSync(path.join(ROOT, "config.xml"), "utf8");
+  assert(cfg.includes('version="1.0.0"'), "config.xml version must be 1.0.0");
+  assert(cfg.includes("<name>Jixen</name>"), "config.xml name must be Jixen");
+  assert(fs.existsSync(path.join(ROOT, "service/wasm/jixen_core.wasm")), "service/wasm/jixen_core.wasm missing");
+  assert(!fs.existsSync(path.join(ROOT, "js/webOSTV.js")), "legacy js/webOSTV.js should be deleted");
+
+  const forbidden = ["xuper", "magis", "webos", "palmsystem", "palmservice"];
+  const targets = [
+    path.join(ROOT, "index.html"),
+    path.join(ROOT, "README.md"),
+    path.join(ROOT, "config/api.js"),
+    path.join(ROOT, "data/catalog.js"),
+    ...walkFiles(path.join(ROOT, "css"), ".css", new Set()),
+    ...walkFiles(path.join(ROOT, "js"), ".js", new Set()),
+    ...walkFiles(path.join(ROOT, "service"), ".js", new Set(["node_modules"]))
+  ];
+  const violations = [];
+  for (const f of targets) {
+    const rel = path.relative(ROOT, f);
+    if (rel.endsWith(".min.js")) continue;
+    // Strip allowed GitHub repository URL slug until repo rename
+    const clean = fs.readFileSync(f, "utf8").replace(/BryanFloresAvila\/xuper-tizen-tv/g, "").toLowerCase();
+    for (const term of forbidden) {
+      if (clean.includes(term)) {
+        violations.push(`${rel}: contains '${term}'`);
+      }
+    }
+  }
+  assert.strictEqual(violations.length, 0, "Brand hygiene violations:\n  " + violations.join("\n  "));
+  pass(`Brand hygiene & v1.0.0 checks passed (${targets.length} files clean)`);
 }
 
 function checkUrlCompat() {
@@ -277,10 +306,10 @@ function checkUrlCompat() {
   assert.strictEqual(abs.path, "/a/b?foo=bar");
   abs.method = "GET"; // mutable plain object check
 
-  const rel = urlCompat.parse("/luna/ping?q=hello", true);
+  const rel = urlCompat.parse("/rpc/ping?q=hello", true);
   assert.strictEqual(rel.protocol, null);
   assert.strictEqual(rel.hostname, null);
-  assert.strictEqual(rel.pathname, "/luna/ping");
+  assert.strictEqual(rel.pathname, "/rpc/ping");
   assert.strictEqual(rel.query.q, "hello");
 
   const v6 = urlCompat.parse("http://[::1]:8080/test");
@@ -334,6 +363,7 @@ function checkZeroDeprecations() {
   checkCssAudit();
   checkSecurityInvariants();
   checkNoLegacyUrlRequire();
+  checkBrandAndVersion();
   checkPortalSnapshot();
   checkUrlCompat();
   checkErrorRing();

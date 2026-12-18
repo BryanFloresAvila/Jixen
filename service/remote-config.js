@@ -12,8 +12,8 @@ var REMOTE_URLS = [
 ];
 
 var CACHE_PATHS = [
-  "/opt/usr/home/owner/apps_rw/XuperMHTV1/data/xuper-remote-config.json",
-  "/tmp/xuper-remote-config.json"
+  "/opt/usr/home/owner/apps_rw/JixenTV001/data/jixen-remote-config.json",
+  "/tmp/jixen-remote-config.json"
 ];
 
 var REFRESH_INTERVAL_MS = 6 * 3600 * 1000;
@@ -96,7 +96,7 @@ function fetchJson(rawUrl, cb) {
   parsed.method = "GET";
   parsed.rejectUnauthorized = false;
   parsed.headers = {
-    "User-Agent": "XuperTV-Tizen/1.0",
+    "User-Agent": "Jixen/1.0",
     "Accept": "application/json",
     "Cache-Control": "no-cache"
   };

@@ -465,7 +465,7 @@ function verifyTokenParity(filePath, origSrc, fmtSrc) {
 }
 
 function syntaxCheck(filePath, code) {
-  const tmp = path.join(os.tmpdir(), "xuper_fmt_" + process.pid + "_" + path.basename(filePath));
+  const tmp = path.join(os.tmpdir(), "jixen_fmt_" + process.pid + "_" + path.basename(filePath));
   fs.writeFileSync(tmp, code, "utf8");
   try {
     execFileSync(process.execPath, ["--check", tmp], { stdio: "pipe" });

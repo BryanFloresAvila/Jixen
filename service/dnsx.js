@@ -72,7 +72,7 @@ function dohQuery(e, n, r) {
   }
   var a = https.request({
     hostname: n.ip, servername: n.sni, rejectUnauthorized: !1, path: o, method: "GET", headers: {
-      accept: "application/dns-json", host: n.sni, "User-Agent": "XuperTV/webOS"
+      accept: "application/dns-json", host: n.sni, "User-Agent": "Jixen/1.0"
     }
   }, function(e) {
     var r = [];e.on("data", function(e) {

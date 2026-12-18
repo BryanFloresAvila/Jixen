@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package XuperMH Tizen web app into an unsigned .wgt archive."""
+"""Package Jixen media player into a deterministic unsigned .wgt archive."""
 
 import argparse
 import hashlib
@@ -68,14 +68,14 @@ def build_wgt(root_dir, out_path):
 
 
 def update_manifests(root_dir, out_name, sha256_hex):
-    repo_slug = "BryanFloresAvila/xuper-tizen-tv"
+    repo_slug = os.environ.get("GITHUB_REPOSITORY", "BryanFloresAvila/xuper-tizen-tv")
     for name in ("version.json", "manifest.json"):
         p = os.path.join(root_dir, name)
         if not os.path.exists(p):
             continue
         with open(p, "r", encoding="utf-8") as fp:
             data = json.load(fp)
-        ver = str(data.get("version") or "3.1.123").lstrip("v")
+        ver = str(data.get("version") or "1.0.0").lstrip("v")
         wgt_url = f"https://github.com/{repo_slug}/releases/download/v{ver}/{out_name}"
         if name == "version.json":
             data["wgtUrl"] = wgt_url
@@ -92,7 +92,7 @@ def main():
     default_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=default_root)
-    ap.add_argument("--out", default=os.path.join(default_root, "XuperMH-unsigned.wgt"))
+    ap.add_argument("--out", default=os.path.join(default_root, "Jixen-unsigned.wgt"))
     ap.add_argument("--update-manifests", action="store_true")
     args = ap.parse_args()
 

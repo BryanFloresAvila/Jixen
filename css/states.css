@@ -2,7 +2,7 @@
    RUNTIME STATES: AVPLAY PLANE, 0ms SEAMLESS LIVE FULLSCREEN & ASPECT MODES
    ============================================================================= */
 
-/* Samsung Hardware AVPlay video plane (punch-through under UI chrome) */
+/* Native Hardware Video Plane (punch-through under UI chrome) */
 .avplay-object {
   display: none;
   position: absolute;
@@ -14,21 +14,21 @@
   background: transparent;
 }
 
-html.is-avplay-active,
-html.is-avplay-active body,
-html.is-avplay-active #app,
-html.is-avplay-active #screen-player,
-html.is-avplay-active #screen-player .player-stage,
-html.is-avplay-active #screen-player .player-frame {
+html.is-native-player-active,
+html.is-native-player-active body,
+html.is-native-player-active #app,
+html.is-native-player-active #screen-player,
+html.is-native-player-active #screen-player .player-stage,
+html.is-native-player-active #screen-player .player-frame {
   background: transparent;
   background-color: transparent;
 }
 
-html.is-avplay-active .avplay-object {
+html.is-native-player-active .avplay-object {
   display: block;
 }
 
-html.is-avplay-active #player-video {
+html.is-native-player-active #player-video {
   display: none;
 }
 

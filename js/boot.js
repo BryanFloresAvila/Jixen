@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  // Minimal fallback for older Tizen 3.0 Chromium 47 engines
+  // Minimal fallback for older Smart TV engines
   if (!Array.prototype.includes) {
     Array.prototype.includes = function (search, start) {
       var len = this.length >>> 0;
@@ -38,7 +38,7 @@
     } catch (_e) {}
   }
 
-  window.XuperDiag = {
+  window.JixenDiag = {
     max: DIAG_MAX,
     log: diagLog,
     get: function () {
@@ -58,43 +58,50 @@
     });
   }
 
-  // Tizen compatibility bridge (PalmSystem shim)
-  if (!window.PalmSystem) {
-    var model = "Samsung Tizen TV";
-    var ver = "9.0";
+  // Generic device info object
+  if (!window.JixenDevice) {
+    var model = "Smart TV";
+    var ver = "1.0";
     var tz = "America/Lima";
     try {
-      if (window.webapis && webapis.productinfo && typeof webapis.productinfo.getModel === "function") {
-        model = webapis.productinfo.getModel() || model;
+      var pi = window.webapis && window.webapis.productinfo;
+      if (pi && typeof pi.getModel === "function") {
+        model = pi.getModel() || model;
       }
     } catch (e) {
-      diagLog("tizen-boot.model", e);
+      diagLog("boot.model", e);
     }
     try {
-      if (window.tizen && tizen.systeminfo && typeof tizen.systeminfo.getCapability === "function") {
-        ver = String(tizen.systeminfo.getCapability("http://tizen.org/feature/platform.version") || ver);
+      var si = window.tizen && window.tizen.systeminfo;
+      if (si && typeof si.getCapability === "function") {
+        ver = String(si.getCapability("http://tizen.org/feature/platform.version") || ver);
       }
     } catch (e) {
-      diagLog("tizen-boot.version", e);
+      diagLog("boot.version", e);
     }
     try {
       if (window.Intl && Intl.DateTimeFormat) {
         tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz;
       }
     } catch (e) {
-      diagLog("tizen-boot.tz", e);
+      diagLog("boot.tz", e);
     }
-    window.PalmSystem = {
-      identifier: "XuperMHTV1.XuperMH 1",
-      country: '{"country":"PE","smartServiceCountry":"PE"}',
+    window.JixenDevice = {
+      identifier: "JixenTV001.Jixen 1",
+      modelName: model,
+      platformVersion: ver,
       timeZone: tz,
+      screenWidth: 1920,
+      screenHeight: 1080,
+      country: '{"country":"PE","smartServiceCountry":"PE"}',
       deviceInfo: JSON.stringify({ modelName: model, platformVersion: ver, screenWidth: 1920, screenHeight: 1080 }),
-      isKeyboardVisible: false,
-      platformBack: function () {
+      exit: function () {
         try {
-          if (window.tizen && tizen.application) tizen.application.getCurrentApplication().exit();
+          if (window.tizen && window.tizen.application) {
+            window.tizen.application.getCurrentApplication().exit();
+          }
         } catch (e) {
-          diagLog("tizen-boot.back", e);
+          diagLog("boot.exit", e);
         }
       }
     };

@@ -3,7 +3,7 @@
 var fs = require("fs");
 var path = require("path");
 
-var WASM_PATH = path.join(__dirname, "wasm", "xuper_core.wasm");
+var WASM_PATH = path.join(__dirname, "wasm", "jixen_core.wasm");
 var modInstance = null;
 var loadError = "";
 var wasmBytes = 0;
@@ -15,7 +15,7 @@ var wasmBytes = 0;
       return;
     }
     if (!fs.existsSync(WASM_PATH)) {
-      loadError = "xuper_core.wasm not built yet";
+      loadError = "jixen_core.wasm not built yet";
       return;
     }
     var bin = fs.readFileSync(WASM_PATH);

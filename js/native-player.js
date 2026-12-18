@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var ENGINE_KEY = "xuper_video_engine";
+  var ENGINE_KEY = "jixen_video_engine";
   var active = false;
   var paused = false;
   var currentUrl = "";
@@ -16,7 +16,7 @@
 
   function logDiag(src, err) {
     try {
-      if (window.XuperDiag && window.XuperDiag.log) window.XuperDiag.log(src, err);
+      if (window.JixenDiag && window.JixenDiag.log) window.JixenDiag.log(src, err);
     } catch (_e) {}
   }
 
@@ -94,7 +94,7 @@
 
   function setHtmlPlane(on) {
     try {
-      document.documentElement.classList.toggle("is-avplay-active", !!on);
+      document.documentElement.classList.toggle("is-native-player-active", !!on);
     } catch (e) {}
   }
 
@@ -151,7 +151,7 @@
     currentDurSec = 0;
     paused = false;
 
-    // Critical on Tizen: <object type="application/avplayer"> must be display:block
+    // Critical on Smart TV: <object type="application/avplayer"> must be display:block
     // and laid out BEFORE avplay.open() / prepareAsync(), otherwise prepareAsync stalls.
     setHtmlPlane(true);
 
@@ -344,7 +344,7 @@
   window.addEventListener("pagehide", stop);
   window.addEventListener("unload", stop);
 
-  window.XuperAVPlay = {
+  window.JixenNativePlayer = {
     isSupported: isSupported,
     isEnabled: isEnabled,
     getMode: getMode,

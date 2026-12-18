@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""LAN-accessible Samsung Tizen TV Web Emulator for xupermh_tizen.
+"""LAN-accessible Smart TV Web Emulator for Jixen Media Player.
 
-Runs the local Node backend (service/tizen-entry.js) and serves the web UI
-inside an emulated 1920x1080 Samsung TV shell with touch/keyboard remote
-control, Tizen/webOS API mocks, live error logs, and transparent reverse
+Runs the local Node backend (service/entry.js) and serves the web UI
+inside an emulated 1920x1080 TV shell with touch/keyboard remote
+control, Smart TV API mocks, live error logs, and transparent reverse
 proxying of localhost service/media/HLS streams to iPad/iPhone on the same LAN.
 """
 
@@ -200,7 +200,7 @@ class EmulatorState:
         conn = None
         try:
             conn = http.client.HTTPConnection("127.0.0.1", self.shim_port, timeout=3)
-            conn.request("POST", "/luna/ping", body=b"{}", headers={"Content-Type": "application/json"})
+            conn.request("POST", "/rpc/ping", body=b"{}", headers={"Content-Type": "application/json"})
             resp = conn.getresponse()
             raw = resp.read()
             if resp.status == 200:
@@ -267,7 +267,7 @@ EMULATOR_SHELL_HTML = r"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>XuperMH · Samsung TV Emulator</title>
+<title>Jixen · Media Player Emulator</title>
 <style>
   :root {
     --bg: #050609;
@@ -797,7 +797,7 @@ EMULATOR_SHELL_HTML = r"""<!DOCTYPE html>
 </nav>
 
 <!-- Mode 1: Draggable Translucent Floating Remote -->
-<aside class="float-remote" id="float-remote" aria-label="Mando flotante Samsung">
+<aside class="float-remote" id="float-remote" aria-label="Mando flotante">
   <div class="fr-head" id="fr-drag-handle">
     <span class="fr-handle-title">⋮⋮ Mando</span>
     <button class="fr-min" id="btn-fr-min" title="Minimizar">—</button>
@@ -893,8 +893,8 @@ EMULATOR_SHELL_HTML = r"""<!DOCTYPE html>
 <script>
 (function () {
   "use strict";
-  var MODE_KEY = "xuper_emu_mode";
-  var POS_KEY = "xuper_emu_pos";
+  var MODE_KEY = "jixen_emu_mode";
+  var POS_KEY = "jixen_emu_pos";
   var MODES = ["pad", "touch", "clean"];
   var MODE_LABELS = { pad: "Pad", touch: "Touch", clean: "Limpio" };
 
@@ -1086,7 +1086,7 @@ EMULATOR_SHELL_HTML = r"""<!DOCTYPE html>
     try {
       if (tvFrame.contentWindow) {
         tvFrame.contentWindow.postMessage({
-          type: "__xuper_dev_key",
+          type: "__jixen_dev_key",
           keyCode: Number(keyCode),
           key: key || ""
         }, "*");
@@ -1098,7 +1098,7 @@ EMULATOR_SHELL_HTML = r"""<!DOCTYPE html>
     wakePill();
     try {
       if (tvFrame.contentWindow) {
-        tvFrame.contentWindow.postMessage({ type: "__xuper_dev_snapshot" }, "*");
+        tvFrame.contentWindow.postMessage({ type: "__jixen_dev_snapshot" }, "*");
       }
     } catch (e) {}
   }
@@ -1326,9 +1326,9 @@ EMULATOR_SHELL_HTML = r"""<!DOCTYPE html>
   window.addEventListener("message", function (ev) {
     var d = ev && ev.data;
     if (!d || typeof d !== "object") return;
-    if (d.type === "__xuper_dev_log") {
+    if (d.type === "__jixen_dev_log") {
       appendLog(d.entry);
-    } else if (d.type === "__xuper_dev_snapshot_result") {
+    } else if (d.type === "__jixen_dev_snapshot_result") {
       appendLog({
         level: "snapshot",
         ts: new Date().toISOString(),
@@ -1395,7 +1395,7 @@ EMULATOR_SHELL_HTML = r"""<!DOCTYPE html>
 </html>
 """
 
-TIZEN_MOCK_JS = r"""(function () {
+PLATFORM_MOCK_JS = r"""(function () {
   "use strict";
 
   var ORIGIN = window.location.origin;
@@ -1415,7 +1415,7 @@ TIZEN_MOCK_JS = r"""(function () {
     try {
       entry.ts = entry.ts || new Date().toISOString();
       if (window.parent && window.parent !== window) {
-        window.parent.postMessage({ type: "__xuper_dev_log", entry: entry }, "*");
+        window.parent.postMessage({ type: "__jixen_dev_log", entry: entry }, "*");
       }
       if (persist && origFetch) {
         origFetch(ORIGIN + "/__dev/log", {
@@ -1536,7 +1536,7 @@ TIZEN_MOCK_JS = r"""(function () {
     application: {
       getCurrentApplication: function () {
         return {
-          appInfo: { id: "XuperMHTV1.XuperMH" },
+          appInfo: { id: "JixenTV001.Jixen" },
           exit: function () {
             postDevLog({ level: "info", message: "tizen.application.exit() called" }, false);
           }
@@ -1566,7 +1566,7 @@ TIZEN_MOCK_JS = r"""(function () {
 
   window.webapis = {
     productinfo: {
-      getModel: function () { return "Samsung Tizen TV (Dev Emulator)"; },
+      getModel: function () { return "Smart TV (Dev Emulator)"; },
       getFirmware: function () { return "T-EMULATOR-9.0"; },
       isUdPanelSupported: function () { return true; }
     }
@@ -1627,7 +1627,7 @@ TIZEN_MOCK_JS = r"""(function () {
   }
 
   function collectSnapshot() {
-    var x = window.__xuper || null;
+    var x = window.__jixen || null;
     var active = document.activeElement;
     var vid = document.querySelector("video");
     var snap = {
@@ -1665,17 +1665,17 @@ TIZEN_MOCK_JS = r"""(function () {
   window.addEventListener("message", function (ev) {
     var d = ev && ev.data;
     if (!d || typeof d !== "object") return;
-    if (d.type === "__xuper_dev_key") {
+    if (d.type === "__jixen_dev_key") {
       var code = Number(d.keyCode) || 0;
       var key = d.key || "";
       if (!code) return;
       dispatchSyntheticKey("keydown", code, key);
       setTimeout(function () { dispatchSyntheticKey("keyup", code, key); }, 40);
-    } else if (d.type === "__xuper_dev_snapshot") {
+    } else if (d.type === "__jixen_dev_snapshot") {
       var snap = collectSnapshot();
       postDevLog(snap, true);
       if (window.parent && window.parent !== window) {
-        window.parent.postMessage({ type: "__xuper_dev_snapshot_result", snapshot: snap.detail }, "*");
+        window.parent.postMessage({ type: "__jixen_dev_snapshot_result", snapshot: snap.detail }, "*");
       }
     }
   });
@@ -1686,25 +1686,25 @@ TIZEN_MOCK_JS = r"""(function () {
 def transform_index_html(raw_bytes):
     html = raw_bytes.decode("utf-8", "replace")
     html = re.sub(
-        r"<script\s+type=[\"']module[\"']>\s*import\s*\{\s*Service\s*\}\s*from\s*['\"]wrt:service['\"];\s*window\.__tizenWrtService\s*=\s*Service;\s*</script>",
+        r"<script\s+type=[\"']module[\"']>\s*import\s*\{\s*Service\s*\}\s*from\s*['\"]wrt:service['\"];\s*window\.__jixenNativeService\s*=\s*Service;\s*</script>",
         "<!-- dev-emulator: wrt:service stubbed -->",
         html,
         flags=re.IGNORECASE,
     )
     html = html.replace(
         '<script src="$WEBAPIS/webapis/webapis.js"></script>',
-        '<script src="/__dev/tizen-mock.js"></script>',
+        '<script src="/__dev/platform-mock.js"></script>',
     )
     html = html.replace(
         "<script src='$WEBAPIS/webapis/webapis.js'></script>",
-        '<script src="/__dev/tizen-mock.js"></script>',
+        '<script src="/__dev/platform-mock.js"></script>',
     )
     return html.encode("utf-8")
 
 
 class DevEmulatorHandler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
-    server_version = "XuperDevEmulator/1.0"
+    server_version = "JixenDevEmulator/1.0"
 
     def log_message(self, fmt, *args):
         # Quiet normal asset logs; errors still surface via stderr
@@ -1759,11 +1759,11 @@ class DevEmulatorHandler(BaseHTTPRequestHandler):
             return
 
         if pathname in (
-            "/__dev/tizen-mock.js",
+            "/__dev/platform-mock.js",
             "/app/$WEBAPIS/webapis/webapis.js",
             "/$WEBAPIS/webapis/webapis.js",
         ) and self.command in ("GET", "HEAD"):
-            self._send_bytes(200, "application/javascript; charset=utf-8", TIZEN_MOCK_JS.encode("utf-8"), head_only=head_only)
+            self._send_bytes(200, "application/javascript; charset=utf-8", PLATFORM_MOCK_JS.encode("utf-8"), head_only=head_only)
             return
 
         if pathname == "/__dev/log" and self.command == "POST":
@@ -1936,7 +1936,7 @@ class DevEmulatorHandler(BaseHTTPRequestHandler):
             self._send_json(403, {"returnValue": False, "errorText": "Port not allowed: " + str(target_port)})
             return
 
-        if rest_path.startswith("/luna/abortMedia") or rest_path.startswith("/media/abort"):
+        if rest_path.startswith("/rpc/abortMedia") or rest_path.startswith("/media/abort"):
             state.stop_remux()
 
         length = int(self.headers.get("Content-Length") or 0)
@@ -1978,8 +1978,8 @@ class DevEmulatorHandler(BaseHTTPRequestHandler):
                 if (
                     state.ffmpeg_bin
                     and target_port == state.shim_port
-                    and rest_path.startswith("/luna/resolve")
-                    and not rest_path.startswith("/luna/resolveLive")
+                    and rest_path.startswith("/rpc/resolve")
+                    and not rest_path.startswith("/rpc/resolveLive")
                 ):
                     try:
                         jdata = json.loads(rewritten.decode("utf-8", "replace"))
@@ -2082,11 +2082,11 @@ def wait_for_service_health(shim_port, proc, timeout_sec=10.0):
 
 def start_node_service(state):
     os.makedirs(DEV_DATA_DIR, exist_ok=True)
-    entry_js = os.path.join(PROJECT_ROOT, "service", "tizen-entry.js")
+    entry_js = os.path.join(PROJECT_ROOT, "service", "entry.js")
     env = os.environ.copy()
-    env["XUPER_DATA_DIR"] = DEV_DATA_DIR
-    env["XUPER_DEVICE_FILE"] = os.path.join(DEV_DATA_DIR, "xuper-device.json")
-    env["XUPER_SHIM_PORT"] = str(state.shim_port)
+    env["JIXEN_DATA_DIR"] = DEV_DATA_DIR
+    env["JIXEN_DEVICE_FILE"] = os.path.join(DEV_DATA_DIR, "jixen-device.json")
+    env["JIXEN_BUS_PORT"] = str(state.shim_port)
 
     log_fp = open(SERVICE_LOG_PATH, "ab")
     state.service_log_fp = log_fp
@@ -2130,12 +2130,12 @@ def stop_node_service(state):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="XuperMH Samsung TV Web Emulator")
+    ap = argparse.ArgumentParser(description="Jixen Media Player Emulator")
     ap.add_argument("--host", default="127.0.0.1", help="Bind address (default: 127.0.0.1)")
     ap.add_argument("--lan", action="store_true", help="Bind on 0.0.0.0 for LAN access from iPad/iPhone")
     ap.add_argument("--port", type=int, default=8080, help="HTTP port for emulator (default: 8080)")
-    ap.add_argument("--shim-port", type=int, default=18550, help="Backend webos-service shim port (default: 18550)")
-    ap.add_argument("--no-service", action="store_true", help="Do not spawn service/tizen-entry.js")
+    ap.add_argument("--shim-port", type=int, default=18550, help="Backend local-bus RPC port (default: 18550)")
+    ap.add_argument("--no-service", action="store_true", help="Do not spawn service/entry.js")
     args = ap.parse_args()
 
     bind_host = "0.0.0.0" if args.lan else args.host
@@ -2159,7 +2159,7 @@ def main():
 
     lan_ip = detect_lan_ip()
     print("============================================================")
-    print("XuperMH Samsung TV Web Emulator running")
+    print("Jixen Media Player Emulator running")
     print("  Local URL : http://127.0.0.1:%d/" % args.port)
     if bind_host == "0.0.0.0":
         print("  LAN URL   : http://%s:%d/" % (lan_ip, args.port))

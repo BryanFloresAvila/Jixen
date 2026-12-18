@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 260" width="920" height="260" role="img" aria-label="Jixen Media Player">
+  <defs>
+    <linearGradient id="jx-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="50%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <filter id="jx-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect x="2" y="2" width="916" height="256" rx="28" fill="#08090C" stroke="#1E293B" stroke-width="2"/>
+
+  <!-- Subtle OLED ambient glow behind monogram -->
+  <circle cx="170" cy="130" r="90" fill="#3B82F6" opacity="0.08"/>
+
+  <!-- JX Monogram (J-Play in Electric Blue + X right strokes in White Ink) -->
+  <g transform="translate(88, 52)" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- J hook + play triangle -->
+    <path d="M 60 12 L 60 104 A 34 34 0 1 1 14 72" stroke="url(#jx-blue)" stroke-width="14" filter="url(#jx-glow)"/>
+    <path d="M 60 12 L 136 68 L 82 108" stroke="url(#jx-blue)" stroke-width="14"/>
+    <!-- X right chevrons (White Ink) -->
+    <path d="M 182 22 L 146 58" stroke="#F5F6FA" stroke-width="13"/>
+    <path d="M 146 78 L 188 122" stroke="#F5F6FA" stroke-width="13"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="328" y="156" fill="#F5F6FA" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="118" font-weight="300" letter-spacing="-2">jixen</text>
+
+  <!-- Subtitle -->
+  <text x="334" y="196" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="500" letter-spacing="4.2">MEDIA PLAYER &#8226; BY JEEDX</text>
+
+  <!-- Minimal palette dots -->
+  <g transform="translate(768, 222)">
+    <circle cx="0" cy="0" r="6" fill="#101218" stroke="#334155" stroke-width="1.5"/>
+    <circle cx="22" cy="0" r="6" fill="#3B82F6"/>
+    <circle cx="44" cy="0" r="6" fill="#E50914"/>
+    <circle cx="66" cy="0" r="6" fill="#F5F6FA"/>
+  </g>
+</svg>

@@ -4,22 +4,22 @@
   /* === SECTION: SAFE HTML & LAZY SNAPSHOT HELPERS === */
   function _diag(src, err) {
   try {
-    window.XuperDiag && window.XuperDiag.log && window.XuperDiag.log(src, err)
+    window.JixenDiag && window.JixenDiag.log && window.JixenDiag.log(src, err)
   } catch (_e) {}
 }
 function _esc(v) {
-    return window.XuperSafe && window.XuperSafe.escapeHtml ? window.XuperSafe.escapeHtml(v): String(v == null ? "": v).replace(/[&<>"']/g, function(c) {
+    return window.JixenSafe && window.JixenSafe.escapeHtml ? window.JixenSafe.escapeHtml(v): String(v == null ? "": v).replace(/[&<>"']/g, function(c) {
       return {
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[c]
     })
   }
   function _loadPortalSnapshot(cb) {
-    if (window.XuperPortalLoader && window.XuperPortalLoader.load)return window.XuperPortalLoader.load(cb);
-    var e = window.XUPERTV_PORTAL;
+    if (window.JixenPortalLoader && window.JixenPortalLoader.load)return window.JixenPortalLoader.load(cb);
+    var e = window.JIXEN_PORTAL;
     cb(e ? null: new Error("no snapshot"), e || null)
   }
-  var e = "3.1.130";
+  var e = "1.0.0";
   function t(e) {
     return'<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3.2l4.1 8.3 9.2 1.3-6.7 6.5 1.6 9.1-8.2-4.3-8.2 4.3 1.6-9.1-6.7-6.5 9.2-1.3z" fill="'+(e ? "currentColor": "none")+'" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>'
   }
@@ -80,7 +80,7 @@ function _esc(v) {
     }
   }
   f("Destacado", 5, 1), f("Película", 7, 2), f("Serie", 7, 3), f("Gratis", 5, 4), f("Infantil", 8, 5), f("UHD", 4, 6), f("Extra", 4, 7);
-  var v = window.XUPERTV_API || {}, h = /[?&]service=([^&]+)/.exec(window.location.search || "");
+  var v = window.JIXEN_API || {}, h = /[?&]service=([^&]+)/.exec(window.location.search || "");
   h && (v.devServiceUrl = decodeURIComponent(h[1]));
   var g = {
     loading: !1, source: "demo", error: null
@@ -272,25 +272,13 @@ function _esc(v) {
 
   /* === SECTION: STATE, PORTAL & CATALOG === */
   function F() {
-    var e = window.XUPERTV_CATALOG;
+    var e = window.JIXEN_CATALOG;
     return e ? C(e): []
   }
   function V() {
-    return!window.PalmServiceBridge || window.webOS && window.webOS.service || (window.webOS = window.webOS || {}, window.webOS.service = {
-      request: function(e, t) {
-        t = t || {};var a = new window.PalmServiceBridge;a.onservicecallback = function(e) {
-          var a;try {
-            a = JSON.parse(e)
-          } catch (t) {
-            a = {
-              returnValue: !1, errorText: e
-            }
-          }!1 === a.returnValue ? t.onFailure && t.onFailure(a): t.onSuccess && t.onSuccess(a)
-        };var n = t.method ? e.replace(/\/$/, "")+"/"+t.method: e;return a.call(n, JSON.stringify(t.parameters || {})), a
-      }
-    }), !!(window.webOS && window.webOS.service && window.webOS.service.request)
+    return!!(window.JixenBridge && "function" == typeof window.JixenBridge.request)
   }
-  var R = "La TV tiene bloqueado el servicio de XuperTV. Desenchufa la TV 10 segundos y vuelve a abrir la app; si sigue igual, reinstala con el instalador.", B = 8910;
+  var R = "El servicio local de Jixen no responde. Reinicia la aplicación e inténtalo de nuevo.", B = 8910;
   var H = {
     live: null, vod: null
   };
@@ -306,7 +294,7 @@ function _esc(v) {
     } catch (e) {}
   }
   function z(e, t, a, n) {
-    var r = v.serviceId || "com.webosflux.xuptertv.fidelity.service", i = !1, o = n || parseInt(v.timeoutMs, 10) || 2e4, l = null, s = !1;
+    var r = v.serviceId || "app.jixen.media.service", i = !1, o = n || parseInt(v.timeoutMs, 10) || 2e4, l = null, s = !1;
     function d(n, r) {
       var c, u;
       if (!i)return n && !s && /denied|permission|not permitted/i.test(String(n)) ? (s = !0, void function(e, t, a, n) {
@@ -336,13 +324,13 @@ function _esc(v) {
       }(e, t, d, o)): (i = !0, l && (clearTimeout(l), l = null), void a(n ? (c = n, u = String(null == c ? "": c), /denied|permission|not permitted/i.test(u) ? R+" ("+u+")": u): n, r))
     }
     if (l = setTimeout(function() {
-      d("El servicio de la TV no respondió en "+Math.round(o/1e3)+" s. Desenchufa la TV de la corriente 10 segundos y vuelve a abrir la app.", null)
-    }, o+1e3), V() && window.PalmServiceBridge)try {
-      return window.webOS.service.request("luna://"+r, {
-        method: e, parameters: t || {}, timeout: n || parseInt(v.timeoutMs, 10) || 2e4, onSuccess: function(e) {
+      d("El servicio local no respondió en "+Math.round(o/1e3)+" s. Inténtalo de nuevo.", null)
+    }, o+1e3), V())try {
+      return window.JixenBridge.request(e, t || {}, {
+        timeoutMs: n || parseInt(v.timeoutMs, 10) || 2e4, onSuccess: function(e) {
           d(null, e)
         }, onFailure: function(e) {
-          d(e && e.errorText || "Error del servicio XuperTV", null)
+          d(e && e.errorText || "Error del servicio Jixen", null)
         }
       }), !0
     } catch (e) {
@@ -352,7 +340,7 @@ function _esc(v) {
       var t = [];for (var a in e)Object.prototype.hasOwnProperty.call(e, a) && t.push(encodeURIComponent(a)+"="+encodeURIComponent(e[a]));return t.join("&")
     }(t || {}), function(e, t) {
       d(e, t)
-    }, null), !0): (d("El servicio XuperTV no está disponible", null), !1)
+    }, null), !0): (d("El servicio Jixen no está disponible", null), !1)
   }
   function j() {
     if (!m.refreshing) {
@@ -381,7 +369,7 @@ function _esc(v) {
         if (!done) {
           done = !0, safety && (clearTimeout(safety), safety = null), m.refreshing = !1, m.lastSync = Date.now(), commit(), $(), a && m.retryTimer && (clearTimeout(m.retryTimer), m.retryTimer = null), a || u.length || _loadPortalSnapshot(function(err, snap) {
             var t = snap ? C(snap): [];t.length && !u.length && (q(t, "portal-snapshot", !0), $())
-          }), a || m.retryTimer || (m.error = m.error || "El portal de XuperTV no respondió desde tu red", en("El portal de XuperTV no respondió. Reintentando en 20 segundos…"), m.retryTimer = setTimeout(function() {
+          }), a || m.retryTimer || (m.error = m.error || "El portal de Jixen no respondió desde tu red", en("El portal de Jixen no respondió. Reintentando en 20 segundos…"), m.retryTimer = setTimeout(function() {
             m.retryTimer = null, j()
           }, 2e4))
         }
@@ -409,15 +397,15 @@ function _esc(v) {
   function X() {
     if (v.enabled)if ("portal" !== v.mode)if ("static" !== v.mode) {
       var e = w("catalog");
-      "xuper" !== v.mode || x() ? e ? (g.loading = !0, $(), E(e, function(e, t) {
+      "jixen" !== v.mode || x() ? e ? (g.loading = !0, $(), E(e, function(e, t) {
         g.loading = !1;var a = function(e) {
           if (!e || "object" != typeof e)return"";var t = e.returnCode || e.code || e.errorCode || "", a = e.errorMessage || e.message || e.msg || "";return t || a ? (t ? String(t)+": ": "")+(a ? String(a): "La API rechazó la petición"): ""
         }(t);if (e || a || !q(C(t), "api")) {
           var n = e || a || "La API no devolvió películas";W("bundled-fallback", n) || (g.error = n)
         } $()
-      }, "xuper" === v.mode ? {
+      }, "jixen" === v.mode ? {
         method: "POST", body: M("catalog")
-      }: null)): v.useBundledCatalog ? W("bundled", null): g.error = "Falta baseUrl/catalogUrl del catálogo autorizado": g.error = "Falta la sesión XuperTV (userId, userToken y portalCode)"
+      }: null)): v.useBundledCatalog ? W("bundled", null): g.error = "Falta baseUrl/catalogUrl del catálogo autorizado": g.error = "Falta la sesión Jixen (userId, userToken y portalCode)"
     } else W("bundled", null);
     else!function() {
       !1 !== v.refresh ? j(): _loadPortalSnapshot(function(err, snap) {
@@ -462,11 +450,11 @@ function _esc(v) {
       } else e._detailsLoaded = !0, e.episodes || (e.episodes = []), e.seasons || (e.seasons = []);var l = e._detailWait || [];e._detailWait = [];for (var s = l.length > 0, d = 0;d < l.length;d++)l[d](e);te.detail === e && "detail" === te.screen && (pr(e), ur(), s || Ve && Ve.src && !Ve.paused || Ks(e, te.detailEpisode))
     });
     var a = w("detail");
-    return v.enabled && a && ("xuper" !== v.mode || x()) ? (e._detailLoading = !0, void E(a.replace("{id}", encodeURIComponent(e.id)), function(a, n) {
+    return v.enabled && a && ("jixen" !== v.mode || x()) ? (e._detailLoading = !0, void E(a.replace("{id}", encodeURIComponent(e.id)), function(a, n) {
       if (e._detailLoading = !1, !a) {
         var r = C(n), i = r.length ? r[0]: n && (n.item || n.movie || n);i && "object" == typeof i && (G(e, i), e._detailsLoaded = !0, te.detail === e && "detail" === te.screen && (pr(e), ur(), Ve && Ve.src && !Ve.paused || Ks(e, te.detailEpisode)))
       } t(e)
-    }, "xuper" === v.mode ? {
+    }, "jixen" === v.mode ? {
       method: "POST", body: M("detail", e.id)
     }: null)): t(e)
   }
@@ -512,7 +500,7 @@ function _esc(v) {
     }, crOn: !1, favs: {}, adultEnabled: !1, liveFavorites: {}
   };
   window.X = te;
-  var ae = "xuper_local_profile_v1", ne = "xuper_global_playback_v1", re = {
+  var ae = "jixen_local_profile_v1", ne = "jixen_global_playback_v1", re = {
     id: "", createdAt: 0, history: []
   };
   function ie(e, t) {
@@ -560,24 +548,24 @@ function _esc(v) {
     var e = ie(ne, null);
     if (e)for (var t in te.playback)te.playback.hasOwnProperty(t) && void 0 !== e[t] && (te.playback[t] = e[t]);
     try {
-      localStorage.getItem("xuper_legacy_smooth_v1") && (localStorage.removeItem("xuper_legacy_smooth_v1"), "smooth" === te.playback.streamMode && (te.playback.streamMode = "normal", te.streamMode = "normal", oe(ne, te.playback)))
+      localStorage.getItem("jixen_legacy_smooth_v1") && (localStorage.removeItem("jixen_legacy_smooth_v1"), "smooth" === te.playback.streamMode && (te.playback.streamMode = "normal", te.streamMode = "normal", oe(ne, te.playback)))
     } catch (e) {}
     try {
-      if (!localStorage.getItem("xuper_smooth_modes_purged_v1")) {
-        localStorage.setItem("xuper_smooth_modes_purged_v1", "1");
-        var a = localStorage.getItem("xuper_stream_modes_v1");
+      if (!localStorage.getItem("jixen_smooth_modes_purged_v1")) {
+        localStorage.setItem("jixen_smooth_modes_purged_v1", "1");
+        var a = localStorage.getItem("jixen_stream_modes_v1");
         if (a) {
           var n, r = JSON.parse(a), i = {};
           for (n in r)r.hasOwnProperty(n) && !0 !== r[n] && (i[n] = r[n]);
-          localStorage.setItem("xuper_stream_modes_v1", JSON.stringify(i))
+          localStorage.setItem("jixen_stream_modes_v1", JSON.stringify(i))
         }
       }
     } catch (e) {}
     try {
-      localStorage.getItem("xuper_subtitle_pref_v2") || (te.playback.subtitle = !1, localStorage.setItem("xuper_subtitle_pref_v2", "1"), oe(ne, te.playback))
+      localStorage.getItem("jixen_subtitle_pref_v2") || (te.playback.subtitle = !1, localStorage.setItem("jixen_subtitle_pref_v2", "1"), oe(ne, te.playback))
     } catch (e) {}
     try {
-      localStorage.getItem("xuper_aspect_contain_v1") || (te.playback.screen = 1, localStorage.setItem("xuper_aspect_contain_v1", "1"), oe(ne, te.playback))
+      localStorage.getItem("jixen_aspect_contain_v1") || (te.playback.screen = 1, localStorage.setItem("jixen_aspect_contain_v1", "1"), oe(ne, te.playback))
     } catch (e) {}
     var o = ie(ae, null);
     o && o.id ? (re = o).history && re.history.length || (re.history = []): (re.id = "TV-"+String(Date.now()).slice(-8), re.createdAt = Date.now(), oe(ae, re)), re.favs || (re.favs = {}), re.liveFavorites || (re.liveFavorites = {}), re.uiScaleMode || (re.uiScaleMode = "auto"), te.favs = re.favs, te.liveFavorites = re.liveFavorites, te.adultEnabled = !0 === re.adultEnabled
@@ -792,11 +780,11 @@ function _esc(v) {
     "player" !== e && (te.channelsOpen || qe && qe.classList.contains("is-active")) && Fd();
     for (var t = document.querySelectorAll(".screen"), a = 0;a < t.length;a++)t[a].classList.remove("is-active");
     var r = n("screen-"+e);
-    if (r && r.classList.add("is-active"), te.screen = e, "home" !== e && (!window.__xuperSeamlessLive || "player" !== e) && za(), "player" !== e && te.episodeBrowserOpen && al(!0), "player" !== e && te.categoryPickerOpen && Yl(!0), "player" !== e && "detail" !== e) {
+    if (r && r.classList.add("is-active"), te.screen = e, "home" !== e && (!window.__jixenSeamlessLive || "player" !== e) && za(), "player" !== e && te.episodeBrowserOpen && al(!0), "player" !== e && te.categoryPickerOpen && Yl(!0), "player" !== e && "detail" !== e) {
       var i = n("screen-detail");
       i && (i.style.backgroundImage = "none", i.classList.remove("is-synopsis-open")), Hi && Tl(), Bi && $o();
       var o = n("screen-player");
-      o && (o.classList.remove("is-mini"), o.classList.remove("is-active")), window.__xuperSeamlessLive ? exitSeamlessLive("home" !== e): zs(), Qi++, so = [], Ri && (Ri.innerHTML = "")
+      o && (o.classList.remove("is-mini"), o.classList.remove("is-active")), window.__jixenSeamlessLive ? exitSeamlessLive("home" !== e): zs(), Qi++, so = [], Ri && (Ri.innerHTML = "")
     }
     aa()
   }
@@ -813,7 +801,7 @@ function _esc(v) {
       if ("player" === te.screen)return _nextEpState ? void _cancelNextEpCountdown(): Wn ? void $n(): mt ? void Bs(!1): Fa ? void $l(): te.episodeBrowserOpen ? (Ft = Date.now(), void al()): Bi ? void $o(): void (te.channelsOpen ? Fd(): te.infobar ? oi(): te.vodInfobarVisible ? si(): function() {
         oi(), si(), $n();var e = te.playerReturn;if (e && "detail" === e.screen) {
           var t = n("screen-player"), a = n("screen-detail");try {
-            window.XuperAVPlay && window.XuperAVPlay.isActive() && window.XuperAVPlay.stop()
+            window.JixenNativePlayer && window.JixenNativePlayer.isActive() && window.JixenNativePlayer.stop()
           } catch (e) {} if (t && (t.classList.add("is-mini"), t.classList.add("is-active")), a && a.classList.add("is-active"), te.screen = "detail", Ve && !Ve.paused)try {
             Ve.pause()
           } catch (e) {} var r = !1;if (te.detailNeedsRebuild && te.detail) {
@@ -858,7 +846,7 @@ function _esc(v) {
           if (0 !== te.tab)return ea(0, !0), void (tt[0] && kt(tt[0]));
           var _nowB = Date.now();
           if (_nowB-_exitBackAt > 2500)return _exitBackAt = _nowB, void en("Pulsa Volver otra vez para salir");
-          _exitBackAt = 0, window.webOSTV && window.webOSTV.platformBack ? window.webOSTV.platformBack(): window.PalmSystem && window.PalmSystem.platformBack && window.PalmSystem.platformBack()
+          _exitBackAt = 0, window.JixenBridge && window.JixenBridge.exitApp ? window.JixenBridge.exitApp(): window.JixenDevice && window.JixenDevice.exit && window.JixenDevice.exit()
         }
       } else {
         if (Ot && Ot.isOpen("seasonPopup"))return void Ot.close("seasonPopup");
@@ -986,13 +974,13 @@ function _esc(v) {
       var f = 10252 === t || "MediaPlayPause" === a, u = !f && (415 === t || "MediaPlay" === a || "Play" === a), p = 19 === t || "MediaPause" === a || "Pause" === a, v = 417 === t || "MediaFastForward" === a || "FastForward" === a, h = 412 === t || "MediaRewind" === a || "Rewind" === a, g = 413 === t || "MediaStop" === a || "Stop" === a;
       if ("player" === te.screen) {
         if (f)return ni(), void (e.preventDefault && e.preventDefault());
-        if (u)return dd = !1, window.XuperAVPlay && window.XuperAVPlay.isActive() ? window.XuperAVPlay.isPaused() && (window.XuperAVPlay.resume(), ai("none"), ii()): Ve && Ve.paused && (Ts(), ai("none"), ii()), void (e.preventDefault && e.preventDefault());
+        if (u)return dd = !1, window.JixenNativePlayer && window.JixenNativePlayer.isActive() ? window.JixenNativePlayer.isPaused() && (window.JixenNativePlayer.resume(), ai("none"), ii()): Ve && Ve.paused && (Ts(), ai("none"), ii()), void (e.preventDefault && e.preventDefault());
         if (p) {
-          if (window.XuperAVPlay && window.XuperAVPlay.isActive()) {
-            if (!window.XuperAVPlay.isPaused()) {
+          if (window.JixenNativePlayer && window.JixenNativePlayer.isActive()) {
+            if (!window.JixenNativePlayer.isPaused()) {
               dd = !0;
               try {
-                window.XuperAVPlay.pause()
+                window.JixenNativePlayer.pause()
               } catch (e) {
                 _diag("avplay.pause", e)
               }
@@ -1294,7 +1282,7 @@ function _esc(v) {
       var e = n("home-tabs");
       r(e), e.classList.add("scrollable"), e.classList.add("is-expanded"), tt = [];
       var t = a("div", "tabs-brand"), i = a("div", "tabs-mark"), o = a("img", "tabs-mark-img"), l = a("div", "tabs-brand-text");
-      o.src = "images/logo-mark.png", o.alt = "Xuper", i.appendChild(o), l.appendChild(a("div", "tabs-word", "XUPER")), l.appendChild(a("div", "tabs-tag", "Samsung TV")), t.appendChild(i), t.appendChild(l), e.appendChild(t);
+      o.src = "images/logo-mark.png", o.alt = "Jixen", i.appendChild(o), l.appendChild(a("div", "tabs-word", "jixen")), l.appendChild(a("div", "tabs-tag", "MEDIA PLAYER")), t.appendChild(i), t.appendChild(l), e.appendChild(t);
       for (var s = 0;s < Y.length;s++) {
         0 === s && e.appendChild(a("div", "tabs-group", "En vivo")), 1 === s && e.appendChild(a("div", "tabs-group", "Explorar")), "history" === Y[s].action && e.appendChild(a("div", "tabs-group", "Tu biblioteca"));
         var d = a("div", "tab-item focusable");
@@ -1597,7 +1585,7 @@ function _esc(v) {
   function va() {
     var e = null;
     try {
-      var t = localStorage.getItem("xuper_m3u_addons");
+      var t = localStorage.getItem("jixen_m3u_addons");
       if (t) {
         var a = JSON.parse(t);
         Array.isArray(a) && a.length && (e = a)
@@ -1616,7 +1604,7 @@ function _esc(v) {
         }
       } else i.push(pa[l]), n[pa[l].id] = !0, o = !0;
       if (o)try {
-        localStorage.setItem("xuper_m3u_addons", JSON.stringify(i))
+        localStorage.setItem("jixen_m3u_addons", JSON.stringify(i))
       } catch (t) {
         _diag("addons.save", t)
       }
@@ -1624,7 +1612,7 @@ function _esc(v) {
     }
     var c = pa.slice();
     try {
-      localStorage.setItem("xuper_m3u_addons", JSON.stringify(c))
+      localStorage.setItem("jixen_m3u_addons", JSON.stringify(c))
     } catch (t) {
       _diag("addons.save", t)
     }
@@ -1632,7 +1620,7 @@ function _esc(v) {
   }
   function ha(e) {
     try {
-      localStorage.setItem("xuper_m3u_addons", JSON.stringify(e || []))
+      localStorage.setItem("jixen_m3u_addons", JSON.stringify(e || []))
     } catch (e) {
       _diag("addons.save", e)
     }
@@ -1743,7 +1731,7 @@ function _esc(v) {
     }()), "home" === te.screen ? Ja(!1): "player" === te.screen && ns(0), en("Mostrando todos los canales"), e && kt(e)
   }
   function exitSeamlessLive(e) {
-    window.__xuperSeamlessLive = !1;
+    window.__jixenSeamlessLive = !1;
     try {
       document.documentElement.classList.remove("is-live-seamless-fs")
     } catch (t) {}
@@ -1753,7 +1741,7 @@ function _esc(v) {
     if (Ta++, Ea = "", La && (clearTimeout(La), La = null), me && me.classList.remove("is-preview-playing", "is-preview-loading"), ka && (ka.textContent = ""), _a) {
       _a.onloadeddata = _a.oncanplay = _a.onplaying = _a.ontimeupdate = _a.onerror = null;
       try {
-        window.XuperHLS && window.XuperHLS.detach(_a)
+        window.JixenHLS && window.JixenHLS.detach(_a)
       } catch (e) {}
       try {
         _a.muted = !0, _a.pause()
@@ -1782,8 +1770,8 @@ function _esc(v) {
               }, _a.onerror = function() {
                 a === Ta && (me.classList.remove("is-preview-loading", "is-preview-playing"), ka && (ka.textContent = ""))
               };try {
-                _a.muted = !1, _a.volume = 1, _a.removeAttribute("muted");if (window.XuperHLS && window.XuperHLS.isSupported() && window.XuperHLS.isHlsUrl(n)) {
-                  window.XuperHLS.attach(_a, n, {
+                _a.muted = !1, _a.volume = 1, _a.removeAttribute("muted");if (window.JixenHLS && window.JixenHLS.isSupported() && window.JixenHLS.isHlsUrl(n)) {
+                  window.JixenHLS.attach(_a, n, {
                     onError: _a.onerror
                   })
                 } else {
@@ -1852,7 +1840,7 @@ function _esc(v) {
       $a(t, e)
     })
   }
-  var _LIVE_CACHE_KEY = "xuper_live_cache_v1", _LIVE_CACHE_TTL = 6048e5, _liveCatsBusy = !1;
+  var _LIVE_CACHE_KEY = "jixen_live_cache_v1", _LIVE_CACHE_TTL = 6048e5, _liveCatsBusy = !1;
   function _loadLiveBootCache() {
     try {
       var e = localStorage.getItem(_LIVE_CACHE_KEY);
@@ -2055,7 +2043,7 @@ function _esc(v) {
       r && (r.textContent = _aspectLabel(Zi));
       var i = Pe.querySelector(".pi-quality");
       if (i) {
-        var o = window.__xuperSeamlessLive && _a ? _a: Ve, l = o && Number(o.videoHeight) || 0;
+        var o = window.__jixenSeamlessLive && _a ? _a: Ve, l = o && Number(o.videoHeight) || 0;
         i.textContent = l >= 2e3 ? "4K": l >= 1e3 ? "1080p": l >= 700 ? "720p": l > 0 ? "SD": J[te.channel] && J[te.channel].uhd ? "4K": "HD"
       }
       Pd()
@@ -2156,28 +2144,7 @@ function _esc(v) {
               e && (e.style.display = "block");
               var t = n("du-progress-bar"), i = n("du-status-text"), o = n("du-status-subtext"), l = n("du-footer-actions");
               l && r(l), t && (t.style.width = "4%"), i && (i.textContent = "Iniciando descarga..."), o && (o.textContent = "Por favor no apagues la TV ni salgas de la aplicación.");
-              var s = v.serviceId || "com.webosflux.xuptertv.fidelity.service";
-              if (V() && window.PalmServiceBridge)try {
-                return void window.webOS.service.request("luna://"+s, {
-                  method: "applyUpdate", parameters: {
-                    ipkUrl: Aa.ipkUrl, targetVersion: Aa && (Aa.latestVersion || Aa.version) || "", subscribe: !0
-                  }, subscribe: !0, resubscribe: !1, onSuccess: function(e) {
-                    e && (void 0 !== e.percent && t && (t.style.width = Math.min(100, Math.max(0, e.percent))+"%"), e.message && i && (i.textContent = e.message), "success" === e.state && (i && (i.textContent = "¡Actualización completada! Reiniciando XuperTV..."), t && (t.style.width = "100%"), setTimeout(function() {
-                      try {
-                        window.location.reload()
-                      } catch (e) {}
-                    }, 4e3)))
-                  }, onFailure: function(e) {
-                    Oa = !1;var t = e && e.errorText || "Error durante la instalación", n = t;if (/denied|permission|not permitted|method.*not|no existe/i.test(String(t)) && (n = "El instalador de la TV está desactualizado. Desenchufa la TV 30 segundos, vuelve a abrir XuperTV y busca la actualización de nuevo."), i && (i.textContent = "Error: "+n), o && (o.textContent = "Comprueba tu red o intenta más tarde."), l) {
-                      r(l);var s = a("button", "du-btn du-btn-secondary focusable", "Cerrar");s._activate = function() {
-                        an()
-                      }, l.appendChild(s), kt(s)
-                    }
-                  }
-                })
-              } catch (e) {
-                Oa = !1, i && (i.textContent = "Error: "+(e && e.message))
-              } else if (i && (i.textContent = "Sincronización automática activa"), Oa = !1, l) {
+              if (i && (i.textContent = "Sincronización automática activa"), Oa = !1, l) {
                 var d = a("button", "du-btn du-btn-secondary focusable", "Cerrar");
                 d._activate = function() {
                   an()
@@ -2227,7 +2194,7 @@ function _esc(v) {
       }
     }
   }
-  var nn = "xuper_telegram_notice_v1", rn = 0;
+  var nn = "jixen_notice_v1", rn = 0;
   function on() {
     try {
       return!!localStorage.getItem(nn)
@@ -2237,7 +2204,7 @@ function _esc(v) {
   }
   function ln() {}
   function sn() {}
-  var dn = "xuper_donations_notice_v1", cn = 0;
+  var dn = "jixen_donations_notice_v1", cn = 0;
   function un() {}
   function pn() {}
   function fn() {}
@@ -2703,7 +2670,7 @@ function _esc(v) {
       }
       var o = xs();
       o < 0 && (o = 0);
-      var l = Ve && Ve.videoWidth && Ve.videoHeight ? Ve.videoWidth+"x"+Ve.videoHeight: "Auto / En buffer", s = Ve ? ["0 (Vacío)", "1 (Metadata)", "2 (Cuadro actual)", "3 (Suficiente)", "4 (Buffer lleno)"][Ve.readyState] || Ve.readyState: "-", d = Ve ? ["0 (Vacío)", "1 (Inactivo/OK)", "2 (Cargando datos)", "3 (Sin señal)"][Ve.networkState] || Ve.networkState: "-", c = n >= 8 ? "#4ade80": n >= 3 ? "#facc15": "#f87171", u = '<div class="thud-header"><span class="thud-title">⚡ TELEMETRÍA XUPERTV</span><span class="thud-close-hint">[Tecla Azul / Back: Cerrar]</span></div><div class="thud-body"><div class="thud-row"><span class="thud-label">Canal / Título:</span> <span class="thud-val thud-highlight">'+String(e+t).slice(0, 42)+'</span></div><div class="thud-row"><span class="thud-label">Modo reproducción:</span> <span class="thud-val">'+a+'</span></div><div class="thud-row"><span class="thud-label">Resolución video:</span> <span class="thud-val">'+l+'</span></div><div class="thud-row"><span class="thud-label">Buffer disponible:</span> <span class="thud-val" style="color:'+c+'; font-weight:bold;">'+n.toFixed(1)+' seg</span></div><div class="thud-row"><span class="thud-label">Frames descartados:</span> <span class="thud-val">'+o+'</span></div><div class="thud-row"><span class="thud-label">ReadyState:</span> <span class="thud-val">'+s+'</span></div><div class="thud-row"><span class="thud-label">NetworkState:</span> <span class="thud-val">'+d+'</span></div><div class="thud-row"><span class="thud-label">Anti-Censura DNS:</span> <span class="thud-val" style="color:#38bdf8;">DoH Anycast Activo</span></div></div>';
+      var l = Ve && Ve.videoWidth && Ve.videoHeight ? Ve.videoWidth+"x"+Ve.videoHeight: "Auto / En buffer", s = Ve ? ["0 (Vacío)", "1 (Metadata)", "2 (Cuadro actual)", "3 (Suficiente)", "4 (Buffer lleno)"][Ve.readyState] || Ve.readyState: "-", d = Ve ? ["0 (Vacío)", "1 (Inactivo/OK)", "2 (Cargando datos)", "3 (Sin señal)"][Ve.networkState] || Ve.networkState: "-", c = n >= 8 ? "#4ade80": n >= 3 ? "#facc15": "#f87171", u = '<div class="thud-header"><span class="thud-title">⚡ TELEMETRÍA JIXEN</span><span class="thud-close-hint">[Tecla Azul / Back: Cerrar]</span></div><div class="thud-body"><div class="thud-row"><span class="thud-label">Canal / Título:</span> <span class="thud-val thud-highlight">'+String(e+t).slice(0, 42)+'</span></div><div class="thud-row"><span class="thud-label">Modo reproducción:</span> <span class="thud-val">'+a+'</span></div><div class="thud-row"><span class="thud-label">Resolución video:</span> <span class="thud-val">'+l+'</span></div><div class="thud-row"><span class="thud-label">Buffer disponible:</span> <span class="thud-val" style="color:'+c+'; font-weight:bold;">'+n.toFixed(1)+' seg</span></div><div class="thud-row"><span class="thud-label">Frames descartados:</span> <span class="thud-val">'+o+'</span></div><div class="thud-row"><span class="thud-label">ReadyState:</span> <span class="thud-val">'+s+'</span></div><div class="thud-row"><span class="thud-label">NetworkState:</span> <span class="thud-val">'+d+'</span></div><div class="thud-row"><span class="thud-label">Anti-Censura DNS:</span> <span class="thud-val" style="color:#38bdf8;">DoH Anycast Activo</span></div></div>';
       Wn.innerHTML = u
     } catch (e) {}
   }
@@ -3709,7 +3676,7 @@ function _esc(v) {
       }, Ae.appendChild(d), it.push(d)
     }
     for (var p in (rt = {}).profile = Vr(), rt.history = Rr(), rt.addons = Br(), rt.share = function() {
-      var e = a("div", "settings-panel share-panel");e.appendChild(a("div", "share-head", "Compartir XuperTV")), e.appendChild(a("div", "share-sub", "Instala XuperTV en cualquier otro televisor LG webOS de tu hogar o de tus amigos directamente desde el instalador IPK."));var t = a("div", "share-free");t.appendChild(a("div", "share-free-badge", "100% GRATIS")), t.appendChild(a("div", "share-free-text", "Esta aplicación es y siempre será gratuita y sin fines de lucro. No compres suscripciones ni pagues a intermediarios.")), e.appendChild(t);var n = a("div", "share-warning");n.appendChild(a("div", "share-warning-title", "Protege a tu comunidad contra revendedores")), n.appendChild(a("div", "share-warning-text", "Si alguien intentó cobrarte por esta app, repórtalo en nuestra comunidad. El código y las descargas son abiertas.")), e.appendChild(n);var r = a("div", "share-qr-box"), i = a("img", "share-qr");i.loading = "lazy", i.decoding = "async", i.src = "assets/original/settings/qr_telegram.png", i.alt = "Telegram QR", r.appendChild(i);var o = a("div", "share-qr-text");return o.appendChild(a("div", "share-qr-title", "Canal oficial de novedades y soporte")), o.appendChild(a("div", "share-qr-line", "Únete a nuestro canal para descargar las versiones más recientes, reportar incidencias y conocer nuevas funciones.")), o.appendChild(a("div", "share-qr-handle", "@CristiancoDEV")), o.appendChild(a("div", "share-qr-url", "https://github.com/cristianco7/XUPER-HYDRA-PORT-WEBOS")), r.appendChild(o), e.appendChild(r), e
+      var e = a("div", "settings-panel share-panel");e.appendChild(a("div", "share-head", "Compartir Jixen")), e.appendChild(a("div", "share-sub", "Jixen Media Player — experiencia fluida, interfaz OLED Dark y sincronización automática en segundo plano."));var t = a("div", "share-free");t.appendChild(a("div", "share-free-badge", "100% GRATIS")), t.appendChild(a("div", "share-free-text", "Jixen es una aplicación gratuita y abierta, diseñada para ofrecer una reproducción rápida y limpia.")), e.appendChild(t);var r = a("div", "share-qr-box"), i = a("img", "share-qr");i.loading = "lazy", i.decoding = "async", i.src = "images/icon.png", i.alt = "Jixen", r.appendChild(i);var o = a("div", "share-qr-text");return o.appendChild(a("div", "share-qr-title", "Jixen Media Player · by JeedX")), o.appendChild(a("div", "share-qr-line", "Versión instalada: v1.0.0. El catálogo y la configuración remota se mantienen actualizados automáticamente.")), r.appendChild(o), e.appendChild(r), e
     }(), rt.playback = function() {
       var e = qr("Configuración global de reproducción");e.appendChild(a("div", "sp-global-note", "Estas preferencias se aplican automáticamente a todas las películas y series nuevas.")), e.appendChild(i(a("div", "sp-hr"), 0, 168, 1478, 1)), Fr(e, 188, "Reproductor", ["Normal (directo)", "Modo fluido"], "streamMode", "smooth" === te.playback.streamMode ? 1: 0), Fr(e, 272, "Calidad preferida", ["Automática (hasta 4K)", "1080p (Recomendada)", "720p (Ahorro)"], "quality", "1080" === te.playback.quality ? 1: "720" === te.playback.quality ? 2: 0), Fr(e, 356, "Formato de pantalla", ["Pantalla completa", "Normal", "16:9", "4:3"], "screen", te.playback.screen), Fr(e, 440, "Audio preferido", ["Español", "Portugués", "Inglés"], "audio", te.playback.audio), e.appendChild(i(a("div", "sp-hr"), 0, 524, 1478, 1)), e.appendChild(a("div", "sp-subtitle-h", "Subtítulos"));var t = a("div", "sp-switch focusable "+(te.playback.subtitle ? "on": "off"));return t._activate = function() {
         te.playback.subtitle = !te.playback.subtitle, t.className = "sp-switch focusable "+(te.playback.subtitle ? "on": "off"), le(), kt(t)
@@ -3719,9 +3686,9 @@ function _esc(v) {
             te.playback.style = ["white", "yellow", "cyan"][this._index] || "white", to(), le();for (var t = e.querySelectorAll(".pb-opt"), a = 0;a < t.length;a++)"style" === t[a]._group && t[a].classList.toggle("is-checked", t[a]._index === this._index)
           }, t.appendChild(o)
         } e.appendChild(t)
-      }(e), Fr(e, 838, "Motor de vídeo", ["Hardware AVPlay (Samsung)", "HTML5 Estándar"], "videoEngine", window.XuperAVPlay && "html5" === window.XuperAVPlay.getMode() ? 1: 0), e
+      }(e), Fr(e, 838, "Motor de vídeo", ["Reproductor Nativo (Hardware)", "HTML5 Estándar"], "videoEngine", window.JixenNativePlayer && "html5" === window.JixenNativePlayer.getMode() ? 1: 0), e
     }(), rt.netdiag = function() {
-      var t = qr("Diagnóstico de red");t.appendChild(a("div", "dg-note", "Comprueba si tu operador de internet está bloqueando los servidores de XuperTV. La app ya usa un DNS seguro (DNS-over-HTTPS) para evitarlo; esta prueba solo lo muestra.")), t.appendChild(i(a("div", "sp-hr"), 0, 168, 1478, 1));var n = a("div", "dg-btn focusable", "Analizar red");i(n, 52, 188, 232, 60);var o = a("div", "dg-btn dg-report-btn focusable", "Generar reporte");i(o, 296, 188, 268, 60);var l = a("div", "dg-btn dg-report-btn focusable", "Ver TV en vivo");i(l, 576, 188, 244, 60);var s = a("div", "dg-btn dg-report-btn focusable", "Ver Modo Fluido");i(s, 832, 188, 268, 60);var d = a("div", "dg-btn dg-report-btn focusable", "Nueva Identidad");i(d, 1112, 188, 268, 60);var c = a("div", "dg-summary", 'Pulsa "Analizar red" para empezar.');i(c, 52, 262, 1380, 64);var u = a("div", "dg-head");i(u, 52, 340, 1380, 44), u.appendChild(a("span", "dg-host", "Dominio")), u.appendChild(a("span", "dg-local", "DNS del televisor")), u.appendChild(a("span", "dg-state", "Estado")), u.appendChild(a("span", "dg-ip", "Dirección real (DNS seguro)"));var p = a("div", "dg-list");i(p, 52, 388, 1380, 420);var f = a("div", "dg-env", "");i(f, 52, 816, 1380, 30), Ur = f;var v = a("div", "dg-foot", 'Si el estado dice "Bloqueado", tu operador está interceptando el nombre del servidor, pero la app ya conecta por la dirección real. El reproductor Normal y el Modo Fluido usan este mismo DNS seguro. Si el vídeo sigue sin abrir con la conexión en verde, el bloqueo es por dirección: hace falta un túnel (VPN local).');return i(v, 52, 852, 1380, 110), n._activate = function() {
+      var t = qr("Diagnóstico de red");t.appendChild(a("div", "dg-note", "Comprueba si tu operador de internet está bloqueando los servidores de Jixen. La app ya usa un DNS seguro (DNS-over-HTTPS) para evitarlo; esta prueba solo lo muestra.")), t.appendChild(i(a("div", "sp-hr"), 0, 168, 1478, 1));var n = a("div", "dg-btn focusable", "Analizar red");i(n, 52, 188, 232, 60);var o = a("div", "dg-btn dg-report-btn focusable", "Generar reporte");i(o, 296, 188, 268, 60);var l = a("div", "dg-btn dg-report-btn focusable", "Ver TV en vivo");i(l, 576, 188, 244, 60);var s = a("div", "dg-btn dg-report-btn focusable", "Ver Modo Fluido");i(s, 832, 188, 268, 60);var d = a("div", "dg-btn dg-report-btn focusable", "Nueva Identidad");i(d, 1112, 188, 268, 60);var c = a("div", "dg-summary", 'Pulsa "Analizar red" para empezar.');i(c, 52, 262, 1380, 64);var u = a("div", "dg-head");i(u, 52, 340, 1380, 44), u.appendChild(a("span", "dg-host", "Dominio")), u.appendChild(a("span", "dg-local", "DNS del televisor")), u.appendChild(a("span", "dg-state", "Estado")), u.appendChild(a("span", "dg-ip", "Dirección real (DNS seguro)"));var p = a("div", "dg-list");i(p, 52, 388, 1380, 420);var f = a("div", "dg-env", "");i(f, 52, 816, 1380, 30), Ur = f;var v = a("div", "dg-foot", 'Si el estado dice "Bloqueado", tu operador está interceptando el nombre del servidor, pero la app ya conecta por la dirección real. El reproductor Normal y el Modo Fluido usan este mismo DNS seguro. Si el vídeo sigue sin abrir con la conexión en verde, el bloqueo es por dirección: hace falta un túnel (VPN local).');return i(v, 52, 852, 1380, 110), n._activate = function() {
         Gr(n, c, p)
       }, l._activate = function() {
         z("liveLog", {
@@ -3737,7 +3704,7 @@ function _esc(v) {
             for (var h = [], g = Math.max(0, i.seg.length-4);g < i.seg.length;g++) {
               var m = i.seg[g] || {};h.push("hace "+Math.max(0, Math.round((Date.now()-(m.at || 0))/1e3))+"s c="+(m.code || 0)+" "+Math.round((m.len || 0)/1024)+"KB "+(m.ms || 0)+"ms"+(m.err ? " "+Xr(m.err): ""))
             } o.push("SEG: "+h.join(" | "))
-          } var _ae = window.XuperDiag && window.XuperDiag.get ? window.XuperDiag.get(): [];if (_ae.length) {
+          } var _ae = window.JixenDiag && window.JixenDiag.get ? window.JixenDiag.get(): [];if (_ae.length) {
             o.push(""), o.push("ERRORES APP ("+_ae.length+"):");for (var _i = Math.max(0, _ae.length-8);_i < _ae.length;_i++) {
               var _x = _ae[_i] || {};o.push("  -"+Math.max(0, Math.round((Date.now()-(_x.t || 0))/1e3))+"s ["+Xr(_x.src || "app")+"] "+Xr(_x.msg || ""))
             }
@@ -3748,7 +3715,7 @@ function _esc(v) {
           } o.push("Foto de esta pantalla = lo que necesito para ver el corte.");for (var y = a("div", "dg-report", o.join("\n"));p.firstChild; )p.removeChild(p.firstChild);p.appendChild(y), c.className = "dg-summary ok", c.textContent = "Log listo. Toma una foto de esta pantalla.", kt(l)
         }, 8e3)
       }, s._activate = function() {
-        var t = [];t.push("MODO FLUIDO (relay FFmpeg)"), t.push("Version: "+e), t.push("TV: Samsung Tizen "+(Bl() || "9.0")+" | contenedor previsto: "+Cs()), t.push("Ahora: "+(te.playerMode || "sin reproduccion")+" | modo "+(te.streamMode || "normal")+(te.streamError ? " | error "+Xr(te.streamError): ""));try {
+        var t = [];t.push("MODO FLUIDO (relay FFmpeg)"), t.push("Version: "+e), t.push("TV: Smart TV "+(Bl() || "9.0")+" | contenedor previsto: "+Cs()), t.push("Ahora: "+(te.playerMode || "sin reproduccion")+" | modo "+(te.streamMode || "normal")+(te.streamError ? " | error "+Xr(te.streamError): ""));try {
           t.push("Titulo: "+Xr(te.playerItem && (te.playerItem.title || te.playerItem.name || te.playerItem.id) || "ninguno"))
         } catch (e) {} t.push("Modo Fluido automatico en este titulo: "+(Ao() ? "permitido (solo si Normal no da imagen)": Lo() ? "bloqueado (quedo en Normal)": "desactivado en esta TV (solo manual)")), t.push("Motivo del modo actual: "+Io()), ys && t.push("Ultima salida de Modo Fluido: "+Xr(ys.reason)+" | contenedor: "+Xr(ys.container || "-")+" | videoWidth="+(ys.width || 0)+" cuadros="+(ys.frames < 0 ? "no informa": ys.frames)+" bytesVideo="+(ys.bytes < 0 ? "no informa": ys.bytes)+" | hace "+Math.max(0, Math.round((Date.now()-(ys.at || 0))/1e3))+" s");try {
           var n = No(te.playerItem);t.push("Modo guardado de este titulo: "+(n && Object.prototype.hasOwnProperty.call(Co, n) ? Co[n] ? "Fluido": "Normal": "sin preferencia (usa el ajuste global)"))
@@ -3776,15 +3743,15 @@ function _esc(v) {
       }, o._activate = function() {
         !function(e, t) {
           if (!Hr.report) {
-            Hr.runId++, Hr.running = !1;var n = window.__xuperViewport || {};Hr.report = {
+            Hr.runId++, Hr.running = !1;var n = window.__jixenViewport || {};Hr.report = {
               version: (document.querySelector(".welcome-version") || {}).textContent || "desconocida", verdict: "sin respuesta", partial: !0, pending: !0, screen: {
                 w: n.w || 0, h: n.h || 0, scale: n.scale || 0, panelW: n.panelW || 0, panelH: n.panelH || 0
               }, layers: {}, hosts: []
             }
           } r(t);var i = a("div", "dg-report", function(e) {
-            var t = [], a = e.screen || {}, n = e.layers || {}, r = e.hosts || [];t.push("REPORTE DE SOPORTE XUPERTV"), t.push("Versión: "+(e.version || "desconocida")), t.push("Pantalla: "+(a.w && a.h ? a.w+"×"+a.h: "sin datos")+(a.panelW && a.panelH ? " | panel "+a.panelW+"×"+a.panelH: "")+(a.scale ? " | escala "+a.scale: "")), t.push("Red: "+(e.verdict || "sin resultado")+(e.partial ? " (parcial)": "")), e.pending && t.push("Diagnóstico: sin respuesta / detenido para generar este reporte"), e.serviceError && t.push("Servicio: "+Xr(e.serviceError)), t.push("Portal: "+$r(n.portal)), t.push("Sesión: "+$r(n.session)), t.push("TV en vivo: "+$r(n.live)), t.push("Películas/series: "+$r(n.vod)), t.push("Catálogo: "+function() {
-              var e = b;return e && e.total ? (e.moviezone ? "respaldo MovieZone ("+e.moviezone+" de "+e.total+" títulos)": "portal XuperTV ("+e.total+" títulos)")+" | actualizado hace "+Math.max(0, Math.round((Date.now()-(e.at || 0))/1e3))+" s": "sin datos en esta sesión"
-            }()), t.push("Reproductor: "+(te.playerMode || "sin reproducción")+" | modo "+(te.streamMode || "normal")+(te.streamError ? " | error "+Xr(te.streamError): ""));var i = e && e.devMode || te.devMode;i && t.push("Auto-sync: "+(i.enabled ? i.registered ? "Renovación automática activa": i.message || "Activo": "Configuración remota en segundo plano"));var o = window.__xuperTiming || {};"number" == typeof o.resolveMs && o.resolveMs >= 0 && t.push("Tiempos: resolver "+Math.round(o.resolveMs)+" ms | primer cuadro "+("number" == typeof o.firstFrameMs && o.firstFrameMs >= 0 ? Math.round(o.firstFrameMs/100)/10+" s": "pendiente"));for (var l = 0;l < r.length && l < 5;l++)t.push("Host "+(l+1)+": "+Xr(r[l].host)+" — "+zr(r[l]));var s = e.liveLog || [];if (s.length) {
+            var t = [], a = e.screen || {}, n = e.layers || {}, r = e.hosts || [];t.push("REPORTE DE SOPORTE JIXEN"), t.push("Versión: "+(e.version || "desconocida")), t.push("Pantalla: "+(a.w && a.h ? a.w+"×"+a.h: "sin datos")+(a.panelW && a.panelH ? " | panel "+a.panelW+"×"+a.panelH: "")+(a.scale ? " | escala "+a.scale: "")), t.push("Red: "+(e.verdict || "sin resultado")+(e.partial ? " (parcial)": "")), e.pending && t.push("Diagnóstico: sin respuesta / detenido para generar este reporte"), e.serviceError && t.push("Servicio: "+Xr(e.serviceError)), t.push("Portal: "+$r(n.portal)), t.push("Sesión: "+$r(n.session)), t.push("TV en vivo: "+$r(n.live)), t.push("Películas/series: "+$r(n.vod)), t.push("Catálogo: "+function() {
+              var e = b;return e && e.total ? (e.moviezone ? "respaldo MovieZone ("+e.moviezone+" de "+e.total+" títulos)": "portal Jixen ("+e.total+" títulos)")+" | actualizado hace "+Math.max(0, Math.round((Date.now()-(e.at || 0))/1e3))+" s": "sin datos en esta sesión"
+            }()), t.push("Reproductor: "+(te.playerMode || "sin reproducción")+" | modo "+(te.streamMode || "normal")+(te.streamError ? " | error "+Xr(te.streamError): ""));var i = e && e.devMode || te.devMode;i && t.push("Auto-sync: "+(i.enabled ? i.registered ? "Renovación automática activa": i.message || "Activo": "Configuración remota en segundo plano"));var o = window.__jixenTiming || {};"number" == typeof o.resolveMs && o.resolveMs >= 0 && t.push("Tiempos: resolver "+Math.round(o.resolveMs)+" ms | primer cuadro "+("number" == typeof o.firstFrameMs && o.firstFrameMs >= 0 ? Math.round(o.firstFrameMs/100)/10+" s": "pendiente"));for (var l = 0;l < r.length && l < 5;l++)t.push("Host "+(l+1)+": "+Xr(r[l].host)+" — "+zr(r[l]));var s = e.liveLog || [];if (s.length) {
               t.push(""), t.push("TV EN VIVO (ultimos eventos):");for (var d = 0;d < s.length && d < 14;d++) {
                 var c = s[d] || {};t.push("  "+Xr(c.ev || "?")+" t="+(c.t || 0)+"s rs="+(c.rs || 0)+" err="+(c.err || 0)+" buf="+(c.buf || 0)+(c.b0 ? "-"+c.b0: "")+(c.ns ? " ns="+c.ns: "")+(c.ch ? " "+Xr(c.ch): ""))
               }
@@ -3798,7 +3765,7 @@ function _esc(v) {
               } t.push("SEG: "+m.join(" | "))
             } var w = e.relay;if (w) {
               t.push("", "MODO FLUIDO: "+Xr(w.state || "?")+(w.error ? " ("+Xr(w.error)+")": "")+(w.running ? " | relay activo": " | relay detenido"));for (var S = w.log || [], x = 0;x < S.length;x++)t.push("  "+Xr(S[x]))
-            } var _ra = window.XuperDiag && window.XuperDiag.get ? window.XuperDiag.get(): [];if (_ra.length) {
+            } var _ra = window.JixenDiag && window.JixenDiag.get ? window.JixenDiag.get(): [];if (_ra.length) {
               t.push("", "ERRORES APP (ultimos):");for (var _ri = Math.max(0, _ra.length-10);_ri < _ra.length;_ri++) {
                 var _rx = _ra[_ri] || {};t.push("  -"+Math.max(0, Math.round((Date.now()-(_rx.t || 0))/1e3))+"s ["+Xr(_rx.src || "app")+"] "+Xr(_rx.msg || ""))
               }
@@ -3829,9 +3796,9 @@ function _esc(v) {
         id: r[o].id, label: r[o].label, index: o
       });return e.appendChild(n), e
     }(), rt.feedback = function() {
-      var e = a("div", "settings-panel");e.appendChild(a("div", "fb-title", "Ayuda y Feedback")), e.appendChild(a("div", "fb-hr")), e.appendChild(a("div", "fb-contact", "Si tiene alguna duda, puede ponerse en contacto con nosotros a través de los siguientes medios:")), e.appendChild(a("div", "fb-qr-note", "Escanee el código QR para enviar sugerencias o comentarios."));var t = a("div", "fb-qr"), n = a("img", "fb-qr-img");n.loading = "lazy", n.decoding = "async", n.src = "assets/original/settings/qr_telegram.png", n.alt = "WebOs PortXuper Chat", t.appendChild(n), e.appendChild(t);var r = a("div", "fb-help focusable", "Ayuda");return r._activate = function() {}, e.appendChild(r), e
+      var e = a("div", "settings-panel");e.appendChild(a("div", "fb-title", "Ayuda y Diagnóstico")), e.appendChild(a("div", "fb-hr")), e.appendChild(a("div", "fb-contact", "Si detectas un corte o error de reproducción, abre la sección Diagnóstico para generar un reporte limpio con los registros recientes.")), e.appendChild(a("div", "fb-qr-note", "Jixen Media Player v1.0.0 · by JeedX"));var t = a("div", "fb-qr"), n = a("img", "fb-qr-img");n.loading = "lazy", n.decoding = "async", n.src = "images/icon.png", n.alt = "Jixen", t.appendChild(n), e.appendChild(t);var r = a("div", "fb-help focusable", "Abrir Diagnóstico");return r._activate = function() { Pr("netdiag", !0) }, e.appendChild(r), e
     }(), rt.about = function() {
-      var t = a("div", "settings-panel");t.appendChild(a("div", "sp-title plain", "Sobre nosotros")), t.appendChild(i(a("div", "sp-hr soft"), 0, 165, 1498, 1)), t.appendChild(a("div", "sp-about-body", "Xuper para Samsung Smart TV ofrece películas, series, animes, novelas y canales en vivo con interfaz limpia pensada para control remoto y sincronización automática de catálogos, protocolo y semillas."));var l = a("div", "sp-about-update-box");l.appendChild(a("div", "sp-about-update-title", "Sincronización de Xuper")), l.appendChild(a("div", "sp-about-update-desc", "Versión instalada: v"+e+". El catálogo, las semillas y el protocolo se sincronizan automáticamente en segundo plano."));var s = a("div", "sp-about-update-row"), d = a("button", "sp-about-update-btn focusable", "Sincronizar catálogo y config"), c = a("span", "sp-about-update-msg");return d._activate = function() {
+      var t = a("div", "settings-panel");t.appendChild(a("div", "sp-title plain", "Sobre nosotros")), t.appendChild(i(a("div", "sp-hr soft"), 0, 165, 1498, 1)), t.appendChild(a("div", "sp-about-body", "Jixen Media Player ofrece películas, series, anime, novelas y canales en vivo con interfaz OLED Dark pensada para control remoto y sincronización automática."));var l = a("div", "sp-about-update-box");l.appendChild(a("div", "sp-about-update-title", "Sincronización de Jixen")), l.appendChild(a("div", "sp-about-update-desc", "Versión instalada: v"+e+". El catálogo, las semillas y el protocolo se sincronizan automáticamente en segundo plano."));var s = a("div", "sp-about-update-row"), d = a("button", "sp-about-update-btn focusable", "Sincronizar catálogo y config"), c = a("span", "sp-about-update-msg");return d._activate = function() {
         d.textContent = "Sincronizando...", c.textContent = "", z("refreshConfig", {}, function(err, res) {
           d.textContent = "Sincronizar catálogo y config", j(), err ? (c.textContent = "Catálogo recargado (config remota: "+(err && err.message || err)+")", c.style.color = "#f59e0b"): (c.textContent = "✓ Catálogo y protocolo actualizados (v"+e+").", c.style.color = "#22c55e")
         })
@@ -3874,7 +3841,7 @@ function _esc(v) {
     for (var s = 0;s < r.length;s++) {
       var d = a("div", "pb-opt focusable"+(s === o ? " is-checked": ""));
       d.style.marginLeft = (0 === s ? 0: 28)+"px", d.appendChild(a("div", "radio")), d.appendChild(a("span", null, r[s])), d._group = i, d._index = s, d._activate = function() {
-        "videoEngine" === this._group ? window.XuperAVPlay && window.XuperAVPlay.setMode(1 === this._index ? "html5": "avplay"): "streamMode" === this._group ? (te.playback.streamMode = 1 === this._index ? "smooth": "normal", Co = {}, wo(), te.playerItem && Oo(te.playerItem)): "quality" === this._group ? te.playback.quality = 1 === this._index ? "1080": 2 === this._index ? "720": "auto": te.playback[this._group] = this._index, to(), le();
+        "videoEngine" === this._group ? window.JixenNativePlayer && window.JixenNativePlayer.setMode(1 === this._index ? "html5": "avplay"): "streamMode" === this._group ? (te.playback.streamMode = 1 === this._index ? "smooth": "normal", Co = {}, wo(), te.playerItem && Oo(te.playerItem)): "quality" === this._group ? te.playback.quality = 1 === this._index ? "1080": 2 === this._index ? "720": "auto": te.playback[this._group] = this._index, to(), le();
         for (var t = e.querySelectorAll(".pb-opt"), a = 0;a < t.length;a++)t[a]._group === this._group && t[a].classList.toggle("is-checked", t[a]._index === this._index)
       }, l.appendChild(d)
     }
@@ -3884,13 +3851,13 @@ function _esc(v) {
     var e = a("div", "settings-panel account-panel"), t = a("div", "account-header-row"), n = a("div", "account-avatar");
     n.innerHTML = ee.profile, t.appendChild(n);
     var r = a("div", "account-profile-info");
-    r.appendChild(a("div", "account-number", re.id || "XUPER-TIZEN-TV"));
+    r.appendChild(a("div", "account-number", re.id || "JIXEN-TV"));
     var i = a("div", "account-badges-row");
-    i.appendChild(a("span", "account-badge badge-vip", "CUENTA LOCAL")), i.appendChild(a("span", "account-badge badge-free", "AUTO-SYNC")), i.appendChild(a("span", "account-badge badge-device", "SAMSUNG TIZEN")), r.appendChild(i), t.appendChild(r), e.appendChild(t);
+    i.appendChild(a("span", "account-badge badge-vip", "CUENTA LOCAL")), i.appendChild(a("span", "account-badge badge-free", "AUTO-SYNC")), i.appendChild(a("span", "account-badge badge-device", "SMART TV TIZEN")), r.appendChild(i), t.appendChild(r), e.appendChild(t);
     var o = a("div", "account-metrics-grid"), l = a("div", "account-metric-card");
     l.appendChild(a("div", "am-label", "CATÁLOGO Y PORTAL")), l.appendChild(a("div", "am-val", "Acceso Ilimitado")), l.appendChild(a("div", "am-sub", "Actualización automática activa")), o.appendChild(l);
     var s = a("div", "account-metric-card");
-    s.appendChild(a("div", "am-label", "MOTOR DE VIDEO")), s.appendChild(a("div", "am-val", "Reproducción Nativa")), s.appendChild(a("div", "am-sub", "Hardware Samsung Tizen")), o.appendChild(s);
+    s.appendChild(a("div", "am-label", "MOTOR DE VIDEO")), s.appendChild(a("div", "am-val", "Reproducción Nativa")), s.appendChild(a("div", "am-sub", "Hardware Smart TV")), o.appendChild(s);
     var d = a("div", "account-metric-card");
     d.appendChild(a("div", "am-label", "SEGURIDAD Y RED")), d.appendChild(a("div", "am-val", "DoH Anycast Activo")), d.appendChild(a("div", "am-sub", "Camuflaje anti-bloqueo SNI")), o.appendChild(d), e.appendChild(o);
     var c = a("div", "account-actions-row"), u = a("div", "account-action-btn focusable"), p = a("div", "account-action-btn focusable"), f = a("div", "account-action-btn focusable");
@@ -3908,7 +3875,7 @@ function _esc(v) {
       return"left" === e && (kt(p), !0)
     }, c.appendChild(u), c.appendChild(p), c.appendChild(f), e.appendChild(c);
     var v = a("div", "account-card");
-    return v.appendChild(a("div", "account-card-title", "Almacenamiento Local Seguro")), v.appendChild(a("div", "account-card-text", "Tus canales favoritos, el progreso de películas, capítulos vistos y configuración se guardan exclusivamente en la memoria interna de tu televisor Samsung. Esta app es 100% privada y no transmite datos a servidores externos.")), e.appendChild(v), e
+    return v.appendChild(a("div", "account-card-title", "Almacenamiento Local Seguro")), v.appendChild(a("div", "account-card-text", "Tus canales favoritos, el progreso de películas, capítulos vistos y configuración se guardan exclusivamente en la memoria interna de tu televisor Smart TV. Esta app es 100% privada y no transmite datos a servidores externos.")), e.appendChild(v), e
   }
   function Rr() {
     var e = a("div", "settings-panel history-panel"), t = a("div", "history-tabs"), n = re.history || [], r = [];
@@ -4069,7 +4036,7 @@ function _esc(v) {
     function o(a) {
       var r;
       Hr.runId === i && Hr.running && (Hr.running = !1, Hr.runId++, Hr.report = {
-        version: (document.querySelector(".welcome-version") || {}).textContent || "desconocida", verdict: "servicio-sin-respuesta", partial: !0, serviceError: a, screen: (r = window.__xuperViewport || {}, {
+        version: (document.querySelector(".welcome-version") || {}).textContent || "desconocida", verdict: "servicio-sin-respuesta", partial: !0, serviceError: a, screen: (r = window.__jixenViewport || {}, {
           w: r.w || 0, h: r.h || 0, scale: r.scale || 0, panelW: r.panelW || 0, panelH: r.panelH || 0
         }), layers: {}, hosts: [], providers: []
       }, e.textContent = "Analizar de nuevo", Wr(t, n, Hr.report))
@@ -4087,7 +4054,7 @@ function _esc(v) {
       Hr.running && Hr.runId === i && o("ping respondió, pero netdiag no devolvió resultado en 45 segundos")
     }, 45e3);
     z("netdiag", function() {
-      var e = window.__xuperViewport || {}, t = Ve || document.querySelector("video");function a(e) {
+      var e = window.__jixenViewport || {}, t = Ve || document.querySelector("video");function a(e) {
         return t && t.canPlayType(e) || ""
       } return {
         screenW: e.w || 0, screenH: e.h || 0, screenScale: e.scale || 0, panelW: e.panelW || 0, panelH: e.panelH || 0, codecH264: a('video/mp4; codecs="avc1.42E01E, mp4a.40.2"'), codecHEVC: a('video/mp4; codecs="hvc1.1.6.L93.B0"'), codecHLS: a("application/x-mpegURL"), liveUrl: H.live && H.live.url || "", liveHeaders: H.live && H.live.headers || {}, vodUrl: H.vod && H.vod.url || "", vodHeaders: H.vod && H.vod.headers || {}
@@ -4155,7 +4122,7 @@ function _esc(v) {
     }, 900)): Ye.classList.remove("is-active"))
   }
   function ni() {
-    if (window.__xuperSeamlessLive && _a) {
+    if (window.__jixenSeamlessLive && _a) {
       if (_a.paused) {
         dd = !1, "live" === te.playerMode && (sd = !1);
         try {
@@ -4172,9 +4139,9 @@ function _esc(v) {
       }
       return
     }
-    if (window.XuperAVPlay && window.XuperAVPlay.isActive()) {
-      var _p = window.XuperAVPlay.togglePause();
-      return dd = window.XuperAVPlay.isPaused(), "live" === te.playerMode && (sd = dd), ai(dd ? "pause": "none"), void ii()
+    if (window.JixenNativePlayer && window.JixenNativePlayer.isActive()) {
+      var _p = window.JixenNativePlayer.togglePause();
+      return dd = window.JixenNativePlayer.isPaused(), "live" === te.playerMode && (sd = dd), ai(dd ? "pause": "none"), void ii()
     }
     if (Ve)if (Ve.paused)dd = !1, "live" === te.playerMode && (sd = !1), Ts(), ai("none"), ii();
     else {
@@ -4303,9 +4270,9 @@ function _esc(v) {
   function yo() {
     return"detail" === te.screen ? te.detail || null: te.playerItem || te.detail || null
   }
-  var bo = "xuper_stream_modes_v1", Co = function() {
+  var bo = "jixen_stream_modes_v1", Co = function() {
     try {
-      var e = localStorage.getItem("xuper_stream_modes_v1"), t = e ? JSON.parse(e): {};
+      var e = localStorage.getItem("jixen_stream_modes_v1"), t = e ? JSON.parse(e): {};
       return t && "object" == typeof t ? t: {}
     } catch (e) {
       return {}
@@ -4776,8 +4743,8 @@ function _esc(v) {
     }
   }
   function _l(e, t) {
-    if (Zi = e || "contain", Ve && (Ve.classList.remove("aspect-cover", "aspect-contain", "aspect-16-9", "aspect-4-3"), Ve.classList.add("aspect-"+Zi)), _a && (_a.classList.remove("aspect-cover", "aspect-contain", "aspect-16-9", "aspect-4-3"), _a.classList.add("aspect-"+Zi)), window.XuperAVPlay && window.XuperAVPlay.isActive())try {
-      window.XuperAVPlay.setAspect("cover" === Zi ? "full": "contain" === Zi ? "normal": Zi)
+    if (Zi = e || "contain", Ve && (Ve.classList.remove("aspect-cover", "aspect-contain", "aspect-16-9", "aspect-4-3"), Ve.classList.add("aspect-"+Zi)), _a && (_a.classList.remove("aspect-cover", "aspect-contain", "aspect-16-9", "aspect-4-3"), _a.classList.add("aspect-"+Zi)), window.JixenNativePlayer && window.JixenNativePlayer.isActive())try {
+      window.JixenNativePlayer.setAspect("cover" === Zi ? "full": "contain" === Zi ? "normal": Zi)
     } catch (r) {}
     if (Pe) {
       var n = Pe.querySelector(".pi-scale");
@@ -4837,7 +4804,7 @@ function _esc(v) {
     var e = zo(co[Vo(yo())]);
     if (function() {
       if (Oi) {
-        r(Oi);var e, t, n = window.__xuperStreamInfo || null, i = co[Vo(yo())], o = i && i.tracks || n && n.availableTracks || [], l = Ul(), s = [], d = {};for (e = 0;e < o.length;e++)(t = Number(o[e] && o[e].height) || 0) && (!l && t >= 2e3 || d[t] || (d[t] = !0, s.push(t)));d[1080] || (d[1080] = !0, s.push(1080)), d[720] || (d[720] = !0, s.push(720)), s.sort(function(e, t) {
+        r(Oi);var e, t, n = window.__jixenStreamInfo || null, i = co[Vo(yo())], o = i && i.tracks || n && n.availableTracks || [], l = Ul(), s = [], d = {};for (e = 0;e < o.length;e++)(t = Number(o[e] && o[e].height) || 0) && (!l && t >= 2e3 || d[t] || (d[t] = !0, s.push(t)));d[1080] || (d[1080] = !0, s.push(1080)), d[720] || (d[720] = !0, s.push(720)), s.sort(function(e, t) {
           return t-e
         });var c = te.playback.quality || "auto", u = [{
           label: "Automática", value: "auto"
@@ -4911,7 +4878,7 @@ function _esc(v) {
   var Nl = null, Ol = null, Pl = !1, ql = "", Fl = 0, Vl = null;
   function Rl() {
     try {
-      return JSON.parse(window.PalmSystem && window.PalmSystem.deviceInfo || "{}") || {}
+      return window.JixenDevice && window.JixenDevice.deviceInfo ? JSON.parse(window.JixenDevice.deviceInfo || "{}") || {}: {}
     } catch (e) {
       return {}
     }
@@ -4920,18 +4887,18 @@ function _esc(v) {
     if (null !== Vl)return Vl;
     var e = "";
     try {
-      window.webOS && window.webOS.systemInfo && window.webOS.systemInfo.version && (e = String(window.webOS.systemInfo.version))
+      window.JixenDevice && window.JixenDevice.platformVersion && (e = String(window.JixenDevice.platformVersion))
     } catch (t) {
       e = ""
     }
-    if (!e && window.PalmSystem && window.PalmSystem.deviceInfo)try {
-      var t = window.PalmSystem.deviceInfo;
+    if (!e && window.JixenDevice && window.JixenDevice.deviceInfo)try {
+      var t = window.JixenDevice.deviceInfo;
       "string" == typeof t && (t = JSON.parse(t)), t && (t.platformVersion ? e = String(t.platformVersion): t.version ? e = String(t.version): void 0 !== t.platformVersionMajor && null !== t.platformVersionMajor ? e = String(t.platformVersionMajor)+"."+String(t.platformVersionMinor || 0): t.sdkVersion && (e = String(t.sdkVersion)))
     } catch (t) {
       e = ""
     }
     if (!e && navigator && navigator.userAgent) {
-      var a = /(?:webOS|Web0S)[ \/]([0-9]+(?:\.[0-9]+)?)/i.exec(navigator.userAgent);
+      var a = /(?:Chrome)[ \/]([0-9]+(?:\.[0-9]+)?)/i.exec(navigator.userAgent);
       a && a[1] && (e = a[1])
     }
     if (!e && navigator && navigator.userAgent) {
@@ -4952,7 +4919,7 @@ function _esc(v) {
     if (/LJ55|LJ54|LJ50|LJ51|LJ52|LF59|LF63|LH57|LH59|LH60/i.test(a))return Nl = !1, !1;
     Nl = !t || t >= 4 || /OLED|^\d{2}(UB|UF|UH|UJ|SJ|EG|EF|EC9)/i.test(a);
     try {
-      Nl || !window.webOS || !webOS.deviceInfo || webOS.deviceInfo(function(e) {
+      Nl || !window.JixenBridge || !window.JixenBridge.getDeviceInfo || window.JixenBridge.getDeviceInfo(function(e) {
         e && e.uhd && (Nl = !0)
       })
     } catch (e) {}
@@ -4966,7 +4933,7 @@ function _esc(v) {
     if (!Pl) {
       Pl = !0;
       try {
-        window.webOS && webOS.deviceInfo && webOS.deviceInfo(function(e) {
+        window.JixenBridge && window.JixenBridge.getDeviceInfo && window.JixenBridge.getDeviceInfo(function(e) {
           e && "boolean" == typeof e.uhd && (Ol = e.uhd)
         })
       } catch (e) {}
@@ -4981,7 +4948,7 @@ function _esc(v) {
     if (!e)return!1;
     var t = Vo(e)+"|"+(te.playerEpisode && te.playerEpisode.id || "");
     t !== ql && (ql = t, Fl = 0);
-    var a = window.__xuperStreamInfo && window.__xuperStreamInfo.availableTracks || [], n = (te.trackIndex || 0)+1;
+    var a = window.__jixenStreamInfo && window.__jixenStreamInfo.availableTracks || [], n = (te.trackIndex || 0)+1;
     if (Fl >= 2 || n >= a.length)return!1;
     Fl++, te.trackIndex = n;
     var r = a[n] || {};
@@ -5468,7 +5435,7 @@ function _esc(v) {
     cs && (clearTimeout(cs), cs = null)
   }
   function Ts() {
-    if (window.XuperAVPlay && window.XuperAVPlay.isActive())return void window.XuperAVPlay.resume();
+    if (window.JixenNativePlayer && window.JixenNativePlayer.isActive())return void window.JixenNativePlayer.resume();
     if (Ve) {
       if (ds && ls && "vod" === te.playerMode) {
         var e = ls, t = Math.max(0, Math.floor(ss+(Ve.currentTime || 0)));
@@ -5516,9 +5483,9 @@ function _esc(v) {
     Ns = !1, Os && (clearTimeout(Os), Os = null)
   }
   function qs() {
-    if (window.XuperAVPlay && window.XuperAVPlay.isActive() && !ls && Ls) {
+    if (window.JixenNativePlayer && window.JixenNativePlayer.isActive() && !ls && Ls) {
       var _dl = Ls;
-      return Ls = 0, Es = null, void window.XuperAVPlay.seekBy(_dl)
+      return Ls = 0, Es = null, void window.JixenNativePlayer.seekBy(_dl)
     }
     if (Es = null, Ve && Ls) {
       if (ls) {
@@ -5553,12 +5520,12 @@ function _esc(v) {
     }
   }
   function Vs() {
-    return window.XuperAVPlay && window.XuperAVPlay.isActive() ? window.XuperAVPlay.getCurrentTime(): Ve ? ls ? ss+(Ve.currentTime || 0): Ve.currentTime || 0: 0
+    return window.JixenNativePlayer && window.JixenNativePlayer.isActive() ? window.JixenNativePlayer.getCurrentTime(): Ve ? ls ? ss+(Ve.currentTime || 0): Ve.currentTime || 0: 0
   }
   function Rs() {
     var e = te.playerEpisode && te.playerEpisode.duration && Yr(te.playerEpisode.duration) || te.playerItem && te.playerItem.duration && Yr(te.playerItem.duration) || 0;
-    if (window.XuperAVPlay && window.XuperAVPlay.isActive()) {
-      var _d = window.XuperAVPlay.getDuration();
+    if (window.JixenNativePlayer && window.JixenNativePlayer.isActive()) {
+      var _d = window.JixenNativePlayer.getDuration();
       return _d > 0 ? _d: e || 0
     }
     if (ls && e > 0)return e;
@@ -5583,10 +5550,10 @@ function _esc(v) {
     }
   }
   function zs(e) {
-    if (window.__xuperSeamlessLive && !e)return;
-    "live" !== te.playerMode && window.__xuperSeamlessLive && exitSeamlessLive(!0);
+    if (window.__jixenSeamlessLive && !e)return;
+    "live" !== te.playerMode && window.__jixenSeamlessLive && exitSeamlessLive(!0);
     try {
-      window.XuperAVPlay && window.XuperAVPlay.stop()
+      window.JixenNativePlayer && window.JixenNativePlayer.stop()
     } catch (t) {
       _diag("avplay.stop", t)
     }
@@ -5608,7 +5575,7 @@ function _esc(v) {
     if (is = "", rs = "", Ve) {
       Ve.onerror = null, Ve.onwaiting = null, Ve.onstalled = null, Ve.onloadeddata = null, Ve.oncanplay = null, Ve.onloadedmetadata = null, Ve.ondurationchange = null, Ve.onplaying = null, Ve.onended = null, Ve.ontimeupdate = null, Ve.onpause = null, Ve.onplay = null;
       try {
-        window.XuperHLS && window.XuperHLS.detach(Ve)
+        window.JixenHLS && window.JixenHLS.detach(Ve)
       } catch (t) {}
       try {
         Ve.pause()
@@ -5650,7 +5617,7 @@ function _esc(v) {
     if (Ve && e) {
       var a = !!(t = t || {}).nativeHls;
       try {
-        var n = window.__xuperTiming || (window.__xuperTiming = {});
+        var n = window.__jixenTiming || (window.__jixenTiming = {});
         n.playT0 = Date.now(), n.firstFrameMs = -1, n.hadVideo = -1
       } catch (e) {}
       zs(!!_s(e) || !!(t && t.keepProxy)), ds = !1, is = e, "live" === te.playerMode && Dd();
@@ -5676,16 +5643,16 @@ function _esc(v) {
         }(e)
       } else ls = "", ss = 0, ks();
       js("Conectando con el vídeo…"), te.streamError = "";
-      var _wantAvplay = !!(window.XuperAVPlay && (window.XuperAVPlay.isEnabled() || window.XuperAVPlay.isSupported() && "vod" === te.playerMode && (/\.ts($|[?#])/i.test(e) || /hevc|h\.?265|hev1|hvc1/i.test(String(te.playerItem && te.playerItem.streamCodec || "")))));
+      var _wantAvplay = !!(window.JixenNativePlayer && (window.JixenNativePlayer.isEnabled() || window.JixenNativePlayer.isSupported() && "vod" === te.playerMode && (/\.ts($|[?#])/i.test(e) || /hevc|h\.?265|hev1|hvc1/i.test(String(te.playerItem && te.playerItem.streamCodec || "")))));
       if (!(t && t.forceHtml5) && "player" === te.screen && !_s(e) && _wantAvplay && !(document.getElementById("screen-player") && document.getElementById("screen-player").classList.contains("is-mini"))) {
         var _avStart = "vod" === te.playerMode && Number(te.resumePosition) > 3 && ml(te.playerEpisode) ? Math.floor(Number(te.resumePosition) || 0): 0;
-        if (window.XuperAVPlay.play(e, {
+        if (window.JixenNativePlayer.play(e, {
           forceAvplay: !0, mode: te.playerMode, startSec: _avStart, onBuffering: function(b) {
             b ? As("Cargando vídeo…"): (Is(), js(""), cl())
           }, onPlaying: function(dur) {
             dd = !1;try {
-              var m = window.__xuperTiming;m && m.playT0 && !(m.firstFrameMs >= 0) && (m.firstFrameMs = Date.now()-m.playT0, m.hadVideo = 1)
-            } catch (x) {} _avStart > 0 && gl(0, null), Ed(), "live" === te.playerMode && (Dd(), Ld("play")), ks(), cl(), Is(), js(""), "vod" === te.playerMode && ti(window.XuperAVPlay.getCurrentTime(), dur || Rs())
+              var m = window.__jixenTiming;m && m.playT0 && !(m.firstFrameMs >= 0) && (m.firstFrameMs = Date.now()-m.playT0, m.hadVideo = 1)
+            } catch (x) {} _avStart > 0 && gl(0, null), Ed(), "live" === te.playerMode && (Dd(), Ld("play")), ks(), cl(), Is(), js(""), "vod" === te.playerMode && ti(window.JixenNativePlayer.getCurrentTime(), dur || Rs())
           }, onTimeUpdate: function(cur, dur) {
             if ("vod" === te.playerMode) {
               var tot = dur || Rs();ti(cur, tot), mo(cur), ro(cur, tot)
@@ -5710,8 +5677,7 @@ function _esc(v) {
       try {
         Ve.preload = "auto"
       } catch (e) {}
-      var _isWebOS = !!(window.webOSSystem || navigator.userAgent && /Web0S|webOS/i.test(navigator.userAgent));
-      !_isWebOS && "vod" === te.playerMode && /\/media\/[a-f0-9]{24}\/stream\.ts($|[?#])/i.test(e) && (e = e.replace(/\/stream\.ts($|[?#])/i, "/stream.m3u8$1"), is = e);
+      "vod" === te.playerMode && /\/media\/[a-f0-9]{24}\/stream\.ts($|[?#])/i.test(e) && (e = e.replace(/\/stream\.ts($|[?#])/i, "/stream.m3u8$1"), is = e);
       var o = te.playerItem && te.playerItem.streamMime || "", l = -1 !== e.indexOf(".m3u8") || -1 !== o.indexOf("mpegurl") || !(!te.playerItem || !te.playerItem.isHls), s = l ? "application/vnd.apple.mpegurl": -1 !== e.indexOf(".mp4") || -1 !== o.indexOf("mp4") ? "video/mp4": "video/mp2t";
       Ve.onerror = function() {
         cl(), Ps(), Ld("err");
@@ -5733,7 +5699,7 @@ function _esc(v) {
           }
           if ((2 === t || 4 === t && "normal" === te.streamMode) && "vod" === te.playerMode && te.playerItem) {
             var r = (Vo(te.playerItem) || No(te.playerItem) || "")+"|"+String(te.playerEpisode && te.playerEpisode.id || "");
-            if (r !== Cd && (Cd = r, wd = 0), wd < 1)return wd++, console.warn("[xuper-vod] error "+t+"; reabriendo la misma fuente"), js("Reconectando vídeo…"), void setTimeout(function() {
+            if (r !== Cd && (Cd = r, wd = 0), wd < 1)return wd++, console.warn("[jixen-vod] error "+t+"; reabriendo la misma fuente"), js("Reconectando vídeo…"), void setTimeout(function() {
               "vod" === te.playerMode && te.playerItem && jl()
             }, 0)
           }
@@ -5794,7 +5760,7 @@ function _esc(v) {
       }, Ve.onplaying = function() {
         dd = !1;
         try {
-          var e = window.__xuperTiming;
+          var e = window.__jixenTiming;
           e && e.playT0 && !(e.firstFrameMs >= 0) && (e.firstFrameMs = Date.now()-e.playT0)
         } catch (e) {}
         Ed(), "live" === te.playerMode && Ld("play"), "live" === te.playerMode && (Dd(), id = Number(Ve.currentTime) || 0), ks(), cl(), v(), "live" === te.playerMode && Id(2e4), "live" === te.playerMode && _syncLiveQualityBadge()
@@ -5802,7 +5768,7 @@ function _esc(v) {
         "vod" === te.playerMode && Cl()
       }, Ve.ontimeupdate = function() {
         try {
-          Ve.videoWidth > 0 && ((window.__xuperTiming || (window.__xuperTiming = {})).hadVideo = 1)
+          Ve.videoWidth > 0 && ((window.__jixenTiming || (window.__jixenTiming = {})).hadVideo = 1)
         } catch (e) {}
         if ("live" === te.playerMode && ((a = Number(Ve.currentTime) || 0) > id+.25 && (id = a, od || (od = Date.now()), Date.now()-od >= 3e4 && (rd || ud) && (rd = 0, ud = 0, pd = 0))), !te.streamError && (Ve.currentTime > 0 || Ve.readyState >= 2) && ("live" === te.playerMode ? (ad || Id(2e4), v()): (Ed(), cl(), v())), "vod" === te.playerMode) {
           var e = ls ? ss+(Ve.currentTime || 0): Ve.currentTime || 0, t = Rs();
@@ -5829,7 +5795,7 @@ function _esc(v) {
           if ("player" === te.screen && "vod" === te.playerMode && Ve && !Ve.paused) {
             var e = ls ? ss+(Ve.currentTime || 0): Ve.currentTime || 0, t = Rs();if (ti(e, t), mo(e), ro(e, t), "player" === te.screen && "vod" === te.playerMode && "normal" === te.streamMode && Ve && !Ve.paused && (Ve.currentTime || 0) >= 3.5 && 0 === Ve.videoWidth && function() {
               try {
-                var e = window.__xuperTiming;if (e && 1 === e.hadVideo)return!1;if (e && e.playT0 && Date.now()-e.playT0 < 7e3)return!1
+                var e = window.__jixenTiming;if (e && 1 === e.hadVideo)return!1;if (e && e.playT0 && Date.now()-e.playT0 < 7e3)return!1
               } catch (e) {
                 return!0
               } return!0
@@ -5843,13 +5809,13 @@ function _esc(v) {
               } return!0
             }() && (Ve.currentTime || 0) > 2) {
               var n = (Vo(te.playerItem) || No(te.playerItem) || "")+"|"+String(te.playerEpisode && te.playerEpisode.id || "");n !== gs && (gs = n, ms = 0, te.forceAvc = !1, te.relayTs = !1, te.__xvManualQuiet = !1, te.__xvNoVideoClock = void 0);var r = Date.now(), i = Ve.currentTime || 0;if (void 0 === te.__xvNoVideoClock)te.__xvNoVideoClock = i, te.__xvNoVideoAt = r;else if (r > (te.__xvNoVideoAt || 0)+1e4 && i > te.__xvNoVideoClock+2) {
-                if (te.__xvNoVideoAt = r, te.__xvNoVideoClock = i, "manual" === Do)return te.__xvNoVideoAt = r, te.__xvNoVideoClock = i, void (te.__xvManualQuiet || (te.__xvManualQuiet = !0, console.warn("[xuper-vod] contadores de video en 0 con Modo Fluido elegido a mano; se mantiene la reproduccion sin recargar")));if (0 === ms && Ms())return ms = 1, te.forceAvc = !0, te.__xvNoVideoClock = void 0, console.warn("[xuper-vod] Modo Fluido solo audio; reintentando en H.264"), js("Probando otra pista de vídeo…"), void jl();if (ms < 2)return ms = 2, te.relayTs = !te.relayTs, te.__xvNoVideoClock = void 0, console.warn("[xuper-vod] Modo Fluido solo audio; reintentando en "+(te.relayTs ? "MPEG-TS": "fMP4")), js("Probando otro formato de vídeo…"), void jl();ms = 3;var o = te.relayTs ? "ts": "mp4";return te.forceAvc = !1, ys = {
+                if (te.__xvNoVideoAt = r, te.__xvNoVideoClock = i, "manual" === Do)return te.__xvNoVideoAt = r, te.__xvNoVideoClock = i, void (te.__xvManualQuiet || (te.__xvManualQuiet = !0, console.warn("[jixen-vod] contadores de video en 0 con Modo Fluido elegido a mano; se mantiene la reproduccion sin recargar")));if (0 === ms && Ms())return ms = 1, te.forceAvc = !0, te.__xvNoVideoClock = void 0, console.warn("[jixen-vod] Modo Fluido solo audio; reintentando en H.264"), js("Probando otra pista de vídeo…"), void jl();if (ms < 2)return ms = 2, te.relayTs = !te.relayTs, te.__xvNoVideoClock = void 0, console.warn("[jixen-vod] Modo Fluido solo audio; reintentando en "+(te.relayTs ? "MPEG-TS": "fMP4")), js("Probando otro formato de vídeo…"), void jl();ms = 3;var o = te.relayTs ? "ts": "mp4";return te.forceAvc = !1, ys = {
                   reason: "sin_imagen", container: o, width: Ve && Ve.videoWidth || 0, frames: ws(), bytes: Ss(), at: Date.now()
                 }, te.relayTs = !1, te.streamMode = "normal", "manual" !== Do && Eo(), "manual" !== Do && xo(te.playerItem, !1), ks(), Gs(), js("Modo Fluido no mostró imagen; usando Modo Normal…"), void jl()
               }
             } if ("player" === te.screen && "vod" === te.playerMode && Ve && !Ve.paused && !te.streamError) {
               var l = (Vo(te.playerItem) || No(te.playerItem) || "")+"|"+String(te.playerEpisode && te.playerEpisode.id || "");l !== hd && (hd = l, gd = -1, md = 0, yd = 0, bd = 0, Sd = !1);var s = xs(), d = Date.now();if (s >= 0)if (gd < 0 || s < gd)gd = s, md = d;else if (d-md >= 8e3) {
-                var c = s-gd;if (gd = s, md = d, c >= 45 && (Ve.currentTime || 0) > 20 && d > bd && yd < 6)return yd++, bd = d+6e4, yd >= 2 && "smooth" === te.streamMode && (Sd = !0), console.warn("[xuper-vod] tirones: "+c+" cuadros descartados en 8 s; reabriendo en la posición actual"+(Sd ? " (audio recodificado)": "")), js("Recuperando fluidez…"), void jl()
+                var c = s-gd;if (gd = s, md = d, c >= 45 && (Ve.currentTime || 0) > 20 && d > bd && yd < 6)return yd++, bd = d+6e4, yd >= 2 && "smooth" === te.streamMode && (Sd = !0), console.warn("[jixen-vod] tirones: "+c+" cuadros descartados en 8 s; reabriendo en la posición actual"+(Sd ? " (audio recodificado)": "")), js("Recuperando fluidez…"), void jl()
               }
             } if ("player" === te.screen && "vod" === te.playerMode && !te.episodeSwitchTimer && Ve && !Ve.paused && !Ve.ended && !te.streamError) {
               var u = (Vo(te.playerItem) || No(te.playerItem) || "")+"|"+String(te.playerEpisode && te.playerEpisode.id || "");u !== xd && (xd = u, Md = -1, _d = 0, kd = 0, Td = 0);var p = Date.now(), f = Ve.currentTime || 0, v = 0;try {
@@ -5857,10 +5823,10 @@ function _esc(v) {
                   v = h.end(g)-f;break
                 }
               } catch (e) {} if ((Ve.readyState || 0) >= 2 && v > 1) {
-                if (Md < 0 || Math.abs(f-Md) > .3)Md = f, _d = p;else if (p-_d >= 4e3 && p > Td && kd < 6)return kd++, Td = p+9e4, Md = -1, console.warn("[xuper-vod] congelamiento del decodificador en "+Math.floor(f)+"s (buffer "+v.toFixed(1)+"s); reabriendo"), js("Recuperando fluidez…"), void jl()
+                if (Md < 0 || Math.abs(f-Md) > .3)Md = f, _d = p;else if (p-_d >= 4e3 && p > Td && kd < 6)return kd++, Td = p+9e4, Md = -1, console.warn("[jixen-vod] congelamiento del decodificador en "+Math.floor(f)+"s (buffer "+v.toFixed(1)+"s); reabriendo"), js("Recuperando fluidez…"), void jl()
               } else Md = -1, _d = 0
             } if ("player" === te.screen && "vod" === te.playerMode && !te.episodeSwitchTimer && Ve && !Ve.paused) {
-              var m = isFinite(Ve.duration) && Ve.duration > 0, y = Rs();if (!m && y > 60)if ((ls ? ss+(Ve.currentTime || 0): Ve.currentTime || 0) >= y-1.5)return console.log("[xuper-vod] fin de capítulo sin 'ended'; avanzando"), void Cl()
+              var m = isFinite(Ve.duration) && Ve.duration > 0, y = Rs();if (!m && y > 60)if ((ls ? ss+(Ve.currentTime || 0): Ve.currentTime || 0) >= y-1.5)return console.log("[jixen-vod] fin de capítulo sin 'ended'; avanzando"), void Cl()
             }
           }
         }, 500))
@@ -5873,9 +5839,9 @@ function _esc(v) {
         (Ve.currentSrc || Ve.getAttribute("src")) && (Ve.pause(), Ve.removeAttribute("src"), Ve.load())
       } catch (e) {}
       var _isHevc = /hevc|h\.?265|hev1|hvc1/i.test(String(te.playerItem && te.playerItem.streamCodec || "")+" "+String(o || "")), _nativeHls = !!(Ve.canPlayType && (Ve.canPlayType("application/vnd.apple.mpegurl") || Ve.canPlayType("application/x-mpegurl")));
-      if (l && window.XuperHLS && window.XuperHLS.isSupported() && !a && !(_nativeHls && _isHevc)) {
+      if (l && window.JixenHLS && window.JixenHLS.isSupported() && !a && !(_nativeHls && _isHevc)) {
         for (;Ve.firstChild; )Ve.removeChild(Ve.firstChild);
-        return Ve.removeAttribute("src"), Ve.classList.add("is-active"), Re && (Re.style.display = "none"), void window.XuperHLS.attach(Ve, e, {
+        return Ve.removeAttribute("src"), Ve.classList.add("is-active"), Re && (Re.style.display = "none"), void window.JixenHLS.attach(Ve, e, {
           onError: function() {
             Ve.onerror && Ve.onerror()
           }
@@ -5891,17 +5857,12 @@ function _esc(v) {
             }
           }
         }
-      }, c = encodeURI(JSON.stringify(d)), u = a || !_isWebOS ? s: s+";mediaOption="+c;Ve.firstChild; )Ve.removeChild(Ve.firstChild);
-      if (Ve.removeAttribute("src"), a || !_isWebOS)try {
+      }, c = encodeURI(JSON.stringify(d)), u = s;Ve.firstChild; )Ve.removeChild(Ve.firstChild);
+      if (Ve.removeAttribute("src"), !0)try {
         Ve.mediaOption = null
-      } catch (e) {} else try {
-        Ve.mediaOption = d
       } catch (e) {}
       var p = document.createElement("source");
-      if (p.setAttribute("src", e), p.setAttribute("type", u), l && _isWebOS)try {
-        Ve.load()
-      } catch (e) {}
-      if (Ve.appendChild(p), !l || !_isWebOS)try {
+      p.setAttribute("src", e), p.setAttribute("type", u), Ve.appendChild(p);try {
         Ve.src = e
       } catch (e) {}
       "vod" === te.playerMode && function() {
@@ -5959,7 +5920,7 @@ function _esc(v) {
       var x = function(n, r) {
         if (a === os) {
           try {
-            (window.__xuperTiming || (window.__xuperTiming = {})).resolveMs = Date.now()-u
+            (window.__jixenTiming || (window.__jixenTiming = {})).resolveMs = Date.now()-u
           } catch (e) {}
           var i = String(r && !1 === r.returnValue && r.errorText || n && (n.message || n) || "");
           if (_o = {
@@ -5974,7 +5935,7 @@ function _esc(v) {
           if (n || !r || !1 === r.returnValue)return te.streamError = "No se pudo resolver el título"+(i ? ": "+i: ""), js(te.streamError), t("");
           if (U("vod", r), e.streamMime = r.mime || "", e.streamCodec = r.codec || "", r.duration > 0 ? (e.duration = r.duration, te.playerEpisode && (te.playerEpisode.duration = r.duration)): e.duration = e.duration || 0, e.subtitles = r.subtitles || [], e.streamAudioInfo = r.audio || e.streamAudioInfo || "", te.playerEpisode && (te.playerEpisode.streamAudioInfo = r.audio || ""), e.isHls = !!r.isHls, r.audio && (zi = Uo(r.audio)), "vod" === te.playerMode && "smooth" === te.streamMode && Ms() && !hs && !(Number(te.resumePosition) > 3) && !Object.prototype.hasOwnProperty.call(Co, No(e)) && /h264|avc/i.test(String(r.codec || r.mime || "")) && !/hevc|265/i.test(String(r.codec || r.mime || ""))) {
             var o = r.selectedTrack && Number(r.selectedTrack.height);
-            if (o > 0 && o <= 720)return console.log("[xuper-vod] legacy + H.264 "+o+"p: usando Modo Normal"), So(e, !1), ks(), js("Usando Modo Normal para este título…"), void Js(e, t)
+            if (o > 0 && o <= 720)return console.log("[jixen-vod] legacy + H.264 "+o+"p: usando Modo Normal"), So(e, !1), ks(), js("Usando Modo Normal para este título…"), void Js(e, t)
           }
           var l = {
             audio: r.audio || e.streamAudioInfo, subtitles: e.subtitles, tracks: r.availableTracks || [], selected: r.selectedTrack || {}, duration: r.duration || 0
@@ -5985,7 +5946,7 @@ function _esc(v) {
             }
           })(Vo(e), l), jo(l);
           try {
-            window.__xuperStreamInfo = {
+            window.__jixenStreamInfo = {
               selectedTrack: r.selectedTrack || {}, availableTracks: r.availableTracks || []
             }
           } catch (e) {}
@@ -6055,14 +6016,14 @@ function _esc(v) {
     r && r.classList.remove("is-active");
     if ("vod" !== e || "detail" !== te.screen) {
       if ("live" === e) {
-        var _ch = J[te.channel], _chK = _ch && (_ch.channelCode || _ch.streamUrl) || "", _isPlaying = !!(_a && (_a.currentSrc || _a.__xuperHlsUrl) && (_a.readyState >= 2 || _a.videoWidth > 0) && !_a.paused), _keyMatch = !!(_chK && Ea && Ea === _chK);
-        window.__xuperSeamlessDebug = {
+        var _ch = J[te.channel], _chK = _ch && (_ch.channelCode || _ch.streamUrl) || "", _isPlaying = !!(_a && (_a.currentSrc || _a.__jixenHlsUrl) && (_a.readyState >= 2 || _a.videoWidth > 0) && !_a.paused), _keyMatch = !!(_chK && Ea && Ea === _chK);
+        window.__jixenSeamlessDebug = {
           hasA: !!_a, src: !!(_a && _a.currentSrc), rs: _a ? _a.readyState: -1, paused: _a ? _a.paused: null, chK: _chK, Ea: Ea, prevCls: me ? me.className: ""
         };
         if (_isPlaying && _keyMatch) {
           Oe || Xl(), te.playerMode = "live", te.playerItem = null, te.playerEpisode = null, te.playerReturn = {
             screen: te.screen, focus: te.focus
-          }, te.channelsOpen = !1, Pe.classList.remove("is-active"), qe.classList.remove("is-active"), Oe.classList.remove("is-vod"), window.__xuperSeamlessLive = !0;
+          }, te.channelsOpen = !1, Pe.classList.remove("is-active"), qe.classList.remove("is-active"), Oe.classList.remove("is-vod"), window.__jixenSeamlessLive = !0;
           try {
             document.documentElement.classList.add("is-live-seamless-fs")
           } catch (x) {}
@@ -6118,7 +6079,7 @@ function _esc(v) {
     }, e || 2e4))
   }
   function Ad(e, t, a) {
-    window.__xuperSeamlessLive && exitSeamlessLive(!0);
+    window.__jixenSeamlessLive && exitSeamlessLive(!0);
     if (td && (clearTimeout(td), td = null), e || (e = J[te.channel]), e && (e.channelCode || e.streamUrl)) {
       if (J && J.length) {
         var n = J.indexOf(e);
@@ -6135,7 +6096,7 @@ function _esc(v) {
         } catch (e) {}
       }(), nd !== te.channel && (nd = te.channel, rd = 0, id = -1, od = 0, ud = 0, pd = 0), Ed(), Ld("zap");
       try {
-        window.XuperHLS && window.XuperHLS.detach(Ve)
+        window.JixenHLS && window.JixenHLS.detach(Ve)
       } catch (e) {}
       try {
         Ve && (Ve.pause(), Ve.removeAttribute("src"), Ve.load())
@@ -6249,7 +6210,7 @@ function _esc(v) {
       }(), l = o.w, s = o.h, d = (e = l, t = s, a = re && re.uiScaleMode, r = Math.min(e/1920, t/1080), "hd" === a && e > 1280 && (r *= 2/3), (!isFinite(r) || r <= 0) && (r = 1), Math.round(1e4*r)/1e4);
       i.classList.toggle("is-small-ui", d <= .7);
       var c = Math.max(0, Math.round((l-1920*d)/2)), u = Math.max(0, Math.round((s-1080*d)/2));
-      i.style.left = c+"px", i.style.top = u+"px", i.style.webkitTransform = "scale("+d+")", i.style.transform = "scale("+d+")", window.__xuperViewport = {
+      i.style.left = c+"px", i.style.top = u+"px", i.style.webkitTransform = "scale("+d+")", i.style.transform = "scale("+d+")", window.__jixenViewport = {
         w: l, h: s, scale: d, uiScaleMode: re && re.uiScaleMode ? re.uiScaleMode: "auto", panelW: o.panel ? o.panel.w: 0, panelH: o.panel ? o.panel.h: 0
       }
     }
@@ -6293,7 +6254,7 @@ function _esc(v) {
       console.error("buildSearch error:", a)
     }
     try {
-      window.webOS && "function" == typeof window.webOS.deviceInfo && window.webOS.deviceInfo(function(e) {
+      window.JixenBridge && "function" == typeof window.JixenBridge.getDeviceInfo && window.JixenBridge.getDeviceInfo(function(e) {
         if (e && (e.version || e.versionMajor || e.sdkVersion)) {
           var t = parseFloat(String(e.version || e.versionMajor || e.sdkVersion || "")); !isNaN(t) && t > 0 && (Vl = t)
         }
@@ -6302,19 +6263,12 @@ function _esc(v) {
     try {
       !function() {
         if (V()) {
-          var e = v.serviceId || "com.webosflux.xuptertv.fidelity.service";
           try {
-            window.webOS.service.request("luna://"+e, {
-              method: "keepAlive", parameters: {
-                subscribe: !0
-              }, resubscribe: !0, onSuccess: function() {}, onFailure: function() {}
-            })
+            window.JixenBridge.request("keepAlive", { subscribe: !0 }, { onSuccess: function() {}, onFailure: function() {} })
           } catch (e) {}
           setInterval(function() {
             try {
-              window.webOS.service.request("luna://"+e, {
-                method: "heartbeat", parameters: {}, onSuccess: function() {}, onFailure: function() {}
-              })
+              window.JixenBridge.request("heartbeat", {}, { onSuccess: function() {}, onFailure: function() {} })
             } catch (e) {}
           }, 15e3)
         }
@@ -6355,7 +6309,7 @@ function _esc(v) {
       try {
         Cn(!0)
       } catch (e) {}
-    }, 6e3), window.__xuper = {
+    }, 6e3), window.__jixen = {
       version: "4.34.4", state: te, vod: u, channels: J, api: g, portal: m, service: z, refreshPortal: j, reloadVod: X, skipWelcome: zt, show: function(e) {
         "home" === e ? zt(): "detail" === e ? sr(u[0]): "search" === e ? Sr(): "settings" === e ? Or(): "player" === e ? Zs("live"): qt(e)
       }, selectTab: function(e) {
@@ -6439,9 +6393,9 @@ function _esc(v) {
     try {
       Tr()
     } catch (e) {}
-  }), document.addEventListener("visibilitychange", $d), document.addEventListener("webkitvisibilitychange", $d), document.addEventListener("webOSLaunch", Xd), document.addEventListener("webOSRelaunch", Xd), window.addEventListener("focus", Xd), window.addEventListener("pageshow", Xd), window.onerror = function(e, t, a, n, r) {
+  }), document.addEventListener("visibilitychange", $d), document.addEventListener("webkitvisibilitychange", $d), document.addEventListener("Smart TVLaunch", Xd), document.addEventListener("Smart TVRelaunch", Xd), window.addEventListener("focus", Xd), window.addEventListener("pageshow", Xd), window.onerror = function(e, t, a, n, r) {
     try {
-      console.error("[XuperTV error] "+e+" at "+t+":"+a+(n ? ":"+n: "")), te && "welcome" === te.screen && zt()
+      console.error("[Jixen error] "+e+" at "+t+":"+a+(n ? ":"+n: "")), te && "welcome" === te.screen && zt()
     } catch (e) {}
     return!1
   }, "loading" === document.readyState ? document.addEventListener("DOMContentLoaded", Rd): Rd()

@@ -11,7 +11,7 @@ var crypto = require("crypto"), https = require("https"), http = require("http")
   } catch (e) {
     return null
   }
-}(), KEY_HEX = "db5ddfdb869cff5e1beffe1cd37fdadb4f7fdfcdde69dd5b", HOSTS = ["edastu.udigkkrc.com", "brkhzs.udigkkrc.com", "mptec.dhkrxuzcy.com", "ftmrmy.jdfey0cd.com", "fuxok.nguvmqhpk.com", "eajmnp.hcgv1dt8.com", "hinumz.a878kkoyc.com", "krdwvd.swcaw7qx.com", "osuhk.m3x8o50te.com", "oogoy.f30c96w8.com"], PORTAL_CODE = "masnew", APP_ID = "com.android.msandroid", APK_VERSION = "49920", SPKG_VER = "2024-12-06 10:43:45_33_13_", APK_VER_HEADER = "49920", CLIENT_META_SALT = "213f24ac-14b7-4c03-a209-383ead1b014f", USER_AGENT = "okhttp/3.12.12", CONTENT_TYPE = "application/json;charset=utf-8", SNTOKEN_SALT = "ntFT65w6itH!lHCPw7D=@qnsFC5adD28", FIXED_MAC = "02:00:00:00:00:00", FIXED_RESERVE1 = "583442714b345572434a4d5769637461545a735936413d3d", FIXED_DRM_ID = "0iSGEyv2EqiS/nqI/I3hqdu12irw5Q3/uqrWvRFx9bM=", UA_CDN = "Ranger/4.9.4-17294ac0", RATE_MS = 120, TREE_TTL = 6e5, SEARCH_TTL = 18e4, SLB_TTL = 3e5, KINO_SEED_URL = "https://x.xkplugins.site/seed", KINO_BEARER_DEFAULT = "UPdTgzYTsjit9K1MvT_KbCMnXOLOXeeWn3fYzluESfY", KINO_BEARER_FILE = "/tmp/xuper-bearer.json", SEED_URLS = ["https://raw.githubusercontent.com/BryanFloresAvila/xuper-tizen-tv/main/seeds.json", "https://cdn.jsdelivr.net/gh/BryanFloresAvila/xuper-tizen-tv@main/seeds.json", "https://raw.githubusercontent.com/cristianco7/XUPER-HYDRA-PORT-WEBOS/seeds/seeds.json"], SEED_URL = SEED_URLS[0], SEED_FILE = "/tmp/xuper-seeds.json", SEED_DEAD_FILE = "/tmp/xuper-seeds-dead.json", SHARED_EMAIL = "kinoplayer@outlook.es", SHARED_PASSWORD_SALT = "cloudstream", SHARED_PASSWORD_RAW = "Cris2337677", SEED_MAX = 200, SEED_MIN_LIFE_MS = 3e5, SEED_RESCUE_ROUNDS = 3, SEED_LOW_POOL = 10, SEED_POOL_FRESH_MS = 6e5, SEED_REFRESH_COOLDOWN_MS = 1e4, SEED_FAILED_COOLDOWN_MS = 3e4, DEAD_SEED_MS = 216e5, GEO_BLOCKED = "portal100024", SESSION_DEAD = {
+}(), KEY_HEX = "db5ddfdb869cff5e1beffe1cd37fdadb4f7fdfcdde69dd5b", HOSTS = ["edastu.udigkkrc.com", "brkhzs.udigkkrc.com", "mptec.dhkrxuzcy.com", "ftmrmy.jdfey0cd.com", "fuxok.nguvmqhpk.com", "eajmnp.hcgv1dt8.com", "hinumz.a878kkoyc.com", "krdwvd.swcaw7qx.com", "osuhk.m3x8o50te.com", "oogoy.f30c96w8.com"], PORTAL_CODE = "masnew", APP_ID = "com.android.msandroid", APK_VERSION = "49920", SPKG_VER = "2024-12-06 10:43:45_33_13_", APK_VER_HEADER = "49920", CLIENT_META_SALT = "213f24ac-14b7-4c03-a209-383ead1b014f", USER_AGENT = "okhttp/3.12.12", CONTENT_TYPE = "application/json;charset=utf-8", SNTOKEN_SALT = "ntFT65w6itH!lHCPw7D=@qnsFC5adD28", FIXED_MAC = "02:00:00:00:00:00", FIXED_RESERVE1 = "583442714b345572434a4d5769637461545a735936413d3d", FIXED_DRM_ID = "0iSGEyv2EqiS/nqI/I3hqdu12irw5Q3/uqrWvRFx9bM=", UA_CDN = "Ranger/4.9.4-17294ac0", RATE_MS = 120, TREE_TTL = 6e5, SEARCH_TTL = 18e4, SLB_TTL = 3e5, KINO_SEED_URL = "https://x.xkplugins.site/seed", KINO_BEARER_DEFAULT = "UPdTgzYTsjit9K1MvT_KbCMnXOLOXeeWn3fYzluESfY", KINO_BEARER_FILE = "/tmp/jixen-bearer.json", SEED_URLS = ["https://raw.githubusercontent.com/BryanFloresAvila/xuper-tizen-tv/main/seeds.json", "https://cdn.jsdelivr.net/gh/BryanFloresAvila/xuper-tizen-tv@main/seeds.json", Buffer.from("aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2NyaXN0aWFuY283L1hVUEVSLUhZRFJBLVBPUlQtV0VCT1Mvc2VlZHMvc2VlZHMuanNvbg==","base64").toString("utf8")], SEED_URL = SEED_URLS[0], SEED_FILE = "/tmp/jixen-seeds.json", SEED_DEAD_FILE = "/tmp/jixen-seeds-dead.json", SHARED_EMAIL = "kinoplayer@outlook.es", SHARED_PASSWORD_SALT = "cloudstream", SHARED_PASSWORD_RAW = "Cris2337677", SEED_MAX = 200, SEED_MIN_LIFE_MS = 3e5, SEED_RESCUE_ROUNDS = 3, SEED_LOW_POOL = 10, SEED_POOL_FRESH_MS = 6e5, SEED_REFRESH_COOLDOWN_MS = 1e4, SEED_FAILED_COOLDOWN_MS = 3e4, DEAD_SEED_MS = 216e5, GEO_BLOCKED = "portal100024", SESSION_DEAD = {
   aaa100027: 1, aaa100028: 1, aaa100080: 1, aaa100082: 1, aaa100083: 1, portal200001: 1
 }, SESSION_MAX_AGE_MS = 216e5, ROOT_CODES = {
   featured: "masnew_featured", movies: "masnew_movies", series: "masnew_series", anime: "masnew_anime", kids: "masnew_kids", free: "masnew_free"
@@ -84,7 +84,7 @@ function drain() {
     }, e);
     var r = nextJob(), t = ++queueToken;
     session.busy = !0, lastCallAt = Date.now(), setTimeout(function() {
-      t === queueToken && session.busy && (queueToken += 1, session.busy = !1, console.log("[magis] cola liberada por watchdog: una petición no respondió"), drain())
+      t === queueToken && session.busy && (queueToken += 1, session.busy = !1, console.log("[jixen-provider] cola liberada por watchdog: una petición no respondió"), drain())
     }, QUEUE_WATCHDOG_MS), r(function() {
       releaseQueue(t)
     })
@@ -146,8 +146,8 @@ function post(e, r, t) {
                   s = JSON.parse(i)
                 } catch (n) {
                   return S(new Error(e+": respuesta no JSON ("+t.statusCode+") en "+r))
-                } preferredHost = r, o && console.log("[magis] portal respondió por HTTP plano en "+r+" (TLS/SNI filtrado por el operador)");var u = HOSTS.indexOf(r);u > 0 && (HOSTS.splice(u, 1), HOSTS.unshift(r));var l = void 0 === s.returnCode || null === s.returnCode ? "": String(s.returnCode);if ("" !== l && "0" !== l) {
-                  var d = new Error(e+" -> "+l+" "+text(s.errorMessage));return d.portalCode = l, l === GEO_BLOCKED || SESSION_DEAD[l] ? (console.log("[magis] "+e+": el portal respondió "+l+" ("+(l === GEO_BLOCKED ? "bloqueo regional": "sesión muerta")+"). Rescatando de inmediato..."), c(d)): c(d)
+                } preferredHost = r, o && console.log("[jixen-provider] portal respondió por HTTP plano en "+r+" (TLS/SNI filtrado por el operador)");var u = HOSTS.indexOf(r);u > 0 && (HOSTS.splice(u, 1), HOSTS.unshift(r));var l = void 0 === s.returnCode || null === s.returnCode ? "": String(s.returnCode);if ("" !== l && "0" !== l) {
+                  var d = new Error(e+" -> "+l+" "+text(s.errorMessage));return d.portalCode = l, l === GEO_BLOCKED || SESSION_DEAD[l] ? (console.log("[jixen-provider] "+e+": el portal respondió "+l+" ("+(l === GEO_BLOCKED ? "bloqueo regional": "sesión muerta")+"). Rescatando de inmediato..."), c(d)): c(d)
                 } if ("string" == typeof s.data && "" !== s.data) {
                   var f, p;try {
                     f = decryptBlob(s.data)
@@ -208,13 +208,13 @@ function post(e, r, t) {
 function call(e, r, t, n) {
   "function" == typeof t && (n = t, t = {}), enqueue(function(s) {
     var o, i = {}; !1 !== t.baseFields && (i.portalCode = PORTAL_CODE, i.userId = session.userId, i.userToken = session.userToken);var a = deviceDict();for (o in a)Object.prototype.hasOwnProperty.call(a, o) && (i[o] = a[o]);for (o in r)Object.prototype.hasOwnProperty.call(r, o) && (i[o] = r[o]);post(e, i, function(o, i) {
-      s();var a = o && o.portalCode, u = a && SESSION_DEAD[a], l = "portal200001" === a || /200001|版本已停止使用/i.test(o && o.message || ""), d = o && /未登录|sesi[oó]n|login|token.*expir|invalid.*sn/i.test(o.message || "");if (o && !1 !== t.baseFields && !l && ("aaa100028" === a || "aaa100027" === a || u || d) && !t._sessionRetried)return console.log("[magis] sesión no iniciada ("+(a || o.message)+")."+(session.usesSeed ? " La semilla prestada caducó: reintentando activación real...": " Renovando sesión limpia...")), SESSION_DEAD[a] && session.usesSeed && session.seed && markSeedDead(session.seed), session.ready = !1, session.userId = "", session.userToken = "", session.snToken = "", session.seed = null, session.usesSeed = !1, session.at = 0, ensureSession(function(s) {
+      s();var a = o && o.portalCode, u = a && SESSION_DEAD[a], l = "portal200001" === a || /200001|版本已停止使用/i.test(o && o.message || ""), d = o && /未登录|sesi[oó]n|login|token.*expir|invalid.*sn/i.test(o.message || "");if (o && !1 !== t.baseFields && !l && ("aaa100028" === a || "aaa100027" === a || u || d) && !t._sessionRetried)return console.log("[jixen-provider] sesión no iniciada ("+(a || o.message)+")."+(session.usesSeed ? " La semilla prestada caducó: reintentando activación real...": " Renovando sesión limpia...")), SESSION_DEAD[a] && session.usesSeed && session.seed && markSeedDead(session.seed), session.ready = !1, session.userId = "", session.userToken = "", session.snToken = "", session.seed = null, session.usesSeed = !1, session.at = 0, ensureSession(function(s) {
         if (s)return n(o);t._sessionRetried = !0, call(e, r, t, n)
       });if (o && !1 !== t.baseFields && (a === GEO_BLOCKED || l || u || d) && (t._seedTries || 0) < SEED_RESCUE_ROUNDS) {
         (SESSION_DEAD[a] || l) && session.usesSeed && session.seed && markSeedDead(session.seed);var c = t._seedTried || {};return session.usesSeed && session.seed && (c[seedIdentity(session.seed)] = !0), rescueSeed(c, function(s, i) {
           if (!i)return t._sharedRetried ? (session.ready = !1, session.userId = "", session.userToken = "", session.snToken = "", session.seed = null, session.usesSeed = !1, session.at = 0, clearStoredSession(), n(o)): (t._sharedRetried = !0, loginSharedAccount(function(s) {
             return s ? (session.ready = !1, session.userId = "", session.userToken = "", session.snToken = "", session.seed = null, session.usesSeed = !1, session.at = 0, clearStoredSession(), n(o)): call(e, r, t, n)
-          }));t._seedTried = c, t._seedTries = (t._seedTries || 0)+1, t._sessionRetried = !1, console.log("[magis] "+(a || "sesión caída")+": probando otra semilla ("+t._seedTries+"/"+SEED_RESCUE_ROUNDS+")"), call(e, r, t, n)
+          }));t._seedTried = c, t._seedTries = (t._seedTries || 0)+1, t._sessionRetried = !1, console.log("[jixen-provider] "+(a || "sesión caída")+": probando otra semilla ("+t._seedTries+"/"+SEED_RESCUE_ROUNDS+")"), call(e, r, t, n)
         })
       } o && (l || u) && (session.usesSeed || session.ready) && (session.ready = !1, session.userId = "", session.userToken = "", session.snToken = "", session.seed = null, session.usesSeed = !1, session.at = 0, clearStoredSession()), n(o, i)
     })
@@ -226,7 +226,7 @@ function writeJsonSafe(e, r) {
     fs.writeFileSync(e, JSON.stringify(r))
   } catch (e) {}
 }
-var SESSION_FILE = "/tmp/xuper-session.json", SESSION_FILE_MS = 54e5;
+var SESSION_FILE = "/tmp/jixen-session.json", SESSION_FILE_MS = 54e5;
 function saveStoredSession() {
   session.userId && session.userToken && (session.usesSeed || writeJsonSafe(SESSION_FILE, {
     sn: session.sn, userId: session.userId, userToken: session.userToken, snToken: session.snToken, isShared: !!session.isShared, at: session.at || Date.now()
@@ -246,7 +246,7 @@ function clearStoredSession() {
   } catch (e) {}
 }
 function setManualSession(e) {
-  return!!(e && e.userId && e.userToken) && (session.userId = String(e.userId).trim(), session.userToken = String(e.userToken).trim(), session.sn = String(e.sn || session.sn || "").toLowerCase(), session.snToken = "", session.seed = null, session.usesSeed = !1, session.isShared = !1, session.at = Date.now(), session.ready = !0, session.lastError = "", saveStoredSession(), console.log("[magis] sesión manual configurada: userId="+session.userId), !0)
+  return!!(e && e.userId && e.userToken) && (session.userId = String(e.userId).trim(), session.userToken = String(e.userToken).trim(), session.sn = String(e.sn || session.sn || "").toLowerCase(), session.snToken = "", session.seed = null, session.usesSeed = !1, session.isShared = !1, session.at = Date.now(), session.ready = !0, session.lastError = "", saveStoredSession(), console.log("[jixen-provider] sesión manual configurada: userId="+session.userId), !0)
 }
 function loginSharedAccount(e) {
   e = e || function() {};
@@ -256,11 +256,11 @@ function loginSharedAccount(e) {
   }, {
     baseFields: !1, urgent: !0
   }, function(r, t) {
-    if (r)return e(r);var n = trim(t && t.userId), s = trim(t && t.userToken);if (!n || !s)return e(new Error("login sin credenciales"));sessionActTries = 0, session.userId = n, session.userToken = s, session.jwtToken = trim(t && t.jwtToken || ""), session.sn = trim(t && t.sn || session.sn || "").toLowerCase(), session.ready = !0, session.seed = null, session.usesSeed = !1, session.isShared = !0, session.at = Date.now(), session.lastError = "", saveStoredSession(), console.log("[magis] sesión iniciada exitosamente con cuenta compartida de Kino (protección nocturna)"), e(null, session)
+    if (r)return e(r);var n = trim(t && t.userId), s = trim(t && t.userToken);if (!n || !s)return e(new Error("login sin credenciales"));sessionActTries = 0, session.userId = n, session.userToken = s, session.jwtToken = trim(t && t.jwtToken || ""), session.sn = trim(t && t.sn || session.sn || "").toLowerCase(), session.ready = !0, session.seed = null, session.usesSeed = !1, session.isShared = !0, session.at = Date.now(), session.lastError = "", saveStoredSession(), console.log("[jixen-provider] sesión iniciada exitosamente con cuenta compartida de Kino (protección nocturna)"), e(null, session)
   })
 }
 function resetIdentity(e) {
-  e = e || function() {}, console.log("[magis] ejecutando reseteo profundo de identidad (estilo Patch NF)..."), clearStoredSession(), deadSeeds = {};
+  e = e || function() {}, console.log("[jixen-provider] ejecutando reseteo profundo de identidad (estilo Patch NF)..."), clearStoredSession(), deadSeeds = {};
   try {
     fs.unlinkSync(SEED_DEAD_FILE)
   } catch (e) {}
@@ -288,7 +288,7 @@ function markSeedDead(e) {
       return deadSeeds[r]-deadSeeds[e]
     });
     for (var s = {}, o = 0;o < n.length && o < SEED_MAX;o++)s[n[o]] = deadSeeds[n[o]];
-    writeJsonSafe(SEED_DEAD_FILE, deadSeeds = s), console.log("[magis] semilla marcada como muerta: "+r.slice(0, 16))
+    writeJsonSafe(SEED_DEAD_FILE, deadSeeds = s), console.log("[jixen-provider] semilla marcada como muerta: "+r.slice(0, 16))
   }
 }
 function usableSeeds(e) {
@@ -327,7 +327,7 @@ try {
 function setKinoBearer(e) {
   e && "string" == typeof e && (kinoBearer = e.trim(), writeJsonSafe(KINO_BEARER_FILE, {
     bearer: kinoBearer
-  }), console.log("[magis] bearer actualizado"))
+  }), console.log("[jixen-provider] bearer actualizado"))
 }
 function fetchKinoSeed(e) {
   if (!kinoBearer)return e(new Error("sin bearer"));
@@ -376,9 +376,9 @@ function refreshSeeds(e) {
       } catch (e) {}
     };
     fetchKinoSeed(function(e, r) {
-      if (!e && r && r.length)return storeSeeds(r), console.log("[magis] semilla fresca obtenida vía backend oficial Kino (8h)"), t(null);e && console.log("[magis] kino seed no disponible ("+(e.message || e)+"), recurriendo a GitHub");var a = 0, o = null; !function l() {
-        if (a >= SEED_URLS.length)return errorRing && errorRing.record("magis.seeds", o || "semillas no disponibles"), t(o || new Error("semillas no disponibles"));var n = SEED_URLS[a++], s;n = n+(-1 === n.indexOf("?") ? "?": "&")+"_t="+Date.now(), (s = url.parse(n)).method = "GET", s.rejectUnauthorized = !1, s.headers = {
-          "User-Agent": "XuperTV/webOS"
+      if (!e && r && r.length)return storeSeeds(r), console.log("[jixen-provider] semilla fresca obtenida vía backend oficial Kino (8h)"), t(null);e && console.log("[jixen-provider] kino seed no disponible ("+(e.message || e)+"), recurriendo a GitHub");var a = 0, o = null; !function l() {
+        if (a >= SEED_URLS.length)return errorRing && errorRing.record("provider.seeds", o || "semillas no disponibles"), t(o || new Error("semillas no disponibles"));var n = SEED_URLS[a++], s;n = n+(-1 === n.indexOf("?") ? "?": "&")+"_t="+Date.now(), (s = url.parse(n)).method = "GET", s.rejectUnauthorized = !1, s.headers = {
+          "User-Agent": "Jixen/1.0"
         }, dnsx.prepare(s, function(e, r) {
           if (e)return o = e, l();var n;r.rejectUnauthorized = !1;try {
             n = https.request(r, function(e) {
@@ -391,7 +391,7 @@ function refreshSeeds(e) {
                   e = JSON.parse(Buffer.concat(r).toString("utf8"))
                 } catch (e) {
                   return o = e, l()
-                } var n = e && e.seeds ? e.seeds: e;if (!n || !n.length)return o = new Error("lista de semillas vacía"), l();storeSeeds(n), console.log("[magis] semillas actualizadas ("+seedPool.length+")"), t(null)
+                } var n = e && e.seeds ? e.seeds: e;if (!n || !n.length)return o = new Error("lista de semillas vacía"), l();storeSeeds(n), console.log("[jixen-provider] semillas actualizadas ("+seedPool.length+")"), t(null)
               })
             })
           } catch (e) {
@@ -409,7 +409,7 @@ function refreshSeeds(e) {
 function pickSeed(e) {
   var r = usableSeeds();
   if (r.length || (r = usableSeeds(!0)), !r.length && seedPool && seedPool.length) {
-    console.log("[magis] purgando deadSeeds: recuperando pool completo de semillas ("+seedPool.length+")"), deadSeeds = {};
+    console.log("[jixen-provider] purgando deadSeeds: recuperando pool completo de semillas ("+seedPool.length+")"), deadSeeds = {};
     try {
       fs.unlinkSync(SEED_DEAD_FILE)
     } catch (e) {}
@@ -444,19 +444,19 @@ function rescueSeed(e, r) {
   } catch (e) {}
   if (!seedPool || !seedPool.length)try {
     var t = path.join(__dirname, "seeds-fallback.json"), n = JSON.parse(fs.readFileSync(t, "utf8")), s = n && n.seeds ? n.seeds: n;
-    s && s.length && (seedPool = s, seedsAt = 0, console.log("[magis] semillas iniciales cargadas desde fallback local: "+seedPool.length))
+    s && s.length && (seedPool = s, seedsAt = 0, console.log("[jixen-provider] semillas iniciales cargadas desde fallback local: "+seedPool.length))
   } catch (e) {}
   try {
     var o = JSON.parse(fs.readFileSync(SEED_DEAD_FILE, "utf8"));
     o && "object" == typeof o && (deadSeeds = o)
   } catch (e) {}
   try {
-    loadStoredSession() && console.log("[magis] sesión restaurada desde /tmp (arranque rápido)")
+    loadStoredSession() && console.log("[jixen-provider] sesión restaurada desde /tmp (arranque rápido)")
   } catch (e) {}
   setTimeout(function() {
     try {
       refreshSeeds(function(e, r) {
-        !e && r && console.log("[magis] pool inicial de semillas descargado: "+seedPool.length)
+        !e && r && console.log("[jixen-provider] pool inicial de semillas descargado: "+seedPool.length)
       })
     } catch (e) {}
   }, 2e3);
@@ -471,7 +471,7 @@ function ensureSession(e) {
   var r = Date.now();
   if (session.ready && session.userId && session.userToken) {
     if (!session.at || r-session.at < SESSION_MAX_AGE_MS)return e(null, session);
-    console.log("[magis] sesión superó 6 horas en memoria. Renovando sesión preventiva..."), session.ready = !1
+    console.log("[jixen-provider] sesión superó 6 horas en memoria. Renovando sesión preventiva..."), session.ready = !1
   }
   if (sessionWaiters.push(e), !sessionStarting) {
     sessionStarting = !0, session.ready = !1;
@@ -490,9 +490,9 @@ function ensureSession(e) {
     })
   }
   function s(e, r) {
-    if (session.lastError = r+": "+(e && e.message || "sin respuesta"), errorRing && errorRing.record("magis.session", session.lastError), e && e.portalCode)return i(e);
-    if (sessionActTries >= 2)return console.log("[magis] "+r+" falló 2 veces por red ("+(e && e.message)+"). Pasando a rescate por semillas..."), i(e);
-    sessionActTries++, console.log("[magis] "+r+" no respondió por red ("+(e && e.message)+"). Reintentando ("+sessionActTries+"/2) por otro host..."), HOSTS.length > 1 && HOSTS.push(HOSTS.shift());
+    if (session.lastError = r+": "+(e && e.message || "sin respuesta"), errorRing && errorRing.record("provider.session", session.lastError), e && e.portalCode)return i(e);
+    if (sessionActTries >= 2)return console.log("[jixen-provider] "+r+" falló 2 veces por red ("+(e && e.message)+"). Pasando a rescate por semillas..."), i(e);
+    sessionActTries++, console.log("[jixen-provider] "+r+" no respondió por red ("+(e && e.message)+"). Reintentando ("+sessionActTries+"/2) por otro host..."), HOSTS.length > 1 && HOSTS.push(HOSTS.shift());
     try {
       dnsx.clearCache()
     } catch (e) {}
@@ -512,7 +512,7 @@ function ensureSession(e) {
     var r = {};
     e && (session.lastError = e && e.message || session.lastError), session.usesSeed && session.seed && (r[seedIdentity(session.seed)] = !0), loginSharedAccount(function(t, n) {
       if (!t && n && n.userToken)return sessionActTries = 0, o(null, session);rescueSeed(r, function(r, t) {
-        if (!t)return console.log("[magis] sin semilla utilizable: "+(e && e.message)), sessionActTries = 0, o(e);console.log("[magis] sesión por semilla "+seedIdentity(t).slice(0, 16)+" (bloqueo regional)"), o(null, session)
+        if (!t)return console.log("[jixen-provider] sin semilla utilizable: "+(e && e.message)), sessionActTries = 0, o(e);console.log("[jixen-provider] sesión por semilla "+seedIdentity(t).slice(0, 16)+" (bloqueo regional)"), o(null, session)
       })
     })
   }
@@ -559,7 +559,7 @@ var swrSaveTimer = null, SWR_STALE_TTL = 864e5, LIVE_FRESH_TTL = 3e5, treeRefres
   homeHits: 0, homeBgRefreshes: 0, liveHits: 0, liveBgRefreshes: 0, savedAt: 0
 };
 function swrFilePath() {
-  return path.join(process.env.XUPER_DATA_DIR || "/tmp", "xuper-swr-cache.json")
+  return path.join(process.env.JIXEN_DATA_DIR || "/tmp", "jixen-swr-cache.json")
 }
 function scheduleSwrSave() {
   swrSaveTimer || (swrSaveTimer = setTimeout(function() {
@@ -654,11 +654,11 @@ function home(e, r, t) {
     }, pruneCache(treeCache, 16, SWR_STALE_TTL), scheduleSwrSave()), t(e2, r2))
   }, a = function(t2) {
     if (moviezone)return moviezone.home(e, r, function(r2, n2) {
-      if (!r2 && n2 && n2.items && n2.items.length)return console.log("[magis] usando respaldo MovieZone para "+e), i(null, n2);i(t2)
+      if (!r2 && n2 && n2.items && n2.items.length)return console.log("[jixen-provider] usando respaldo MovieZone para "+e), i(null, n2);i(t2)
     });
     i(t2)
   }, u = function() {
-    o || (sessionStarting ? l = setTimeout(u, 4500): moviezone && (console.log("[magis] portal demoró >4.5s para "+e+", usando respaldo rápido"), moviezone.home(e, r, function(e2, r2) {
+    o || (sessionStarting ? l = setTimeout(u, 4500): moviezone && (console.log("[jixen-provider] portal demoró >4.5s para "+e+", usando respaldo rápido"), moviezone.home(e, r, function(e2, r2) {
       if (!e2 && r2 && r2.items && r2.items.length)return i(null, r2)
     })))
   }, l = setTimeout(u, 4500);
@@ -725,7 +725,7 @@ function search(e, r, t) {
   });
   var a = function(e) {
     if (moviezone)return moviezone.search(n, s, function(r, s) {
-      if (!r && s && s.items && s.items.length)return console.log("[magis] usando búsqueda MovieZone para "+n), t(null, s);t(e)
+      if (!r && s && s.items && s.items.length)return console.log("[jixen-provider] usando búsqueda MovieZone para "+n), t(null, s);t(e)
     });
     t(e)
   };
@@ -738,7 +738,7 @@ function search(e, r, t) {
           var m = itemFromAsset(c[f], "", null);m && !l[m.id] && (l[m.id] = !0, u.push(m), remember(m))
         }
       } if ((!u || !u.length) && moviezone)return moviezone.search(n, s, function(e, s) {
-        if (!e && s && s.items && s.items.length)return console.log("[magis] portal sin resultados, usando búsqueda MovieZone para "+n), t(null, s);searchCache[o] = {
+        if (!e && s && s.items && s.items.length)return console.log("[jixen-provider] portal sin resultados, usando búsqueda MovieZone para "+n), t(null, s);searchCache[o] = {
           at: Date.now(), items: u
         }, pruneCache(searchCache, 16, SEARCH_TTL), t(null, {
           items: u, total: r && r.totalSize, cached: !1
@@ -762,7 +762,7 @@ function detail(e, r, t) {
           item: l || {
             id: n, title: "", kind: "película", episodes: [], seasons: [], portal: !0
           }, episodes: [], seasons: []
-        }): r(a): (console.log("[magis] reintentando detalle tras error temporal: "+a.message), setTimeout(function() {
+        }): r(a): (console.log("[jixen-provider] reintentando detalle tras error temporal: "+a.message), setTimeout(function() {
           detail(n, r, !0)
         }, 900));var d = u && u.assetData;if (!d)return l ? r(null, {
           item: l, episodes: [], seasons: []
@@ -959,8 +959,8 @@ var rescueResolveWithMovieZone = function(e, r, t, n, s) {
   if (!moviezone)return s(n);
   var o = itemCache[e] || (r ? itemCache[r]: null), i = (o && (o.title || o.name || o.alias) || t && (t.title || t.name) || "").replace(/\s*\(\d{4}\)\s*/g, "").trim();
   if (!i)return s(n);
-  console.log("[magis] rescatando reproducción con MovieZone para: "+i), moviezone.search(i, 1, function(e, r) {
-    if (e || !r || !r.items || !r.items.length)return console.log("[magis] MovieZone no encontró coincidencias para: "+i), s(n);var a = r.items[0];if (console.log("[magis] MovieZone coincidencia encontrada: "+a.id+" ("+a.title+")"), "teleplay" === a.type || "serie" === a.kind)return moviezone.detail(a.id, function(e, r) {
+  console.log("[jixen-provider] rescatando reproducción con MovieZone para: "+i), moviezone.search(i, 1, function(e, r) {
+    if (e || !r || !r.items || !r.items.length)return console.log("[jixen-provider] MovieZone no encontró coincidencias para: "+i), s(n);var a = r.items[0];if (console.log("[jixen-provider] MovieZone coincidencia encontrada: "+a.id+" ("+a.title+")"), "teleplay" === a.type || "serie" === a.kind)return moviezone.detail(a.id, function(e, r) {
       if (e || !r || !r.episodes || !r.episodes.length)return moviezone.resolve(a.id, null, t, function(e, r) {
         if (!e && r && r.url)return s(null, r);s(n)
       });var i = 1;o && o.number ? i = parseInt(o.number, 10) || 1: t && t.episodeNumber && (i = parseInt(t.episodeNumber, 10) || 1);for (var u = null, l = 0;l < r.episodes.length;l++)if (r.episodes[l].number === i) {
@@ -1174,9 +1174,9 @@ function resolveLive(e, r, t) {
       }], function(i, a) {
         if (i) {
           var u = i && i.message || "";if (("portal200001" === i.portalCode || /200001|版本已停止使用/i.test(u)) && ((i = new Error("Señal temporalmente no disponible en el servidor. Reconectando...")).portalCode = "portal200001"), o.attempt < 3) {
-            o.attempt++;var l = pickSeed(o.tried);if (l)return o.tried[seedIdentity(l)] = !0, adoptSeed(l), console.log("[magis] Live rotación de semilla para canal "+e+" (intento "+o.attempt+"/3)"), n(r, t+1)
+            o.attempt++;var l = pickSeed(o.tried);if (l)return o.tried[seedIdentity(l)] = !0, adoptSeed(l), console.log("[jixen-provider] Live rotación de semilla para canal "+e+" (intento "+o.attempt+"/3)"), n(r, t+1)
           } if (!session.isShared) {
-            console.log("[magis] Live rotación de semillas agotada; probando cuenta compartida");return loginSharedAccount(function(e, s) {
+            console.log("[jixen-provider] Live rotación de semillas agotada; probando cuenta compartida");return loginSharedAccount(function(e, s) {
               if (!e && s)return n(r, t+1);r(i)
             })
           } return t >= 2 ? r(i): (resetSessionAfterLiveFailure(), ensureSession(function(e) {

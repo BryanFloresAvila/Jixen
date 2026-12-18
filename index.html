@@ -2,26 +2,23 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<!-- webOS 25 can expose a real 3840×2160 viewport.  Do not pin it to the
-     1920px design canvas; app.js scales that canvas to the actual display. -->
 <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Xuper</title>
+<title>Jixen</title>
 <script src="$WEBAPIS/webapis/webapis.js"></script>
-<link rel="stylesheet" href="css/main.css?v=3.1.130">
+<link rel="stylesheet" href="css/main.css?v=1.0.0">
 </head>
 <body>
 <div id="app">
 
   <!-- ============================================================
-       WELCOME  (activity_welcome.xml + welcome_style)
-       design_width 1920 / design_width_in_dp 1280  ->  1dp = 1.5px
+       WELCOME
        ============================================================ -->
   <section id="screen-welcome" class="screen is-active">
     <div class="welcome-stage">
-      <div class="welcome-logo"><img src="images/logo-mark.png" alt="Xuper"></div>
+      <div class="welcome-logo"><img src="images/logo-mark.png" alt="Jixen"></div>
       <div class="welcome-wordmark">
-        <div class="welcome-name">XUPER</div>
-        <div class="welcome-version">v3.1.130</div>
+        <div class="welcome-name">jixen</div>
+        <div class="welcome-version">v1.0.0</div>
       </div>
       <div class="welcome-loader" role="progressbar" aria-label="Cargando aplicación">
         <div class="welcome-loader-track"><div class="welcome-loader-bar"></div></div>
@@ -29,7 +26,7 @@
       </div>
     </div>
     <img id="welcome-loading-img" alt="" src="" style="display:none" aria-hidden="true">
-    <div class="welcome-free">Samsung Smart TV · Sincronización automática activa</div>
+    <div class="welcome-free">Media Player · Sincronización automática activa</div>
   </section>
 
   <!-- ============================================================
@@ -120,7 +117,7 @@
     <div class="player-channels" id="player-channels"></div>
     <!-- Live TV InfoBar -->
     <div class="player-infobar" id="player-infobar"></div>
-    <!-- VOD InfoBar (from XuperTV layout_mf_infobar.xml) -->
+    <!-- Player InfoBar -->
     <div class="player-vod-infobar" id="player-vod-infobar">
       <img class="vod-infobar-poster" id="vod-infobar-poster" alt="" src="assets/original/common/bg_placehoder_vertical.png">
       <div class="vod-infobar-content">
@@ -368,21 +365,19 @@
   </div>
 
 </div>
-<!-- Tizen compatibility bridge (PalmSystem + webOS.service.request + remote keys) -->
-<script type="module">import { Service } from 'wrt:service'; window.__tizenWrtService = Service;</script>
-<script src="js/tizen-boot.js"></script>
-<script src="js/webOSTV.js"></script>
-<script src="js/tizen-shim.js"></script>
-<!-- Bundled sample catalog (open movies). Replace it or point
-     config/api.js at an authorized backend to load your own VOD catalog. -->
+<!-- Platform bridge & local service bootstrap -->
+<script type="module">import { Service } from 'wrt:service'; window.__jixenNativeService = Service;</script>
+<script src="js/boot.js"></script>
+<script src="js/platform-bridge.js"></script>
+<!-- Bundled sample catalog (open media fallback). -->
 <script src="data/catalog.js" defer></script>
-<!-- Local, authorized VOD endpoint configuration.  Keep this file before app.js. -->
+<!-- Local API endpoint configuration. Keep before app.js. -->
 <script src="config/api.js" defer></script>
 <script src="js/html-safe.js" defer></script>
 <script src="js/portal-loader.js" defer></script>
-<script src="js/avplay-engine.js?v=3" defer></script>
+<script src="js/native-player.js?v=1.0.0" defer></script>
 <script src="js/hls.light.min.js" defer></script>
-<script src="js/hls-bridge.js?v=1" defer></script>
-<script src="js/app.js?v=3.1.130" defer></script>
+<script src="js/hls-bridge.js?v=1.0.0" defer></script>
+<script src="js/app.js?v=1.0.0" defer></script>
 </body>
 </html>

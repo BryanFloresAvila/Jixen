@@ -342,9 +342,9 @@ div, section, span { outline: none; }
 .next-episode-loading-text { position: relative; z-index: 1; color: #fff; text-align: center; font-size: 42px; line-height: 1.18; font-weight: 600; text-shadow: 0 2px 8px rgba(0,0,0,.8); }
 .player-status { position: absolute; left: 0; right: 0; bottom: 96px; text-align: center; color: #ffffff; font-size: 30px; line-height: 1.3; text-shadow: 0 2px 8px rgba(0,0,0,0.85); display: none; z-index: 6; pointer-events: none; }
 .player-status.is-active { top: 0; bottom: 0; display: -webkit-box; display: flex; -webkit-box-orient: vertical; flex-direction: column; -webkit-box-pack: center; justify-content: center; -webkit-box-align: center; align-items: center; padding: 0 80px; box-sizing: border-box; background: rgba(8, 14, 28, 0.42); font-size: 34px; font-weight: 500; }
-.player-status.is-active:before { content: ''; width: 56px; height: 56px; margin-bottom: 22px; border: 5px solid rgba(255,255,255,.28); border-top-color: #ffffff; border-radius: 50%; -webkit-animation: xuper-loading-spin .85s linear infinite; animation: xuper-loading-spin .85s linear infinite; }
-@-webkit-keyframes xuper-loading-spin { to { -webkit-transform: rotate(360deg); } }
-@keyframes xuper-loading-spin { to { transform: rotate(360deg); } }
+.player-status.is-active:before { content: ''; width: 56px; height: 56px; margin-bottom: 22px; border: 5px solid rgba(255,255,255,.28); border-top-color: #ffffff; border-radius: 50%; -webkit-animation: jixen-loading-spin .85s linear infinite; animation: jixen-loading-spin .85s linear infinite; }
+@-webkit-keyframes jixen-loading-spin { to { -webkit-transform: rotate(360deg); } }
+@keyframes jixen-loading-spin { to { transform: rotate(360deg); } }
 .player-osd-icon { position: absolute; left: 50%; top: 50%; margin-left: -60px; margin-top: -60px; width: 120px; height: 120px; background-position: center center; background-repeat: no-repeat; background-size: contain; opacity: 0; -webkit-transition: opacity .2s ease; transition: opacity .2s ease; pointer-events: none; z-index: 8; }
 .player-osd-icon.is-active { opacity: 1; }
 .player-vod-infobar { position: absolute; left: 0; right: 0; bottom: 0; display: none; z-index: 7; pointer-events: none; }
