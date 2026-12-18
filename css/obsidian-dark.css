@@ -834,10 +834,17 @@ html body #app .live-info .live-channel {
   font-size: 26px !important;
   font-weight: 700 !important;
   color: var(--ds-fg-primary) !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  margin-right: 18px !important;
 }
 
 html body #app .live-info .live-channel::before {
   content: "● EN VIVO" !important;
+  flex-shrink: 0 !important;
   padding: 5px 14px !important;
   border-radius: var(--ds-r-pill) !important;
   background: var(--ds-live) !important;
@@ -863,6 +870,8 @@ html body #app .live-info .live-fullscreen {
   align-items: center !important;
   -webkit-justify-content: center !important;
   justify-content: center !important;
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45) !important;
 }
 
@@ -998,6 +1007,11 @@ html body #app .live-row .row-name {
   font-size: 25px !important;
   font-weight: 700 !important;
   color: var(--ds-fg-primary) !important;
+  min-width: 0 !important;
+  flex: 1 1 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
 }
 
 html body #app .live-row .row-play {
@@ -1045,6 +1059,7 @@ html body #app .live-row.is-focused .row-sub {
 html body #app .live-row .channel-star {
   background: rgba(255, 255, 255, 0.06) !important;
   color: var(--ds-fg-secondary) !important;
+  order: 3 !important;
 }
 
 html body #app .live-row .channel-star.is-favorite {
@@ -1931,18 +1946,43 @@ html.is-live-seamless-fs #app .live-main .live-preview-video.aspect-4-3 {
 html body #app .player-infobar .pi-clock {
   position: absolute !important;
   right: 80px !important;
-  top: 16px !important;
+  top: 14px !important;
   font-size: 22px !important;
   font-weight: 700 !important;
   color: #93c5fd !important;
   letter-spacing: 0.03em !important;
 }
 
+html body #app .player-infobar .pi-date {
+  top: 44px !important;
+  right: 80px !important;
+  font-size: 24px !important;
+}
+
+html body #app .player-infobar .pi-range {
+  top: 82px !important;
+  right: 80px !important;
+}
+
+html body #app .player-infobar .pi-now {
+  max-width: 280px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+html body #app .player-infobar .pi-next {
+  max-width: 720px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
 html body #app .player-infobar .pi-quality,
 html body #app .player-infobar .pi-scale {
   display: inline-block !important;
   position: absolute !important;
-  top: 132px !important;
+  top: 124px !important;
   height: 26px !important;
   line-height: 24px !important;
   padding: 0 11px !important;
@@ -1954,7 +1994,7 @@ html body #app .player-infobar .pi-scale {
 }
 
 html body #app .player-infobar .pi-quality {
-  right: 196px !important;
+  right: 215px !important;
   background: rgba(59, 130, 246, 0.22) !important;
   color: #93c5fd !important;
   border: 1px solid rgba(59, 130, 246, 0.45) !important;
@@ -1972,18 +2012,22 @@ html body #app .live-row.is-current.is-focused {
 }
 
 html body #app .live-row.is-current.is-focused::after {
-  content: "OK · Pantalla completa";
-  position: absolute;
-  right: 68px;
-  top: 50%;
-  transform: translateY(-50%);
+  content: "OK ⛶";
+  position: static !important;
+  right: auto !important;
+  top: auto !important;
+  -webkit-transform: none !important;
+  transform: none !important;
+  order: 2 !important;
+  flex-shrink: 0 !important;
+  margin-left: 10px !important;
   padding: 4px 10px;
   border-radius: 6px;
-  background: rgba(59, 130, 246, 0.24);
-  border: 1px solid rgba(59, 130, 246, 0.5);
+  background: rgba(59, 130, 246, 0.28);
+  border: 1px solid rgba(59, 130, 246, 0.6);
   color: #dbeafe;
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 800;
   pointer-events: none;
   white-space: nowrap;
 }
