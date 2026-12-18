@@ -1,5 +1,5 @@
 "use strict";
-var http = require("http"), https = require("https"), urlmod = require("url"), dnsx = null;
+var http = require("http"), https = require("https"), urlmod = require("./url-compat"), dnsx = null;
 try {
   dnsx = require("./dnsx")
 } catch (e) {

@@ -255,11 +255,89 @@ async function checkTsIndexer() {
   pass("ts-indexer synthetic MPEG-TS test passed (AVC PAT->PMT->IDR segments >= 5s)");
 }
 
+function checkNoLegacyUrlRequire() {
+  const files = [
+    ...walkFiles(path.join(ROOT, "service"), ".js", new Set(["node_modules"])),
+    path.join(ROOT, "service/node_modules/webos-service/index.js")
+  ];
+  for (const f of files) {
+    const txt = fs.readFileSync(f, "utf8");
+    assert(!/require\(\s*["']url["']\s*\)/.test(txt), `${path.relative(ROOT, f)} still uses legacy require("url")`);
+  }
+  pass(`No legacy require("url") across ${files.length} service files`);
+}
+
+function checkUrlCompat() {
+  const urlCompat = require(path.join(ROOT, "service/url-compat.js"));
+  const abs = urlCompat.parse("https://example.com:8443/a/b?foo=bar");
+  assert.strictEqual(abs.protocol, "https:");
+  assert.strictEqual(abs.hostname, "example.com");
+  assert.strictEqual(abs.port, "8443");
+  assert.strictEqual(abs.host, "example.com:8443");
+  assert.strictEqual(abs.path, "/a/b?foo=bar");
+  abs.method = "GET"; // mutable plain object check
+
+  const rel = urlCompat.parse("/luna/ping?q=hello", true);
+  assert.strictEqual(rel.protocol, null);
+  assert.strictEqual(rel.hostname, null);
+  assert.strictEqual(rel.pathname, "/luna/ping");
+  assert.strictEqual(rel.query.q, "hello");
+
+  const v6 = urlCompat.parse("http://[::1]:8080/test");
+  assert.strictEqual(v6.hostname, "::1");
+  assert.strictEqual(v6.port, "8080");
+  assert.strictEqual(v6.host, "[::1]:8080");
+
+  assert.strictEqual(urlCompat.resolve("https://a.com/x/y", "../z"), "https://a.com/z");
+  pass("url-compat unit tests passed (abs, rel+query, IPv6 brackets, resolve)");
+}
+
+function checkErrorRing() {
+  const errorRing = require(path.join(ROOT, "service/error-ring.js"));
+  errorRing.clear();
+  for (let i = 0; i < 60; i++) {
+    errorRing.record("test", `err-${i} token=secret123 auth=abc Bearer xyz.123`);
+  }
+  const items = errorRing.list();
+  assert.strictEqual(items.length, 50, `Expected ring cap 50, got ${items.length}`);
+  assert(!items[items.length - 1].msg.includes("secret123"), "token not redacted");
+  assert(!items[items.length - 1].msg.includes("Bearer xyz.123"), "Bearer token not redacted");
+  assert(items[items.length - 1].msg.includes("[redacted]"), "redacted marker missing");
+  errorRing.clear();
+  assert.strictEqual(errorRing.list().length, 0, "clear() did not empty ring");
+  pass("error-ring unit tests passed (cap 50, secret redaction, clear)");
+}
+
+function checkZeroDeprecations() {
+  const script = [
+    `const http = require("http");`,
+    `const urlCompat = require(${JSON.stringify(path.join(ROOT, "service/url-compat.js"))});`,
+    `const errorRing = require(${JSON.stringify(path.join(ROOT, "service/error-ring.js"))});`,
+    `const proxy = require(${JSON.stringify(path.join(ROOT, "service/proxy.js"))});`,
+    `urlCompat.parse("https://example.com/a?b=1", true);`,
+    `urlCompat.resolve("https://a.com/x/y", "../z");`,
+    `errorRing.record("depcheck", "ok");`,
+    `proxy.start(err => {`,
+    `  if (err) { console.error(err); process.exit(1); }`,
+    `  const b = Buffer.from("http://127.0.0.1:18550/health", "utf8").toString("base64").replace(/\\+/g,"-").replace(/\\//g,"_").replace(/=+$/g,"");`,
+    `  http.get({ host: "127.0.0.1", port: proxy.port(), path: "/img/" + b }, res => {`,
+    `    res.resume(); res.on("end", () => process.exit(res.statusCode === 403 ? 0 : 1));`,
+    `  }).on("error", e => { console.error(e); process.exit(1); });`,
+    `});`
+  ].join("\n");
+  execFileSync(process.execPath, ["--throw-deprecation", "-e", script], { stdio: "pipe", timeout: 10000 });
+  pass("node --throw-deprecation passed (0 [DEP0169] / [DEP0005] warnings)");
+}
+
 (async () => {
   checkJsSyntax();
   checkCssAudit();
   checkSecurityInvariants();
+  checkNoLegacyUrlRequire();
   checkPortalSnapshot();
+  checkUrlCompat();
+  checkErrorRing();
+  checkZeroDeprecations();
   await checkTsIndexer();
   await checkProxySsrf();
   await checkOriginAllowlist();

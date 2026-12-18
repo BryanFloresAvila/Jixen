@@ -1,5 +1,5 @@
 "use strict";
-var http = require("http"), https = require("https"), crypto = require("crypto"), urlmod = require("url"), tsIndexer = require("./ts-indexer"), dnsx = require("./dnsx"), upstream = require("./upstream"), MAX_TOKENS = 6, tokens = {}, order = [], subtitleTokens = {}, subtitleOrder = [], MAX_SUBTITLES = 12, server = null, port = 0, httpAgent = new http.Agent({
+var http = require("http"), https = require("https"), crypto = require("crypto"), urlmod = require("./url-compat"), errorRing = function() { try { return require("./error-ring") } catch (_e) { return null } }(), tsIndexer = require("./ts-indexer"), dnsx = require("./dnsx"), upstream = require("./upstream"), MAX_TOKENS = 6, tokens = {}, order = [], subtitleTokens = {}, subtitleOrder = [], MAX_SUBTITLES = 12, server = null, port = 0, httpAgent = new http.Agent({
   keepAlive: !0, maxSockets: 4, keepAliveMsecs: 15e3
 }), httpsAgent = new https.Agent({
   keepAlive: !0, maxSockets: 4, keepAliveMsecs: 15e3, rejectUnauthorized: !1
@@ -141,6 +141,11 @@ function isPrivateHostOrIp(h) {
     if ("::1" === s || "::" === s || /^f[cd][0-9a-f]{2}:/.test(s) || /^fe[89ab][0-9a-f]:/.test(s))return!0;
     var m6 = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/.exec(s);
     if (m6)return isPrivateHostOrIp(m6[1]);
+    var m6h = /^::ffff:([0-9a-f]{1,4}):([0-9a-f]{1,4})$/.exec(s);
+    if (m6h) {
+      var hi = parseInt(m6h[1], 16), lo = parseInt(m6h[2], 16);
+      return isPrivateHostOrIp(((hi >> 8) & 255)+"."+(hi & 255)+"."+((lo >> 8) & 255)+"."+(lo & 255))
+    }
     return!1
   }
   var m4 = /^(\d+)\.(\d+)\.(\d+)\.(\d+)$/.exec(s);
@@ -350,11 +355,11 @@ function forward(e, t, r, n) {
       });if (c.upstream = d, d.socket)try {
         d.socket.setNoDelay(!0)
       } catch (e) {} d.setTimeout(15e3, function() {
-        if (stats.timeouts++, stats.lastError = "tiempo agotado", u)return u(new Error("tiempo agotado"));try {
+        if (stats.timeouts++, stats.lastError = "tiempo agotado", errorRing && errorRing.record("proxy.timeout", "tiempo agotado"), u)return u(new Error("tiempo agotado"));try {
           d.abort()
         } catch (e) {} p()
       }), u = function(s) {
-        if (stats.errors++, stats.lastError = String(s && (s.code || s.message) || "error"), stats.lastAt = Date.now(), r && r.url) {
+        if (stats.errors++, stats.lastError = String(s && (s.code || s.message) || "error"), stats.lastAt = Date.now(), errorRing && errorRing.record("proxy.upstream", stats.lastError), r && r.url) {
           var o = urlmod.parse(r.url).hostname, a = dnsx.cached(o);a && a.ips && a.ips.length > 1 && (r.resolvedIp = dnsx.dial(o, a.ips))
         } if (!t.headersSent && r && !r._maskSni && isCacheFlyHost(urlmod.parse(r.url || "").hostname, r.resolvedIp))return console.log("[proxy] upstream CacheFly falló ("+(s && (s.code || s.message))+"), reintentando con SNI camuflado cachefly.net..."), r._maskSni = !0, r.resolvedIp = "", p(), forward(e, t, r, n);if (!t.headersSent && r && !r._retriedProtocol && /^https?:\/\//i.test(r.url || ""))return r._retriedProtocol = !0, r._dnsRetry = !1, /^https:\/\//i.test(r.url) ? (console.log("[proxy] upstream HTTPS falló ("+(s && (s.code || s.message))+"), reintentando con HTTP compatible..."), r.url = r.url.replace(/^https:\/\//i, "http://"), r.resolvedIp = "", p(), forward(e, t, r, n)): (console.log("[proxy] upstream HTTP falló ("+(s && (s.code || s.message))+"), reintentando con HTTPS por posible bloqueo DPI..."), r.url = r.url.replace(/^http:\/\//i, "https://"), r.resolvedIp = "", p(), forward(e, t, r, n));if (!t.headersSent && r && !r._dnsRetry && r.url && /^https?:\/\//i.test(r.url)) {
           var i = urlmod.parse(r.url).hostname;if (i && !dnsx.isIpv4(i))return r._dnsRetry = !0, dnsx.clearCache(i), r.resolvedIp = "", console.log("[proxy] upstream falló en "+i+" ("+(s && (s.code || s.message))+"), renovando DNS por DoH..."), p(), forward(e, t, r, n)

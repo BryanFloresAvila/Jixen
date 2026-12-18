@@ -1,10 +1,12 @@
 "use strict";
-var Service = require("webos-service"), pkg = require("./package.json"), fs = require("fs"), urlmod = require("url"), loadErrors = {};
+var Service = require("webos-service"), pkg = require("./package.json"), fs = require("fs"), urlmod = require("./url-compat"), loadErrors = {};
+var errorRing = function() { try { return require("./error-ring") } catch (_e) { return null } }();
 function loadModule(e) {
   try {
     return require(e)
   } catch (r) {
     loadErrors[e] = r && r.message || String(r);
+    errorRing && errorRing.record("load:" + e, r);
     try {
       console.error("[xuper-service] no se pudo cargar "+e+": "+loadErrors[e])
     } catch (e) {}
@@ -25,7 +27,12 @@ try {
 } catch (e) {}
 var service = new Service(pkg.name);
 updater && updater.init && updater.init(service), devmode && devmode.init && devmode.init(), process.on("uncaughtException", function(e) {
+  errorRing && errorRing.record("uncaughtException", e);
   console.error("[xuper-service] uncaughtException:", e && e.stack || e)
+});
+process.on("unhandledRejection", function(e) {
+  errorRing && errorRing.record("unhandledRejection", e);
+  console.error("[xuper-service] unhandledRejection:", e && e.stack || e)
 });
 try {
   process.exit = function(e) {
@@ -40,6 +47,7 @@ if (service.activityManager)try {
   console.log("[xuper-service] activityManager init note: "+(e && e.message))
 }
 function fail(e, r, s) {
+  errorRing && errorRing.record("rpc", r && r.message || r || "error");
   e.respond({
     returnValue: !1, errorText: r && r.message || r || "error", errorCode: s || r && r.portalCode || 1
   })
@@ -206,7 +214,9 @@ service.register = function(e, r) {
       return magis && magis.swrStatus ? magis.swrStatus(): null
     }, null), proxyStats: safeValue(function() {
       return proxy.stats ? proxy.stats(): null
-    }, null)
+    }, null), errorLog: safeValue(function() {
+      return errorRing ? errorRing.list(): []
+    }, [])
   })
 }), service.register("setProxy", function(e) {
   if (needModule(e, upstream, "./upstream")) {
@@ -236,7 +246,9 @@ service.register = function(e, r) {
   } catch (e) {} for (;liveLogRing.length > 60; )liveLogRing.shift();e.respond({
     returnValue: !0, events: liveLogRing, proxyStats: safeValue(function() {
       return proxy.stats ? proxy.stats(): null
-    }, null)
+    }, null), errorLog: safeValue(function() {
+      return errorRing ? errorRing.list(): []
+    }, [])
   })
 }), service.register("home", function(e) {
   if (needModule(e, magis, "./magis")) {
@@ -380,7 +392,9 @@ service.register = function(e, r) {
   } function c() {
     !u && i && l && (u = !0, i.version = pkg.version, i.layers = l, i.relay = relay.state ? relay.state(): null, i.liveLog = liveLogRing.slice(-24), i.proxyStats = safeValue(function() {
       return proxy.stats ? proxy.stats(): null
-    }, null), i.codec = {
+    }, null), i.errorLog = safeValue(function() {
+      return errorRing ? errorRing.list(): []
+    }, []), i.codec = {
       h264: r.codecH264 || "", hevc: r.codecHEVC || "", hls: r.codecHLS || ""
     }, respond(e, null, i))
   }

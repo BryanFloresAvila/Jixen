@@ -2,7 +2,12 @@
   "use strict";
 
   /* === SECTION: SAFE HTML & LAZY SNAPSHOT HELPERS === */
-  function _esc(v) {
+  function _diag(src, err) {
+  try {
+    window.XuperDiag && window.XuperDiag.log && window.XuperDiag.log(src, err)
+  } catch (_e) {}
+}
+function _esc(v) {
     return window.XuperSafe && window.XuperSafe.escapeHtml ? window.XuperSafe.escapeHtml(v): String(v == null ? "": v).replace(/[&<>"']/g, function(c) {
       return {
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -14,7 +19,7 @@
     var e = window.XUPERTV_PORTAL;
     cb(e ? null: new Error("no snapshot"), e || null)
   }
-  var e = "3.1.129";
+  var e = "3.1.130";
   function t(e) {
     return'<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3.2l4.1 8.3 9.2 1.3-6.7 6.5 1.6 9.1-8.2-4.3-8.2 4.3 1.6-9.1-6.7-6.5 9.2-1.3z" fill="'+(e ? "currentColor": "none")+'" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>'
   }
@@ -521,7 +526,9 @@
   function oe(e, t) {
     try {
       localStorage.setItem(e, JSON.stringify(t))
-    } catch (e) {}
+    } catch (e) {
+      _diag("storage.save", e)
+    }
   }
   function le() {
     oe(ne, te.playback)
@@ -986,7 +993,9 @@
               dd = !0;
               try {
                 window.XuperAVPlay.pause()
-              } catch (e) {}
+              } catch (e) {
+                _diag("avplay.pause", e)
+              }
               ai("pause"), ii()
             }
           } else if (Ve && !Ve.paused) {
@@ -1608,19 +1617,25 @@
       } else i.push(pa[l]), n[pa[l].id] = !0, o = !0;
       if (o)try {
         localStorage.setItem("xuper_m3u_addons", JSON.stringify(i))
-      } catch (t) {}
+      } catch (t) {
+        _diag("addons.save", t)
+      }
       return i
     }
     var c = pa.slice();
     try {
       localStorage.setItem("xuper_m3u_addons", JSON.stringify(c))
-    } catch (t) {}
+    } catch (t) {
+      _diag("addons.save", t)
+    }
     return c
   }
   function ha(e) {
     try {
       localStorage.setItem("xuper_m3u_addons", JSON.stringify(e || []))
-    } catch (e) {}
+    } catch (e) {
+      _diag("addons.save", e)
+    }
   }
   var ga = {
     id: "directv_espn_live", name: "DirecTV / ESPN", channels: ca
@@ -1746,7 +1761,9 @@
       _a.removeAttribute("src");
       try {
         _a.load()
-      } catch (e) {}
+      } catch (e) {
+        _diag("live.load", e)
+      }
     }
   }
   var _liveCache = {
@@ -3720,6 +3737,14 @@
             for (var h = [], g = Math.max(0, i.seg.length-4);g < i.seg.length;g++) {
               var m = i.seg[g] || {};h.push("hace "+Math.max(0, Math.round((Date.now()-(m.at || 0))/1e3))+"s c="+(m.code || 0)+" "+Math.round((m.len || 0)/1024)+"KB "+(m.ms || 0)+"ms"+(m.err ? " "+Xr(m.err): ""))
             } o.push("SEG: "+h.join(" | "))
+          } var _ae = window.XuperDiag && window.XuperDiag.get ? window.XuperDiag.get(): [];if (_ae.length) {
+            o.push(""), o.push("ERRORES APP ("+_ae.length+"):");for (var _i = Math.max(0, _ae.length-8);_i < _ae.length;_i++) {
+              var _x = _ae[_i] || {};o.push("  -"+Math.max(0, Math.round((Date.now()-(_x.t || 0))/1e3))+"s ["+Xr(_x.src || "app")+"] "+Xr(_x.msg || ""))
+            }
+          } var _se = n && n.errorLog || [];if (_se.length) {
+            o.push(""), o.push("ERRORES SERVICIO ("+_se.length+"):");for (var _j = Math.max(0, _se.length-8);_j < _se.length;_j++) {
+              var _y = _se[_j] || {};o.push("  -"+Math.max(0, Math.round((Date.now()-(_y.at || 0))/1e3))+"s ["+Xr(_y.src || "svc")+"] "+Xr(_y.msg || ""))
+            }
           } o.push("Foto de esta pantalla = lo que necesito para ver el corte.");for (var y = a("div", "dg-report", o.join("\n"));p.firstChild; )p.removeChild(p.firstChild);p.appendChild(y), c.className = "dg-summary ok", c.textContent = "Log listo. Toma una foto de esta pantalla.", kt(l)
         }, 8e3)
       }, s._activate = function() {
@@ -3735,7 +3760,11 @@
               }
             } var l = n.relayState;if (l) {
               t.push("Relay: "+Xr(l.state || "?")+(l.error ? " ("+Xr(l.error)+")": "")+(l.running ? " | activo": " | detenido")), l.tmp && t.push("Copia temporal: "+Xr(l.tmp));var d = l.log || [];t.push(""), t.push("Ultimos eventos del relay:"), d.length || t.push("  (vacio) Todavia no se pidio Modo Fluido en esta sesion.");for (var u = 0;u < d.length;u++)t.push("  "+Xr(d[u]))
-            } else t.push("El servicio no informa estado del relay (modulo ffmpeg-relay sin cargar).")
+            } else t.push("El servicio no informa estado del relay (modulo ffmpeg-relay sin cargar).");var _fe = n && n.errorLog || [];if (_fe.length) {
+              t.push(""), t.push("Ultimos errores del servicio ("+_fe.length+"):");for (var _k = Math.max(0, _fe.length-6);_k < _fe.length;_k++) {
+                var _z = _fe[_k] || {};t.push("  -"+Math.max(0, Math.round((Date.now()-(_z.at || 0))/1e3))+"s ["+Xr(_z.src || "svc")+"] "+Xr(_z.msg || ""))
+              }
+            }
           } else t.push("Servicio: sin respuesta");t.push(""), t.push("Foto de esta pantalla = lo que necesito para ver por que no arranca.");for (var f = a("div", "dg-report", t.join("\n"));p.firstChild; )p.removeChild(p.firstChild);p.appendChild(f), c.className = "dg-summary ok", c.textContent = "Diagnostico de Modo Fluido listo. Toma una foto de esta pantalla.", kt(s)
         }, 12e3)
       }, d._activate = function() {
@@ -3769,6 +3798,14 @@
               } t.push("SEG: "+m.join(" | "))
             } var w = e.relay;if (w) {
               t.push("", "MODO FLUIDO: "+Xr(w.state || "?")+(w.error ? " ("+Xr(w.error)+")": "")+(w.running ? " | relay activo": " | relay detenido"));for (var S = w.log || [], x = 0;x < S.length;x++)t.push("  "+Xr(S[x]))
+            } var _ra = window.XuperDiag && window.XuperDiag.get ? window.XuperDiag.get(): [];if (_ra.length) {
+              t.push("", "ERRORES APP (ultimos):");for (var _ri = Math.max(0, _ra.length-10);_ri < _ra.length;_ri++) {
+                var _rx = _ra[_ri] || {};t.push("  -"+Math.max(0, Math.round((Date.now()-(_rx.t || 0))/1e3))+"s ["+Xr(_rx.src || "app")+"] "+Xr(_rx.msg || ""))
+              }
+            } var _rs = e.errorLog || [];if (_rs.length) {
+              t.push("", "ERRORES SERVICIO (ultimos):");for (var _rj = Math.max(0, _rs.length-10);_rj < _rs.length;_rj++) {
+                var _ry = _rs[_rj] || {};t.push("  -"+Math.max(0, Math.round((Date.now()-(_ry.at || 0))/1e3))+"s ["+Xr(_ry.src || "svc")+"] "+Xr(_ry.msg || ""))
+              }
             } return t.push(""), t.push("Privacidad: este reporte no incluye enlaces, tokens, cabeceras ni historial."), t.push("Toma una foto de esta pantalla y envíala al soporte."), t.join("\n")
           }(Hr.report));t.appendChild(i), e.className = "dg-summary ok", e.textContent = "Reporte listo. Toma una foto de esta pantalla y envíala al soporte."
         }(c, p)
@@ -4282,7 +4319,9 @@
         Co = t
       }
       localStorage.setItem(bo, JSON.stringify(Co))
-    } catch (e) {}
+    } catch (e) {
+      _diag("streamMode.save", e)
+    }
   }
   function So(e, t) {
     te.streamMode = t ? "smooth": "normal", Do = t ? "manual": "", xo(e, t), ps = "", fs = "", vs = "", te.relayTs = !1, us = ""
@@ -5548,7 +5587,9 @@
     "live" !== te.playerMode && window.__xuperSeamlessLive && exitSeamlessLive(!0);
     try {
       window.XuperAVPlay && window.XuperAVPlay.stop()
-    } catch (t) {}
+    } catch (t) {
+      _diag("avplay.stop", t)
+    }
     ks(), "vod" === te.playerMode && Ve && ro(ls ? ss+(Ve.currentTime || 0): Ve.currentTime || 0, Ve && isFinite(Ve.duration) && Ve.duration > 0 ? Ve.duration: Yr(te.playerEpisode && te.playerEpisode.duration || te.playerItem && te.playerItem.duration || 0), !0), _nextEpState && _cancelNextEpCountdown(), te.streamError = "", Ed(), Is(), js(""), ai("none"), ei(), Es && (clearTimeout(Es), Es = null, Ls = 0), Ps(), ds = !1, ls = "", ss = 0, os++;
     var t = rs;
     if (!t && is && -1 !== is.indexOf("127.0.0.1")) {

@@ -14,6 +14,12 @@
   var cbRef = null;
   var cachedRect = null;
 
+  function logDiag(src, err) {
+    try {
+      if (window.XuperDiag && window.XuperDiag.log) window.XuperDiag.log(src, err);
+    } catch (_e) {}
+  }
+
   function getAvplay() {
     try {
       return window.webapis && window.webapis.avplay ? window.webapis.avplay : null;
@@ -42,7 +48,7 @@
     var val = mode === "html5" ? "html5" : "avplay";
     try {
       localStorage.setItem(ENGINE_KEY, val);
-    } catch (e) {}
+    } catch (e) { logDiag("avplay.setMode", e); }
     if (val === "html5" && active) stop();
     return val;
   }
@@ -126,7 +132,7 @@
         if (cbRef && cbRef.onTimeUpdate) {
           cbRef.onTimeUpdate(currentPosSec, currentDurSec);
         }
-      } catch (e) {}
+      } catch (e) { logDiag("avplay.timeUpdate", e); }
     }, 300);
   }
 
@@ -235,13 +241,13 @@
           try {
             var durMs = Number(av.getDuration()) || 0;
             if (durMs > 0) currentDurSec = durMs / 1000;
-          } catch (e) {}
+          } catch (e) { logDiag("avplay.getDuration", e); }
 
           if (currentMode === "vod" && opts.startSec && opts.startSec > 3) {
             try {
               av.seekTo(Math.floor(opts.startSec * 1000));
               currentPosSec = Math.floor(opts.startSec);
-            } catch (e) {}
+            } catch (e) { logDiag("avplay.seekTo", e); }
           }
 
           try {

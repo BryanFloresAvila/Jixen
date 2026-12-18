@@ -3,7 +3,7 @@
 var fs = require("fs");
 var path = require("path");
 var https = require("https");
-var urlmod = require("url");
+var urlmod = require("./url-compat");
 var dnsx = require("./dnsx");
 
 var REMOTE_URLS = [

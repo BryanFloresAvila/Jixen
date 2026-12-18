@@ -7,6 +7,12 @@
   var serviceLaunching = false;
   var waitQueue = [];
 
+  function logDiag(src, err) {
+    try {
+      if (window.XuperDiag && window.XuperDiag.log) window.XuperDiag.log(src, err);
+    } catch (_e) {}
+  }
+
   function registerTizenKeys() {
     try {
       if (!window.tizen || !tizen.tvinputdevice) return;
@@ -40,7 +46,7 @@
           tizen.application.launch(SERVICE_ID, doneCb, doneCb);
           return;
         }
-      } catch (e3) {}
+      } catch (e3) { logDiag("tizen-shim.launch", e3); }
       doneCb();
     }
 
@@ -55,7 +61,7 @@
           );
           return;
         }
-      } catch (e2) {}
+      } catch (e2) { logDiag("tizen-shim.appControl", e2); }
       fallbackLaunch();
     }
 
@@ -63,7 +69,7 @@
       try {
         Promise.resolve(new window.__tizenWrtService(SERVICE_ID).start()).then(doneCb, fallbackAppControl);
         return;
-      } catch (e1) {}
+      } catch (e1) { logDiag("tizen-shim.wrtService", e1); }
     }
     fallbackAppControl();
   }
@@ -304,12 +310,12 @@
       try {
         if (typeof x.service === "function") {
           x.service("refreshConfig", {}, function () {
-            try { if (typeof x.refreshPortal === "function") x.refreshPortal(); } catch (e) {}
+            try { if (typeof x.refreshPortal === "function") x.refreshPortal(); } catch (e) { logDiag("tizen-shim.refreshPortal", e); }
           });
           return;
         }
-      } catch (e) {}
-      try { if (typeof x.refreshPortal === "function") x.refreshPortal(); } catch (e) {}
+      } catch (e) { logDiag("tizen-shim.refreshConfig", e); }
+      try { if (typeof x.refreshPortal === "function") x.refreshPortal(); } catch (e) { logDiag("tizen-shim.refreshPortal", e); }
     }
 
     setInterval(function () {

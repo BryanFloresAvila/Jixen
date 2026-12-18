@@ -1,5 +1,5 @@
 "use strict";
-var http = require("http"), https = require("https"), net = require("net"), tls = require("tls"), urlmod = require("url"), config = null, directHttpAgent = null, directHttpsAgent = null;
+var http = require("http"), https = require("https"), net = require("net"), tls = require("tls"), urlmod = require("./url-compat"), config = null, directHttpAgent = null, directHttpsAgent = null;
 function directAgentFor(t) {
   return t ? (directHttpsAgent || (directHttpsAgent = new https.Agent({
     keepAlive: !0, keepAliveMsecs: 3e4, maxSockets: 16, maxFreeSockets: 6, rejectUnauthorized: !1

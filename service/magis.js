@@ -1,5 +1,5 @@
 "use strict";
-var crypto = require("crypto"), https = require("https"), http = require("http"), fs = require("fs"), url = require("url"), path = require("path"), dnsx = require("./dnsx"), upstream = require("./upstream"), wasmBridge = function() {
+var crypto = require("crypto"), https = require("https"), http = require("http"), fs = require("fs"), url = require("./url-compat"), errorRing = function() { try { return require("./error-ring") } catch (_e) { return null } }(), path = require("path"), dnsx = require("./dnsx"), upstream = require("./upstream"), wasmBridge = function() {
   try {
     return require("./wasm-bridge")
   } catch (e) {
@@ -377,7 +377,7 @@ function refreshSeeds(e) {
     };
     fetchKinoSeed(function(e, r) {
       if (!e && r && r.length)return storeSeeds(r), console.log("[magis] semilla fresca obtenida vía backend oficial Kino (8h)"), t(null);e && console.log("[magis] kino seed no disponible ("+(e.message || e)+"), recurriendo a GitHub");var a = 0, o = null; !function l() {
-        if (a >= SEED_URLS.length)return t(o || new Error("semillas no disponibles"));var n = SEED_URLS[a++], s;n = n+(-1 === n.indexOf("?") ? "?": "&")+"_t="+Date.now(), (s = url.parse(n)).method = "GET", s.rejectUnauthorized = !1, s.headers = {
+        if (a >= SEED_URLS.length)return errorRing && errorRing.record("magis.seeds", o || "semillas no disponibles"), t(o || new Error("semillas no disponibles"));var n = SEED_URLS[a++], s;n = n+(-1 === n.indexOf("?") ? "?": "&")+"_t="+Date.now(), (s = url.parse(n)).method = "GET", s.rejectUnauthorized = !1, s.headers = {
           "User-Agent": "XuperTV/webOS"
         }, dnsx.prepare(s, function(e, r) {
           if (e)return o = e, l();var n;r.rejectUnauthorized = !1;try {
@@ -490,7 +490,7 @@ function ensureSession(e) {
     })
   }
   function s(e, r) {
-    if (session.lastError = r+": "+(e && e.message || "sin respuesta"), e && e.portalCode)return i(e);
+    if (session.lastError = r+": "+(e && e.message || "sin respuesta"), errorRing && errorRing.record("magis.session", session.lastError), e && e.portalCode)return i(e);
     if (sessionActTries >= 2)return console.log("[magis] "+r+" falló 2 veces por red ("+(e && e.message)+"). Pasando a rescate por semillas..."), i(e);
     sessionActTries++, console.log("[magis] "+r+" no respondió por red ("+(e && e.message)+"). Reintentando ("+sessionActTries+"/2) por otro host..."), HOSTS.length > 1 && HOSTS.push(HOSTS.shift());
     try {

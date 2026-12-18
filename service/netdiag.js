@@ -198,7 +198,7 @@ function layerProbe(e, r, t) {
   function s(e) {
     n || (n = !0, t(e))
   }
-  var i = require("url"), c = require("./dnsx"), u = require("https"), a = require("http");
+  var i = require("./url-compat"), c = require("./dnsx"), u = require("https"), a = require("http");
   try {
     var p = i.parse(e), h = p.hostname, l = "https:" === p.protocol, d = function(e, t) {
       var n = e && e[t] || h, i = l ? 443: 80, c = p.port ? parseInt(p.port, 10): i, f = {
@@ -253,7 +253,7 @@ function checkPublicIp(e) {
   function o(o) {
     t || (t = !0, (o = o || {}).ms = now()-r, e(o))
   }
-  var n = require("url").parse("https://api.ipify.org/?format=json");
+  var n = require("./url-compat").parse("https://api.ipify.org/?format=json");
   dnsx.prepare(n, function(e, r) {
     if (e)return o({
       ok: !1, error: e && e.message || "sin DNS"
