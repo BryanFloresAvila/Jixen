@@ -1056,20 +1056,60 @@ html body #app .live-row.is-focused .row-sub {
   font-weight: 800 !important;
 }
 
-html body #app .live-row .channel-star {
-  background: rgba(255, 255, 255, 0.06) !important;
+html body #app .live-row .channel-star,
+html body #app .player-channels .pc-channel-fav,
+html body #app .pc-channel-fav {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
   color: var(--ds-fg-secondary) !important;
   order: 3 !important;
 }
 
-html body #app .live-row .channel-star.is-favorite {
+html body #app .live-row .channel-star.is-favorite,
+html body #app .player-channels .pc-channel-fav.is-favorite,
+html body #app .pc-channel-fav.is-favorite,
+html body #app .live-row .channel-star.is-favorite svg,
+html body #app .player-channels .pc-channel-fav.is-favorite svg,
+html body #app .pc-channel-fav.is-favorite svg {
   color: #facc15 !important;
 }
 
-html body #app .live-row .channel-star.is-focused {
-  background: var(--ds-focus-bg) !important;
-  color: var(--ds-focus-fg) !important;
-  box-shadow: 0 0 0 2px var(--ds-focus-bg) !important;
+html body #app .live-row .channel-star.is-focused,
+html body #app .live-row .channel-star:hover,
+html body #app .player-channels .pc-channel-fav.is-focused,
+html body #app .player-channels .pc-channel-fav:hover,
+html body #app .pc-channel-fav.is-focused,
+html body #app .pc-channel-fav:hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border: 2px solid var(--ds-focus-bg) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), 0 6px 16px rgba(0, 0, 0, 0.65) !important;
+  outline: none !important;
+}
+
+html body #app .live-row .channel-star.is-focused svg,
+html body #app .live-row .channel-star.is-focused svg *,
+html body #app .live-row .channel-star:hover svg,
+html body #app .live-row .channel-star:hover svg *,
+html body #app .player-channels .pc-channel-fav.is-focused svg,
+html body #app .player-channels .pc-channel-fav.is-focused svg *,
+html body #app .pc-channel-fav.is-focused svg,
+html body #app .pc-channel-fav.is-focused svg * {
+  color: #ffffff !important;
+  stroke: currentColor !important;
+}
+
+html body #app .live-row .channel-star.is-favorite.is-focused,
+html body #app .live-row .channel-star.is-favorite.is-focused svg,
+html body #app .live-row .channel-star.is-favorite.is-focused svg *,
+html body #app .player-channels .pc-channel-fav.is-favorite.is-focused,
+html body #app .player-channels .pc-channel-fav.is-favorite.is-focused svg,
+html body #app .player-channels .pc-channel-fav.is-favorite.is-focused svg *,
+html body #app .pc-channel-fav.is-favorite.is-focused,
+html body #app .pc-channel-fav.is-favorite.is-focused svg,
+html body #app .pc-channel-fav.is-favorite.is-focused svg * {
+  color: #facc15 !important;
+  stroke: #facc15 !important;
 }
 
 /* =============================================================================
@@ -1195,9 +1235,15 @@ html body #app .detail-more.is-focused {
 }
 
 html body #app .detail-btn.is-focused *,
+html body #app .detail-btn.is-focused svg,
+html body #app .detail-btn.is-selected.is-focused *,
 html body #app .detail-btn:hover *,
 html body #app .detail-season-btn.is-focused *,
 html body #app .detail-range.is-focused *,
+html body #app .detail-more.is-focused,
+html body #app .detail-more.is-focused *,
+html body #app .chip.is-focused,
+html body #app .detail-season.is-focused,
 html body #app .season-popup-item.is-focused * {
   color: var(--ds-focus-fg) !important;
 }
@@ -1237,7 +1283,9 @@ html body #app .detail-player.is-focused .detail-player-center-btn {
   color: var(--ds-focus-fg) !important;
 }
 
-html body #app .detail-player.is-focused .detail-player-icon {
+html body #app .detail-player.is-focused .detail-player-icon,
+html body #app .detail-player.is-focused .detail-player-icon svg,
+html body #app .detail-player.is-focused .detail-player-label {
   color: var(--ds-focus-fg) !important;
 }
 
@@ -1623,8 +1671,6 @@ html body #app .url-kb-key.is-focused * {
 /* =============================================================================
    15. FULLSCREEN PLAYER HUD, CHANNEL DRAWER & PLAY SETTINGS
    ============================================================================= */
-html body #app .player-infobar,
-html body #app .player-vod-infobar,
 html body #app .player-channels,
 html body #app .player-playsetting-view,
 html body #app .dialog-playsettings-box {
@@ -1716,9 +1762,17 @@ html body #app .player-channels .pc-recent-chip.is-focused {
 
 html body #app .pc-cat-pill.is-focused *,
 html body #app .psv-btn.is-focused *,
+html body #app .psv-season-btn.is-focused *,
+html body #app .psv-range-btn.is-focused *,
 html body #app .psv-ep-btn.is-focused *,
+html body #app .psv-all-episodes-btn.is-focused *,
 html body #app .dps-btn.is-focused *,
+html body #app .dps-exit-btn.is-focused *,
 html body #app .pcat-tile.is-focused *,
+html body #app .pcat-close.is-focused *,
+html body #app .player-channels .pc-toolbar-btn.is-focused *,
+html body #app .player-channels .pc-toolbar-btn.is-focused svg,
+html body #app .player-channels .pc-recent-chip.is-focused *,
 html body #app .player-channels .pc-recent-chip.is-focused .rc-name {
   color: var(--ds-focus-fg) !important;
   text-shadow: none !important;
@@ -2134,4 +2188,395 @@ html body #app #next-ep-countdown .nec-btn:hover {
   background: #3b82f6;
   border-color: #ffffff;
   color: #ffffff;
+}
+
+/* =============================================================================
+   19. UNIFIED FOCUS CONTRAST GUARD, CLEAN DETAIL HERO & CINEMATIC PLAYER HUD
+   ============================================================================= */
+
+/* Prevent clean.css `.focusable.is-focused * { color: #fff }` from breaking
+   white-background focus buttons across Settings, Home, Live & Section UIs. */
+html body #app .settings-item.is-focused *,
+html body #app .settings-item.is-focused svg,
+html body #app .pb-opt.is-focused *,
+html body #app .pb-opt.is-focused svg,
+html body #app .sp-about-update-btn.is-focused *,
+html body #app .sp-about-update-btn.is-focused svg,
+html body #app .account-history-btn.is-focused *,
+html body #app .account-history-btn.is-focused svg,
+html body #app .dg-btn.is-focused *,
+html body #app .dg-btn.is-focused svg,
+html body #app .cr-btn.is-focused *,
+html body #app .cr-btn.is-focused svg,
+html body #app .pl-box.is-focused *,
+html body #app .pl-box.is-focused svg,
+html body #app .history-tab.is-focused *,
+html body #app .history-tab.is-focused svg,
+html body #app #catalog-feedback .catalog-feedback-retry.is-focused *,
+html body #app #catalog-feedback .catalog-feedback-retry.is-focused svg,
+html body #app #home-notify .notify-item.is-focused *,
+html body #app #home-notify .notify-item.is-focused svg,
+html body #app .live-info .live-fullscreen.is-focused *,
+html body #app .live-info .live-fullscreen.is-focused svg,
+html body #app .section-back.is-focused *,
+html body #app .section-back.is-focused svg,
+html body #app .section-page-btn.is-focused *,
+html body #app .section-page-btn.is-focused svg,
+html body #app .section-sidebar-btn.is-focused *,
+html body #app .section-sidebar-btn.is-focused svg {
+  color: var(--ds-focus-fg) !important;
+  stroke: currentColor !important;
+}
+
+/* Series / Movie Detail Screen (#screen-detail) — clean aligned 10-foot layout */
+html body #app #screen-detail .detail-left {
+  left: 72px !important;
+  top: 32px !important;
+  width: 990px !important;
+  max-width: 990px !important;
+  height: 312px !important;
+  overflow: hidden !important;
+}
+
+html body #app #screen-detail .detail-titlewrap {
+  margin: 0 0 10px 0 !important;
+}
+
+html body #app #screen-detail .detail-title {
+  font-size: 46px !important;
+  line-height: 52px !important;
+  max-width: 820px !important;
+}
+
+html body #app #screen-detail .detail-score {
+  padding: 5px 14px !important;
+  font-size: 20px !important;
+  line-height: 24px !important;
+}
+
+html body #app #screen-detail .detail-meta {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 10px !important;
+  margin: 0 0 10px 0 !important;
+  overflow: hidden !important;
+}
+
+html body #app #screen-detail .detail-badge,
+html body #app #screen-detail .detail-meta .detail-update {
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 32px !important;
+  line-height: 30px !important;
+  padding: 0 14px !important;
+  margin: 0 !important;
+  border-radius: 8px !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+html body #app #screen-detail .detail-meta .detail-update {
+  background: rgba(59, 130, 246, 0.16) !important;
+  border: 1px solid rgba(59, 130, 246, 0.45) !important;
+  color: #bfdbfe !important;
+  text-transform: none !important;
+  letter-spacing: 0.2px !important;
+}
+
+html body #app #screen-detail .detail-genres {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 8px !important;
+  margin: 0 0 10px 0 !important;
+  overflow: hidden !important;
+}
+
+html body #app #screen-detail .detail-genres .chip {
+  height: 28px !important;
+  line-height: 26px !important;
+  padding: 0 12px !important;
+  margin: 0 !important;
+  border-radius: 999px !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #cbd5e1 !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+html body #app #screen-detail .detail-synopsis {
+  margin: 0 0 8px 0 !important;
+  max-width: 970px !important;
+}
+
+html body #app #screen-detail .detail-synopsis .text {
+  font-size: 21px !important;
+  line-height: 30px !important;
+  -webkit-line-clamp: 2 !important;
+  max-height: 60px !important;
+  color: #e2e8f0 !important;
+}
+
+html body #app #screen-detail .detail-more {
+  position: static !important;
+  display: inline-block !important;
+  margin: 6px 0 0 0 !important;
+  padding: 3px 14px !important;
+  border-radius: 999px !important;
+  font-size: 16px !important;
+  line-height: 22px !important;
+  width: auto !important;
+  height: auto !important;
+}
+
+html body #app #screen-detail .detail-credits-block {
+  margin-top: 2px !important;
+}
+
+html body #app #screen-detail .detail-row {
+  font-size: 18px !important;
+  line-height: 24px !important;
+  margin: 0 0 4px 0 !important;
+  max-width: 970px !important;
+}
+
+html body #app #screen-detail .detail-buttons {
+  left: 72px !important;
+  top: 358px !important;
+  height: 52px !important;
+  max-width: 1020px !important;
+  gap: 12px !important;
+}
+
+html body #app #screen-detail .detail-btn {
+  height: 48px !important;
+  padding: 0 20px !important;
+  margin: 0 !important;
+  font-size: 19px !important;
+  border-radius: 999px !important;
+}
+
+html body #app #screen-detail .detail-btn-label,
+html body #app #screen-detail .detail-btn span {
+  font-size: 19px !important;
+  line-height: 46px !important;
+}
+
+html body #app #screen-detail #detail-player,
+html body #app #screen-detail .detail-player {
+  right: 72px !important;
+  top: 32px !important;
+  width: 690px !important;
+  height: 378px !important;
+  border-radius: 20px !important;
+}
+
+html body #app #screen-detail .detail-bottom {
+  left: 72px !important;
+  top: 438px !important;
+  width: 1776px !important;
+  height: 618px !important;
+}
+
+html body #app #screen-detail .detail-seasons-rail {
+  height: 46px !important;
+  margin-bottom: 14px !important;
+  padding: 2px 4px !important;
+}
+
+html body #app #screen-detail .detail-season-btn {
+  height: 40px !important;
+  line-height: 38px !important;
+  padding: 0 20px !important;
+  font-size: 18px !important;
+  margin: 0 12px 0 0 !important;
+}
+
+html body #app #screen-detail .detail-season-btn.is-selected:not(.is-focused) {
+  background: rgba(59, 130, 246, 0.22) !important;
+  border: 1px solid rgba(59, 130, 246, 0.6) !important;
+  border-left: 1px solid rgba(59, 130, 246, 0.6) !important;
+  color: #ffffff !important;
+}
+
+html body #app #screen-detail .detail-ranges {
+  height: 38px !important;
+  margin-bottom: 12px !important;
+}
+
+html body #app #screen-detail .detail-range {
+  height: 34px !important;
+  line-height: 32px !important;
+  padding: 0 16px !important;
+  font-size: 16px !important;
+  margin: 0 10px 0 0 !important;
+}
+
+html body #app #screen-detail .detail-episodes {
+  height: 54px !important;
+  margin-bottom: 20px !important;
+  padding: 2px 4px !important;
+}
+
+html body #app #screen-detail .detail-episode {
+  width: 74px !important;
+  min-width: 74px !important;
+  height: 46px !important;
+  border-radius: 12px !important;
+  margin: 0 10px 0 0 !important;
+}
+
+html body #app #screen-detail .detail-episode .ep-num {
+  font-size: 20px !important;
+  line-height: 44px !important;
+}
+
+html body #app #screen-detail .detail-episode.is-playing:not(.is-focused) {
+  background: rgba(229, 9, 20, 0.22) !important;
+  border: 2px solid var(--ds-live) !important;
+  border-left: 2px solid var(--ds-live) !important;
+}
+
+html body #app #screen-detail .detail-related {
+  font-size: 26px !important;
+  line-height: 32px !important;
+  height: 34px !important;
+  margin: 0 0 12px 0 !important;
+  padding-left: 14px !important;
+  border-left-width: 5px !important;
+}
+
+html body #app #screen-detail .detail-grid {
+  height: 372px !important;
+  padding: 4px 0 8px 0 !important;
+}
+
+html body #app #screen-detail .detail-grid .cell {
+  width: 212px !important;
+  min-width: 212px !important;
+  height: 360px !important;
+  margin: 0 22px 0 0 !important;
+}
+
+html body #app #screen-detail .detail-grid .poster {
+  width: 212px !important;
+  height: 294px !important;
+  border-radius: 14px !important;
+}
+
+html body #app #screen-detail .detail-grid .d-name {
+  font-size: 19px !important;
+  line-height: 24px !important;
+  height: 48px !important;
+  margin-top: 8px !important;
+}
+
+/* Cinematic Compact Player HUD (Live & VOD) */
+html body #app .player-infobar {
+  background: linear-gradient(to top, rgba(8, 9, 12, 0.95) 0%, rgba(8, 9, 12, 0.72) 60%, rgba(8, 9, 12, 0) 100%) !important;
+  border-top: 0 !important;
+}
+
+html body #app .player-vod-infobar {
+  height: 220px !important;
+  background: linear-gradient(to top, rgba(8, 9, 12, 0.95) 0%, rgba(8, 9, 12, 0.72) 55%, rgba(8, 9, 12, 0) 100%) !important;
+  border-top: 0 !important;
+}
+
+html body #app .vod-infobar-poster {
+  left: 64px !important;
+  bottom: 28px !important;
+  width: 78px !important;
+  height: 112px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+}
+
+html body #app .vod-infobar-content {
+  left: 164px !important;
+  right: 64px !important;
+  bottom: 28px !important;
+  height: 112px !important;
+  justify-content: flex-end !important;
+}
+
+html body #app .vod-seekbar-row {
+  margin-bottom: 16px !important;
+}
+
+html body #app .vod-time-current,
+html body #app .vod-time-total {
+  width: auto !important;
+  min-width: 94px !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  color: #e2e8f0 !important;
+}
+
+html body #app .vod-seekbar {
+  height: 8px !important;
+  margin: 0 18px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.24) !important;
+}
+
+html body #app .vod-seek-thumb {
+  width: 18px !important;
+  height: 18px !important;
+  margin-left: -9px !important;
+  margin-top: -9px !important;
+}
+
+html body #app .vod-bottom-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 20px !important;
+}
+
+html body #app .vod-infobar-title {
+  font-size: 28px !important;
+  line-height: 34px !important;
+  font-weight: 800 !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+html body #app .vod-infobar-tips {
+  display: flex !important;
+  align-items: center !important;
+  flex-shrink: 0 !important;
+  gap: 10px !important;
+}
+
+html body #app .vod-tip {
+  margin-left: 0 !important;
+  padding: 5px 11px !important;
+  border-radius: 8px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  white-space: nowrap !important;
+}
+
+html body #app .vod-tip img {
+  width: 26px !important;
+  height: 17px !important;
+  opacity: 0.9 !important;
+}
+
+html body #app .vod-tip span {
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: #cbd5e1 !important;
+  margin-left: 6px !important;
 }
