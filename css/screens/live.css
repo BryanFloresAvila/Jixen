@@ -3,13 +3,33 @@
    ============================================================================= */
 
 .live-main {
+  position: absolute;
+  left: var(--space-12);
+  top: var(--space-5);
+  width: 73.75rem;
+  height: 41.5rem;
   background: var(--color-surface-1);
   border: 1px solid var(--color-border-subtle);
   border-radius: 1.125rem;
   overflow: hidden;
 }
 
+.live-main .live-preview-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .live-main .live-info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: auto;
+  width: 100%;
+  height: 6.5rem;
   background: linear-gradient(to top, rgba(8, 9, 12, 0.96) 0%, rgba(8, 9, 12, 0.72) 65%, transparent 100%);
   border-top: 0;
   padding: 0 var(--space-7);
@@ -78,6 +98,18 @@
 }
 
 /* Fast Action Bar (Buscar, Favoritos, Todos, Categorías) */
+.live-fast {
+  position: absolute;
+  left: var(--space-12);
+  top: 44rem;
+  width: 73.75rem;
+  height: 4.25rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.875rem;
+}
+
 .live-fast .fast-btn {
   height: 3.25rem;
   min-width: 9.75rem;
@@ -114,6 +146,12 @@
 
 /* Channel Guide List & Rows */
 .live-list {
+  position: absolute;
+  left: 78.5rem;
+  right: var(--space-12);
+  top: var(--space-5);
+  width: auto;
+  height: 47rem;
   background: var(--color-glass);
   border: 1px solid var(--color-border-subtle);
   border-radius: 1.125rem;

@@ -439,17 +439,6 @@ div, section, span { outline: none; }
   z-index: 1;
 }
 
-/* Keep the native live-video surface completely outside the expanded rail.
-   Some webOS compositors paint hardware video above translucent DOM layers. */
-#screen-home.is-rail-open .live-main {
-  left: 354px;
-  width: 1118px;
-  height: 629px;
-}
-#screen-home.is-rail-open .live-main .live-preview-video,
-#screen-home.is-rail-open .live-main .live-frame { width: 1118px; height: 629px; }
-#screen-home.is-rail-open .live-main .live-info { width: 1118px; top: 509px; }
-
 .catalog-empty {
   color: #c7c7c7;
   font-size: 31px;

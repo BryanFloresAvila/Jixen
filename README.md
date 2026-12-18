@@ -17,10 +17,10 @@ Adaptación de XuperTV / XuperMH para televisores Samsung Smart TV (Tizen OS 3.0
 
 - `index.html`, `js/`, `data/`, `config/`: Interfaz web TV y puente Tizen (`js/tizen-shim.js`).
 - `css/`: Arquitectura modular CSS con `@layer` (`main.css` como entrada única), tokens (`tokens.css`), base (`base.css`), componentes (`components/buttons.css`, `components/cards.css`), pantallas (`screens/*.css` con Flexbox/CSS Grid en `rem`) y estados (`states.css`), con **0 `!important`** y la capa legacy (`style.css`, `ui-refresh.css`, `clean.css`) aislada en `@layer legacy`.
-- `service/`: Servicio Node.js (`tizen-entry.js`, `index.js`, `magis.js`, `remote-config.js`, `proxy.js`, `des3-shim.js`, `dnsx.js`).
+- `service/`: Servicio Node.js (`tizen-entry.js`, `index.js`, `magis.js`, `remote-config.js`, `proxy.js`, `des3-shim.js`, `dnsx.js`) con allowlist de `Origin` en APIs locales y protección SSRF en el proxy de imágenes.
 - `scripts/sync_upstream.py`: Sincroniza semillas, protocolo y manifiestos (`version.json`, `manifest.json`).
 - `scripts/build_wgt.py`: Empaqueta `XuperMH-unsigned.wgt` sin incluir secretos ni archivos de desarrollo.
-- `scripts/dev_emulator.py`: Emulador web local/LAN (1920×1080 + mando Samsung + remux fMP4 HLS para Safari) para pruebas en iPad/iPhone/navegador sin desplegar `.wgt` (excluido del empaquetado).
+- `scripts/dev_emulator.py`: Emulador web local/LAN a pantalla completa (mando flotante, modo trackpad transparente y modo limpio + remux fMP4 HLS para Safari) para pruebas en iPad/iPhone/navegador sin desplegar `.wgt` (excluido del empaquetado).
 - `.github/workflows/auto-sync.yml`: Workflow automático cada 6 horas + publicación de Releases.
 
 ## Instalación en TV Samsung
