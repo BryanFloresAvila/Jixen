@@ -131,7 +131,7 @@
   }
 
   function play(url, opts) {
-    if (!url || !isEnabled()) return false;
+    if (!url || !(isEnabled() || (opts && opts.forceAvplay && isSupported()))) return false;
     var av = getAvplay();
     if (!av) return false;
 
@@ -216,12 +216,13 @@
       return false;
     }
 
+    var prepareTimeoutMs = currentMode === "vod" ? 10000 : 4500;
     prepareTimer = setTimeout(function () {
       if (!settled && seq === mySeq) {
-        console.warn("[avplay] prepareAsync timeout (3.5s) -> falling back to HTML5");
+        console.warn("[avplay] prepareAsync timeout (" + (prepareTimeoutMs / 1000) + "s) -> falling back to HTML5");
         fallbackNow("prepare_timeout");
       }
-    }, 3500);
+    }, prepareTimeoutMs);
 
     try {
       av.prepareAsync(
@@ -359,4 +360,5 @@
     setAspect: setAspect,
     stop: stop
   };
+  try { resolveDisplayRect(); } catch (e) {}
 })();
