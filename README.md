@@ -15,7 +15,8 @@ Adaptación de XuperTV / XuperMH para televisores Samsung Smart TV (Tizen OS 3.0
 
 ## Estructura
 
-- `index.html`, `js/`, `css/`, `data/`, `config/`: Interfaz web TV y puente Tizen (`js/tizen-shim.js`).
+- `index.html`, `js/`, `data/`, `config/`: Interfaz web TV y puente Tizen (`js/tizen-shim.js`).
+- `css/`: Arquitectura modular CSS con `@layer` (`main.css` como entrada única), tokens (`tokens.css`), base (`base.css`), componentes (`components/buttons.css`, `components/cards.css`), pantallas (`screens/*.css` con Flexbox/CSS Grid en `rem`) y estados (`states.css`), con **0 `!important`** y la capa legacy (`style.css`, `ui-refresh.css`, `clean.css`) aislada en `@layer legacy`.
 - `service/`: Servicio Node.js (`tizen-entry.js`, `index.js`, `magis.js`, `remote-config.js`, `proxy.js`, `des3-shim.js`, `dnsx.js`).
 - `scripts/sync_upstream.py`: Sincroniza semillas, protocolo y manifiestos (`version.json`, `manifest.json`).
 - `scripts/build_wgt.py`: Empaqueta `XuperMH-unsigned.wgt` sin incluir secretos ni archivos de desarrollo.

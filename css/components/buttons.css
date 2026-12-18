@@ -1,0 +1,412 @@
+/* =============================================================================
+   UNIFIED BUTTON & FOCUS DESIGN SYSTEM
+   Single source of truth for interactive buttons, pills, icon buttons & rows.
+   Guarantees high-contrast dark ink on white focus backgrounds everywhere.
+   ============================================================================= */
+
+/* -----------------------------------------------------------------------------
+   1. Solid Pill / Button Surfaces (Default)
+   ----------------------------------------------------------------------------- */
+.fast-btn,
+.live-fullscreen,
+.catalog-pager-btn,
+.section-back,
+.section-page-btn,
+.section-sidebar-btn,
+.section-cat-item,
+.catalog-filter-chip,
+.detail-btn,
+.detail-season-btn,
+.detail-range,
+.kb-key,
+.kb-action,
+.kb-feedback,
+.search-sug-chip,
+.search-hot-refresh,
+.account-action-btn,
+.account-history-btn,
+.pb-opt,
+.sp-switch,
+.cr-btn,
+.pl-box,
+.dg-btn,
+.sp-about-update-btn,
+.da-preset-btn,
+.da-copy-btn,
+.da-btn,
+.da-exit-btn,
+#da-btn-write-url,
+.url-kb-act-btn,
+.url-kb-key,
+.pc-cat-pill,
+.psv-btn,
+.psv-season-btn,
+.psv-range-btn,
+.psv-ep-btn,
+.dps-btn,
+.dps-exit-btn,
+.pcat-tile,
+.pc-toolbar-btn,
+.pc-recent-chip {
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border-default);
+  color: var(--color-fg-primary);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+.live-fullscreen,
+.fast-btn,
+.catalog-pager-btn,
+.section-back,
+.section-page-btn,
+.section-sidebar-btn,
+.section-cat-item,
+.catalog-filter-chip,
+.detail-btn,
+.detail-season-btn,
+.detail-range {
+  border-radius: var(--radius-pill);
+}
+
+.kb-key,
+.kb-action,
+.kb-feedback,
+.search-sug-chip,
+.search-hot-refresh {
+  border-radius: var(--radius-sm);
+}
+
+.da-preset-btn,
+.da-copy-btn,
+.da-btn,
+.da-exit-btn,
+#da-btn-write-url,
+.url-kb-act-btn,
+.url-kb-key {
+  background: var(--color-surface-3);
+}
+
+/* Primary resting button emphasis */
+.detail-btn:first-child:not(.is-focused) {
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+}
+
+/* -----------------------------------------------------------------------------
+   2. Selected / Active Resting State (not focused)
+   ----------------------------------------------------------------------------- */
+.fast-btn.is-active,
+.section-cat-item.is-selected,
+.catalog-filter-chip.is-selected,
+.detail-btn.is-selected,
+.detail-range.is-selected:not(.is-focused),
+.pb-opt.is-checked,
+.pb-opt.is-selected,
+.subs-pill.is-checked,
+.history-tab.is-selected:not(.is-focused),
+.pc-cat-pill.is-selected,
+.pcat-tile.is-selected,
+.psv-btn.is-selected,
+.psv-season-btn.is-selected,
+.psv-range-btn.is-selected,
+.dps-btn.is-selected,
+.pc-toolbar-btn.is-active {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+}
+
+.pb-opt.is-checked,
+.pb-opt.is-selected,
+.subs-pill.is-checked {
+  border: 2px solid rgba(255, 255, 255, 0.52);
+}
+
+.fast-btn.is-active svg {
+  color: var(--color-gold);
+  fill: var(--color-gold);
+}
+
+.da-preset-btn.is-installed {
+  background: rgba(34, 197, 94, 0.16);
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  color: var(--color-ok-text);
+}
+
+/* -----------------------------------------------------------------------------
+   3. Unified High-Contrast Focus State (Pure White Surface + Obsidian Ink)
+   ----------------------------------------------------------------------------- */
+.tab-item.is-focused,
+.tab-item:hover,
+.tab-item.is-selected.is-focused,
+.tab-item.is-current.is-focused,
+.notify-item.is-focused,
+.notify-item:hover,
+.catalog-pager-btn.is-focused,
+.catalog-feedback-retry.is-focused,
+.catalog-feedback-retry:hover,
+.live-fullscreen.is-focused,
+.live-fullscreen:hover,
+.fast-btn.is-focused,
+.fast-btn:hover,
+.section-back.is-focused,
+.section-page-btn.is-focused,
+.section-sidebar-btn.is-focused,
+.section-cat-item.is-focused,
+.catalog-filter-chip.is-focused,
+.detail-btn.is-focused,
+.detail-btn:first-child.is-focused,
+.detail-btn:hover,
+.detail-season-btn.is-focused,
+.detail-season-btn.is-selected.is-focused,
+.detail-range.is-focused,
+.detail-season.is-focused,
+.detail-row .val.is-focused,
+.detail-episode.is-focused,
+.detail-episode.is-playing.is-focused,
+.detail-episode:hover,
+.chip.is-focused,
+.season-popup-item.is-focused,
+.detail-more.is-focused,
+.kb-key.is-focused,
+.kb-key.space.is-focused,
+.kb-action.is-focused,
+.kb-action.go.is-focused,
+.kb-feedback.is-focused,
+.search-sug-chip.is-focused,
+.search-hot-refresh.is-focused,
+.settings-item.is-focused,
+.settings-item:hover,
+.account-action-btn.is-focused,
+.pb-opt.is-focused,
+.sp-switch.is-focused,
+.cr-head .sw.is-focused,
+.cr-btn.is-focused,
+.pl-box.is-focused,
+.dg-btn.is-focused,
+.sp-about-update-btn.is-focused,
+.account-history-btn.is-focused,
+.history-tab.is-focused,
+.history-tab:hover,
+.da-preset-btn.is-focused,
+.da-copy-btn.is-focused,
+.da-btn.is-focused,
+.da-exit-btn.is-focused,
+#da-btn-write-url.is-focused,
+.url-kb-act-btn.is-focused,
+.url-kb-key.is-focused,
+.pc-cat-pill.is-focused,
+.psv-btn.is-focused,
+.psv-season-btn.is-focused,
+.psv-range-btn.is-focused,
+.psv-ep-btn.is-focused,
+.psv-all-episodes-btn.is-focused,
+.dps-btn.is-focused,
+.dps-exit-btn.is-focused,
+.pcat-tile.is-focused,
+.pcat-close.is-focused,
+.pc-toolbar-btn.is-focused,
+.pc-recent-chip.is-focused {
+  background: var(--color-focus-bg);
+  border: 2px solid var(--color-focus-bg);
+  color: var(--color-focus-fg);
+  box-shadow: var(--shadow-focus);
+  outline: none;
+  transform: none;
+}
+
+/* Guarantee dark obsidian ink on EVERY child text node & SVG inside focused light buttons */
+.tab-item.is-focused *,
+.tab-item:hover *,
+.notify-item.is-focused *,
+.notify-item:hover *,
+.catalog-pager-btn.is-focused *,
+.catalog-feedback-retry.is-focused *,
+.live-fullscreen.is-focused *,
+.live-fullscreen.is-focused::after,
+.live-fullscreen:hover::after,
+.fast-btn.is-focused *,
+.fast-btn:hover *,
+.section-back.is-focused *,
+.section-page-btn.is-focused *,
+.section-sidebar-btn.is-focused *,
+.section-cat-item.is-focused *,
+.catalog-filter-chip.is-focused *,
+.detail-btn.is-focused *,
+.detail-btn.is-selected.is-focused *,
+.detail-btn:hover *,
+.detail-season-btn.is-focused *,
+.detail-range.is-focused *,
+.detail-episode.is-focused *,
+.detail-episode.is-playing.is-focused *,
+.detail-episode:hover *,
+.detail-more.is-focused *,
+.season-popup-item.is-focused *,
+.kb-key.is-focused *,
+.kb-action.is-focused *,
+.kb-feedback.is-focused *,
+.search-sug-chip.is-focused *,
+.search-hot-refresh.is-focused *,
+.settings-item.is-focused *,
+.settings-item:hover *,
+.account-action-btn.is-focused *,
+.pb-opt.is-focused *,
+.sp-switch.is-focused *,
+.cr-btn.is-focused *,
+.pl-box.is-focused *,
+.dg-btn.is-focused *,
+.sp-about-update-btn.is-focused *,
+.account-history-btn.is-focused *,
+.history-tab.is-focused *,
+.da-preset-btn.is-focused *,
+.da-btn.is-focused *,
+.da-exit-btn.is-focused *,
+#da-btn-write-url.is-focused *,
+.url-kb-act-btn.is-focused *,
+.url-kb-key.is-focused *,
+.pc-cat-pill.is-focused *,
+.psv-btn.is-focused *,
+.psv-season-btn.is-focused *,
+.psv-range-btn.is-focused *,
+.psv-ep-btn.is-focused *,
+.psv-all-episodes-btn.is-focused *,
+.dps-btn.is-focused *,
+.dps-exit-btn.is-focused *,
+.pcat-tile.is-focused *,
+.pcat-close.is-focused *,
+.pc-toolbar-btn.is-focused *,
+.pc-recent-chip.is-focused * {
+  color: var(--color-focus-fg);
+  text-shadow: none;
+  filter: none;
+}
+
+/* SVG stroke/fill alignment for focused buttons */
+.tab-item.is-focused .tab-icon svg,
+.tab-item:hover .tab-icon svg,
+.notify-item.is-focused .n-normal svg,
+.notify-item:hover .n-normal svg {
+  color: var(--color-focus-fg);
+  fill: currentColor;
+  stroke: currentColor;
+}
+
+.fast-btn.is-focused svg,
+.fast-btn:hover svg,
+.detail-btn.is-focused svg,
+.section-back.is-focused svg,
+.section-page-btn.is-focused svg,
+.section-sidebar-btn.is-focused svg,
+.pc-toolbar-btn.is-focused svg,
+.settings-item.is-focused .settings-icon svg,
+.settings-item:hover .settings-icon svg {
+  color: var(--color-focus-fg);
+  stroke: var(--color-focus-fg);
+  fill: none;
+}
+
+.fast-btn.is-active.is-focused svg {
+  color: #b45309;
+  fill: #b45309;
+  stroke: #b45309;
+}
+
+/* -----------------------------------------------------------------------------
+   4. Circular Icon Buttons (Favorites Star) — Dark Elevated Ring, NEVER Solid White
+   ----------------------------------------------------------------------------- */
+.channel-star,
+.pc-channel-fav {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--color-fg-secondary);
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.channel-star svg,
+.pc-channel-fav svg {
+  color: currentColor;
+}
+
+.channel-star.is-favorite,
+.pc-channel-fav.is-favorite,
+.channel-star.is-favorite svg,
+.pc-channel-fav.is-favorite svg {
+  color: var(--color-gold);
+}
+
+.channel-star.is-focused,
+.channel-star:hover,
+.pc-channel-fav.is-focused,
+.pc-channel-fav:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border: 2px solid var(--color-focus-bg);
+  color: #ffffff;
+  box-shadow: 0 0 0 0.125rem rgba(255, 255, 255, 0.85), 0 0.375rem 1rem rgba(0, 0, 0, 0.65);
+  outline: none;
+}
+
+.channel-star.is-focused svg,
+.channel-star.is-focused svg *,
+.channel-star:hover svg,
+.channel-star:hover svg *,
+.pc-channel-fav.is-focused svg,
+.pc-channel-fav.is-focused svg *,
+.pc-channel-fav:hover svg,
+.pc-channel-fav:hover svg * {
+  color: #ffffff;
+  stroke: currentColor;
+}
+
+.channel-star.is-favorite.is-focused,
+.channel-star.is-favorite.is-focused svg,
+.channel-star.is-favorite.is-focused svg *,
+.pc-channel-fav.is-favorite.is-focused,
+.pc-channel-fav.is-favorite.is-focused svg,
+.pc-channel-fav.is-favorite.is-focused svg * {
+  color: var(--color-gold);
+  stroke: var(--color-gold);
+}
+
+/* -----------------------------------------------------------------------------
+   5. List Rows (Live Guide & Fullscreen Channel Drawer)
+   ----------------------------------------------------------------------------- */
+.live-row.is-current:not(.is-focused),
+.pc-row.is-current:not(.is-focused) {
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border-strong);
+  border-left: 0.25rem solid var(--color-live);
+  box-shadow: none;
+}
+
+.live-row.is-focused,
+.live-row.is-focused:not(.is-current),
+.live-row.is-current.is-focused,
+.live-row:hover,
+.pc-row.is-focused,
+.pc-row.is-current.is-focused {
+  background: var(--color-surface-focus);
+  border: 2px solid var(--color-focus-bg);
+  border-left: 0.25rem solid var(--color-focus-bg);
+  box-shadow: var(--shadow-ring);
+  transform: none;
+  outline: none;
+}
+
+.live-row.is-focused .row-name,
+.live-row.is-focused .row-num,
+.live-row.is-focused .row-sub,
+.pc-row.is-focused .num,
+.pc-row.is-focused .nm {
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.dps-switch.is-on {
+  background: #ffffff;
+  border-color: #ffffff;
+}

@@ -1,0 +1,137 @@
+/* =============================================================================
+   SEARCH (#screen-search), SETTINGS (#screen-settings), ADDONS & URL KEYBOARD
+   ============================================================================= */
+
+/* Search */
+.search-hot-total span {
+  color: var(--color-fg-primary);
+}
+
+.search-keyboard .kb-edit.is-focused {
+  border: 2px solid var(--color-focus-bg);
+  box-shadow: 0 0 0 0.125rem var(--color-focus-bg);
+}
+
+/* Settings Shell */
+.settings-menu {
+  background: #0b0d13;
+  border-right: 1px solid var(--color-border-subtle);
+}
+
+.settings-group {
+  color: var(--color-fg-muted);
+  font-size: var(--text-md);
+  font-weight: 700;
+  letter-spacing: 0.1rem;
+}
+
+.settings-item:not(.is-focused):not(:hover):not(.is-selected) {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--color-fg-secondary);
+}
+
+.settings-item {
+  border-radius: var(--radius-md);
+}
+
+.settings-item .settings-icon {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-fg-secondary);
+}
+
+.settings-item .settings-icon svg {
+  stroke: currentColor;
+  color: inherit;
+  fill: none;
+}
+
+.settings-item.is-selected:not(.is-focused) {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid var(--color-border-default);
+  border-left: 3px solid #ffffff;
+  color: var(--color-fg-primary);
+}
+
+.settings-item.is-selected:not(.is-focused) .settings-icon {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.settings-item.is-focused .settings-desc,
+.settings-item:hover .settings-desc {
+  color: var(--color-fg-inverse-muted);
+}
+
+.settings-item.is-focused .settings-icon,
+.settings-item:hover .settings-icon {
+  background: rgba(8, 9, 12, 0.09);
+  border-color: rgba(8, 9, 12, 0.14);
+  color: var(--color-focus-fg);
+}
+
+/* Account & Diagnostics */
+.account-avatar {
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border-strong);
+  box-shadow: none;
+  color: var(--color-fg-primary);
+}
+
+.account-metric-card,
+.account-card,
+.pb-row,
+.dg-note,
+.sp-about-update-box {
+  background: var(--color-surface-1);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.account-metric-card .am-label {
+  color: var(--color-fg-secondary);
+}
+
+.dg-note {
+  border-left: 3px solid #ffffff;
+}
+
+.account-badge.badge-vip {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+.account-badge.badge-free {
+  background: rgba(34, 197, 94, 0.14);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  color: var(--color-ok-text);
+}
+
+/* Addons & URL Keyboard Modals */
+.dialog-addons-overlay,
+.dialog-url-kb-overlay {
+  background: var(--color-overlay);
+}
+
+.dialog-addons-box,
+.dialog-url-kb-box {
+  background: var(--color-surface-1);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 1.375rem;
+  box-shadow: var(--shadow-float);
+}
+
+.da-section-title {
+  color: var(--color-fg-secondary);
+}
+
+.da-preset-item,
+.da-installed-item,
+.da-custom-box,
+.url-kb-input-wrap {
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+}

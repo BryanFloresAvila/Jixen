@@ -384,7 +384,7 @@ div, section, span { outline: none; }
 /* Si la miniatura no carga o falla la red, el título y la sombra se muestran siempre */
 .poster.has-no-poster .p-shade,
 .poster.has-no-poster .p-title {
-  display: block !important;
+  display: block;
 }
 .bento .p-score {
   position: absolute;
@@ -1808,9 +1808,9 @@ div, section, span { outline: none; }
 }
 .pb-opt.is-focused { background: linear-gradient(135deg, #b57f24 0%, #4a3413 100%); }
 .pb-opt .radio {
-  display: none !important;
+  display: none;
 }
-.pb-opt.is-checked .radio { display: none !important; }
+.pb-opt.is-checked .radio { display: none; }
 .pb-opt.is-checked { background: linear-gradient(135deg, #7d1017 0%, #4f1519 100%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
 
 .sp-subtitle-h {
@@ -2313,10 +2313,10 @@ div, section, span { outline: none; }
    layout_live_infobar.xml : 160dp = 240px, bg rgba(12,13,15,0.902)
    frag_live_channel.xml   : 453dp = 679.5px, bg rgba(9,12,28,0.8)
    ============================================================================= */
-#screen-player { background: transparent !important; }
+#screen-player { background: transparent; }
 #screen-player.is-mini {
-  display: block !important;
-  background: transparent !important;
+  display: block;
+  background: transparent;
   pointer-events: none;
   z-index: 5;
 }
@@ -2324,14 +2324,14 @@ div, section, span { outline: none; }
   position: absolute;
   left: 0; top: 0;
   width: 1920px; height: 1080px;
-  background: transparent !important;
+  background: transparent;
 }
 #screen-player.is-mini .player-stage {
   left: 1075px;
   top: 50px;
   width: 765px;
   height: 430px;
-  background: transparent !important;
+  background: transparent;
   overflow: hidden;
   pointer-events: auto;
   box-shadow: 0 4px 24px rgba(0,0,0,0.7);
@@ -2353,7 +2353,7 @@ div, section, span { outline: none; }
 #screen-player.is-mini .player-vod-infobar,
 #screen-player.is-mini .player-channels,
 #screen-player.is-mini .player-osd-icon {
-  display: none !important;
+  display: none;
 }
 /* Original no-data surface, dimmed. Hidden while a real stream is playing. */
 .player-frame {
@@ -2369,7 +2369,7 @@ div, section, span { outline: none; }
   left: 0; top: 0;
   width: 1920px; height: 1080px;
   display: none;
-  background: transparent !important;
+  background: transparent;
 }
 .player-video.is-active { display: block; }
 .player-video.aspect-cover { -o-object-fit: cover; object-fit: cover; width: 1920px; height: 1080px; left: 0; }
@@ -2785,8 +2785,8 @@ div, section, span { outline: none; }
    usable TV actions.  On long channel names they shared the same lower bar
    and made text look overprinted, so the live infobar stays intentionally
    limited to real programme/channel information. */
-.pi-menu, .pi-quality, .pi-scale, .pi-func, .pi-actions { display: none !important; }
-.pi-uhd { display: none !important; }
+.pi-menu, .pi-quality, .pi-scale, .pi-func, .pi-actions { display: none; }
+.pi-uhd { display: none; }
 
 .player-channels {
   position: absolute;
@@ -2873,7 +2873,7 @@ div, section, span { outline: none; }
 /* =============================================================================
    helpers
    ============================================================================= */
-.hidden { display: none !important; }
+.hidden { display: none; }
 
 /* =============================================================================
    VOD BOTTOM MENU OVERLAY (Capítulos, Idioma, Subtítulos)

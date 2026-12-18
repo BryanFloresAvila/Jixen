@@ -1,0 +1,399 @@
+/* =============================================================================
+   VOD DETAIL SCREEN (#screen-detail)
+   True responsive CSS Grid layout — zero hardcoded overlapping coordinates.
+   ============================================================================= */
+
+#screen-detail {
+  background-color: var(--color-bg);
+  background-image: radial-gradient(circle at 76% 24%, rgba(255, 255, 255, 0.05) 0%, transparent 55%);
+}
+
+#screen-detail.is-active {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 43rem;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-areas:
+    "hero preview"
+    "actions preview"
+    "bottom bottom";
+  column-gap: var(--space-12);
+  row-gap: var(--space-4);
+  padding: var(--space-8) var(--space-18) var(--space-6);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* 1. Hero column (title, single metadata row, genres, synopsis, credits) */
+#screen-detail .detail-left {
+  grid-area: hero;
+  position: static;
+  width: auto;
+  max-width: none;
+  height: auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0.625rem;
+  overflow: hidden;
+}
+
+#screen-detail .detail-titlewrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  min-width: 0;
+}
+
+#screen-detail .detail-title {
+  font-size: var(--text-4xl);
+  line-height: 3.25rem;
+  font-weight: 900;
+  max-width: 100%;
+  min-width: 0;
+  margin-right: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#screen-detail .detail-score {
+  padding: 0.3125rem 0.875rem;
+  font-size: var(--text-xl);
+  line-height: 1.5rem;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+}
+
+/* Single crisp metadata pill row */
+#screen-detail .detail-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0.625rem;
+  margin: 0;
+  overflow: hidden;
+}
+
+#screen-detail .detail-badge,
+#screen-detail .detail-meta .detail-update {
+  display: inline-flex;
+  align-items: center;
+  height: 2rem;
+  line-height: 1.875rem;
+  padding: 0 0.875rem;
+  margin: 0;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-md);
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+#screen-detail .detail-badge-quality {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-fg-primary);
+}
+
+#screen-detail .detail-meta .detail-update {
+  background: rgba(59, 130, 246, 0.16);
+  border: 1px solid rgba(59, 130, 246, 0.45);
+  color: #bfdbfe;
+  text-transform: none;
+  letter-spacing: 0.0125rem;
+}
+
+#screen-detail .detail-tagline {
+  font-size: var(--text-base);
+  line-height: 1.5rem;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#screen-detail .detail-genres {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: var(--space-2);
+  margin: 0;
+  overflow: hidden;
+}
+
+#screen-detail .detail-genres .chip:not(.is-focused) {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #cbd5e1;
+}
+
+#screen-detail .detail-genres .chip {
+  height: 1.75rem;
+  line-height: 1.625rem;
+  padding: 0 0.75rem;
+  margin: 0;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+#screen-detail .detail-synopsis {
+  position: static;
+  margin: 0;
+  max-width: 100%;
+}
+
+#screen-detail .detail-synopsis .text {
+  font-size: 1.3125rem;
+  line-height: 1.875rem;
+  -webkit-line-clamp: 2;
+  max-height: 3.75rem;
+  color: #e2e8f0;
+}
+
+#screen-detail .detail-more:not(.is-focused) {
+  color: var(--color-fg-primary);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--color-border-default);
+}
+
+#screen-detail .detail-more {
+  position: static;
+  display: inline-block;
+  margin: 0.375rem 0 0 0;
+  padding: 0.1875rem 0.875rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  line-height: 1.375rem;
+  width: auto;
+  height: auto;
+}
+
+#screen-detail.is-synopsis-open .detail-synopsis {
+  position: absolute;
+  left: var(--space-18);
+  top: 8.5rem;
+  width: 58rem;
+  max-height: 18rem;
+  padding: var(--space-4) var(--space-5);
+  background: rgba(10, 12, 18, 0.96);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-float);
+  overflow-y: auto;
+  z-index: 40;
+}
+
+#screen-detail.is-synopsis-open .detail-synopsis .text {
+  display: block;
+  -webkit-line-clamp: unset;
+  max-height: none;
+  overflow: visible;
+}
+
+#screen-detail .detail-credits-block {
+  margin-top: 0.125rem;
+}
+
+#screen-detail .detail-row {
+  font-size: var(--text-base);
+  line-height: 1.5rem;
+  margin: 0 0 var(--space-1) 0;
+  max-width: 100%;
+}
+
+/* 2. Action buttons row */
+#screen-detail .detail-buttons {
+  grid-area: actions;
+  position: static;
+  width: auto;
+  max-width: none;
+  height: auto;
+  align-self: end;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+#screen-detail .detail-btn {
+  height: 3rem;
+  padding: 0 var(--space-5);
+  margin: 0;
+  font-size: var(--text-lg);
+  border-radius: var(--radius-pill);
+}
+
+#screen-detail .detail-btn-label,
+#screen-detail .detail-btn span {
+  font-size: var(--text-lg);
+  line-height: 2.875rem;
+}
+
+/* 3. Preview player card */
+#screen-detail #detail-player,
+#screen-detail .detail-player {
+  grid-area: preview;
+  position: relative;
+  right: auto;
+  top: auto;
+  width: 100%;
+  height: 100%;
+  max-height: 23.625rem;
+  aspect-ratio: 16 / 9;
+  align-self: start;
+  border-radius: var(--radius-xl);
+}
+
+#screen-detail .detail-player.is-focused .detail-player-center-btn {
+  background: var(--color-focus-bg);
+  border-color: var(--color-focus-bg);
+  color: var(--color-focus-fg);
+}
+
+#screen-detail .detail-player.is-focused .detail-player-icon,
+#screen-detail .detail-player.is-focused .detail-player-icon svg,
+#screen-detail .detail-player.is-focused .detail-player-label {
+  color: var(--color-focus-fg);
+}
+
+/* 4. Bottom section: seasons, ranges, episodes & related carousel */
+#screen-detail .detail-bottom {
+  grid-area: bottom;
+  position: static;
+  left: auto;
+  top: auto;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+  overflow: visible;
+}
+
+#screen-detail .detail-seasons-rail {
+  height: 2.875rem;
+  margin-bottom: 0;
+  padding: 0.125rem var(--space-1);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
+#screen-detail .detail-season-btn {
+  height: 2.5rem;
+  line-height: 2.375rem;
+  padding: 0 var(--space-5);
+  font-size: var(--text-base);
+  margin: 0;
+}
+
+#screen-detail .detail-season-btn.is-selected:not(.is-focused) {
+  background: var(--color-accent-soft);
+  border: 1px solid var(--color-accent-border);
+  color: #ffffff;
+}
+
+#screen-detail .detail-ranges {
+  height: 2.375rem;
+  margin-bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  flex-shrink: 0;
+}
+
+#screen-detail .detail-range {
+  height: 2.125rem;
+  line-height: 2rem;
+  padding: 0 var(--space-4);
+  font-size: var(--text-sm);
+  margin: 0;
+}
+
+#screen-detail .detail-episodes {
+  height: 3.375rem;
+  margin-bottom: var(--space-1);
+  padding: 0.125rem var(--space-1);
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  flex-shrink: 0;
+}
+
+#screen-detail .detail-episode {
+  width: 4.625rem;
+  min-width: 4.625rem;
+  height: 2.875rem;
+  border-radius: var(--radius-md);
+  margin: 0;
+}
+
+#screen-detail .detail-episode:not(.is-focused):not(.is-playing) {
+  background: var(--color-surface-1);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-fg-primary);
+}
+
+#screen-detail .detail-episode .ep-num {
+  font-size: var(--text-xl);
+  line-height: 2.75rem;
+}
+
+#screen-detail .detail-episode.is-playing:not(.is-focused) {
+  background: rgba(229, 9, 20, 0.22);
+  border: 2px solid var(--color-live);
+}
+
+#screen-detail .detail-related {
+  font-size: 1.625rem;
+  line-height: 2rem;
+  height: 2.125rem;
+  margin: var(--space-1) 0 0 0;
+  flex-shrink: 0;
+}
+
+#screen-detail .detail-grid {
+  flex: 1 1 0;
+  min-height: 0;
+  height: auto;
+  display: flex;
+  flex-direction: row;
+  gap: 1.375rem;
+  padding: var(--space-1) 0 var(--space-2);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+#screen-detail .detail-grid .cell {
+  width: 13.25rem;
+  min-width: 13.25rem;
+  height: auto;
+  margin: 0;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+#screen-detail .detail-grid .poster {
+  width: 13.25rem;
+  height: 18rem;
+  border-radius: 0.875rem;
+  flex-shrink: 0;
+}
+
+#screen-detail .detail-grid .d-name {
+  font-size: var(--text-lg);
+  line-height: 1.5rem;
+  height: 3rem;
+  margin-top: var(--space-2);
+  flex-shrink: 0;
+}

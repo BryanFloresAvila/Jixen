@@ -1,0 +1,22 @@
+/* =============================================================================
+   XUPER — MODULAR CSS ENTRYPOINT (v3.1.127)
+   Cascade layers guarantee clean overrides with zero priority hacks.
+   Scale: 1rem = 16px inside the 16:9 TV viewport scaled by Vd().
+   ============================================================================= */
+
+@layer legacy, tokens, base, components, screens, states;
+
+@import url("style.css") layer(legacy);
+@import url("ui-refresh.css") layer(legacy);
+@import url("clean.css") layer(legacy);
+
+@import url("tokens.css") layer(tokens);
+@import url("base.css") layer(base);
+@import url("components/buttons.css") layer(components);
+@import url("components/cards.css") layer(components);
+@import url("screens/welcome-home.css") layer(screens);
+@import url("screens/live.css") layer(screens);
+@import url("screens/detail.css") layer(screens);
+@import url("screens/player.css") layer(screens);
+@import url("screens/search-settings.css") layer(screens);
+@import url("states.css") layer(states);

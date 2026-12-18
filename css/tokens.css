@@ -1,0 +1,120 @@
+/* =============================================================================
+   DESIGN TOKENS (:root)
+   1rem = 16px (scaled smoothly by Vd() across 720p / 1080p / 4K TV displays)
+   ============================================================================= */
+
+:root {
+  font-size: 16px;
+
+  /* Surface elevation scale (true OLED dark) */
+  --color-bg: #08090c;
+  --color-surface-1: #101218;
+  --color-surface-2: #161922;
+  --color-surface-3: #1f2430;
+  --color-surface-focus: #232838;
+  --color-glass: rgba(13, 15, 21, 0.92);
+  --color-overlay: rgba(4, 5, 8, 0.88);
+
+  /* Hairline borders */
+  --color-border-subtle: rgba(255, 255, 255, 0.07);
+  --color-border-default: rgba(255, 255, 255, 0.13);
+  --color-border-strong: rgba(255, 255, 255, 0.26);
+
+  /* Typography & Ink */
+  --color-fg-primary: #f5f6fa;
+  --color-fg-secondary: #9ca5b8;
+  --color-fg-muted: #687287;
+  --color-fg-inverse: #08090c;
+  --color-fg-inverse-muted: #3b4254;
+
+  /* Focus & Semantic Accents */
+  --color-focus-bg: #ffffff;
+  --color-focus-fg: #08090c;
+  --color-live: #e50914;
+  --color-accent: #3b82f6;
+  --color-accent-soft: rgba(59, 130, 246, 0.22);
+  --color-accent-border: rgba(59, 130, 246, 0.55);
+  --color-gold: #facc15;
+  --color-ok: #22c55e;
+  --color-ok-text: #4ade80;
+  --color-warn: #f59e0b;
+  --color-danger: #ef4444;
+  --color-danger-text: #ff6b73;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-7: 1.75rem;   /* 28px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-18: 4.5rem;   /* 72px */
+
+  /* Type scale */
+  --text-2xs: 0.8125rem; /* 13px */
+  --text-xs: 0.9375rem;  /* 15px */
+  --text-sm: 1rem;       /* 16px */
+  --text-md: 1.0625rem;  /* 17px */
+  --text-base: 1.125rem; /* 18px */
+  --text-lg: 1.1875rem;  /* 19px */
+  --text-xl: 1.25rem;    /* 20px */
+  --text-2xl: 1.5rem;    /* 24px */
+  --text-3xl: 1.75rem;   /* 28px */
+  --text-4xl: 2.875rem;  /* 46px */
+  --text-hero: 3.25rem;  /* 52px */
+
+  /* Radii */
+  --radius-xs: 0.375rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.5rem;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-float: 0 1.375rem 3.5rem rgba(0, 0, 0, 0.85);
+  --shadow-focus: 0 0.625rem 1.75rem rgba(0, 0, 0, 0.72);
+  --shadow-ring: 0 0 0 0.125rem rgba(255, 255, 255, 0.88), 0 0.75rem 1.75rem rgba(0, 0, 0, 0.8);
+
+  /* Z-index layers */
+  --z-base: 1;
+  --z-chrome: 20;
+  --z-hud: 60;
+  --z-overlay: 120;
+  --z-modal: 1500;
+  --z-osd: 2200;
+
+  /* Legacy --ds-* aliases for smooth compatibility */
+  --ds-bg: var(--color-bg);
+  --ds-surface-1: var(--color-surface-1);
+  --ds-surface-2: var(--color-surface-2);
+  --ds-surface-3: var(--color-surface-3);
+  --ds-surface-card-focus: var(--color-surface-focus);
+  --ds-glass: var(--color-glass);
+  --ds-border-subtle: var(--color-border-subtle);
+  --ds-border-default: var(--color-border-default);
+  --ds-border-strong: var(--color-border-strong);
+  --ds-fg-primary: var(--color-fg-primary);
+  --ds-fg-secondary: var(--color-fg-secondary);
+  --ds-fg-muted: var(--color-fg-muted);
+  --ds-fg-inverse: var(--color-fg-inverse);
+  --ds-fg-inverse-muted: var(--color-fg-inverse-muted);
+  --ds-focus-bg: var(--color-focus-bg);
+  --ds-focus-fg: var(--color-focus-fg);
+  --ds-live: var(--color-live);
+  --ds-ok: var(--color-ok);
+  --ds-warn: var(--color-warn);
+  --ds-danger: var(--color-danger);
+  --ds-r-pill: var(--radius-pill);
+  --ds-r-sm: var(--radius-sm);
+  --ds-r-md: var(--radius-md);
+  --ds-r-lg: var(--radius-lg);
+  --ds-shadow-float: var(--shadow-float);
+  --ds-shadow-focus: var(--shadow-focus);
+}

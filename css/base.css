@@ -1,0 +1,136 @@
+/* =============================================================================
+   BASE SURFACES, SCREEN LIFECYCLE & GPU PERFORMANCE
+   ============================================================================= */
+
+html,
+body,
+#app,
+.screen,
+#screen-home,
+#screen-detail,
+#screen-search,
+#screen-section,
+#screen-settings,
+.settings-right,
+.account-panel,
+.history-panel,
+.addons-panel {
+  background-color: var(--color-bg);
+  color: var(--color-fg-primary);
+}
+
+/* Screen visibility lifecycle */
+.screen {
+  display: none;
+}
+
+.screen.is-active {
+  display: block;
+}
+
+/* Never draw focus rings or scale transforms on full-screen containers */
+#app.is-focused,
+.screen.is-focused,
+#screen-home.is-focused,
+#screen-detail.is-focused,
+#screen-search.is-focused,
+#screen-settings.is-focused,
+#screen-section.is-focused,
+.home-pages.is-focused,
+.live-main.is-focused {
+  outline: none;
+  border: 0;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Eliminate expensive backdrop-filter blur readbacks on Smart TV GPUs */
+#app *,
+#app *::before,
+#app *::after {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Prevent transition layout thrashing during rapid D-Pad navigation */
+.live-row,
+.pc-row,
+.poster,
+.bento,
+.history-card,
+.settings-item,
+.detail-episode,
+.detail-btn,
+.detail-season-btn,
+.detail-range,
+.tab-item,
+.notify-item,
+.fast-btn,
+.live-fullscreen,
+.kb-key,
+.kb-action,
+.url-kb-key,
+.url-kb-act-btn,
+.da-btn,
+.da-preset-btn,
+.da-exit-btn,
+.dps-btn,
+.pcat-tile,
+.pb-opt,
+.section-cat-item {
+  transition: none;
+}
+
+/* Strict layout/paint containment for 60fps list scrolling */
+.live-row,
+.pc-row,
+.poster,
+.bento,
+.history-card,
+.settings-item,
+.detail-episode,
+.da-preset-item,
+.da-installed-item {
+  contain: layout style paint;
+}
+
+.live-list,
+.settings-menu,
+.settings-right,
+.home-page,
+.history-grid {
+  contain: layout style;
+}
+
+/* Avoid resting shadow layers on unfocused cards/rows */
+.poster:not(.is-focused),
+.bento:not(.is-focused),
+.live-row:not(.is-focused),
+.pc-row:not(.is-focused),
+.settings-item:not(.is-focused),
+.history-card:not(.is-focused) {
+  box-shadow: none;
+}
+
+/* Consistent section heading style without legacy red left bars */
+.explore-row-title,
+.kids-subtitle,
+.catalog-rail-title,
+.catalog-title,
+.detail-related,
+.search-hot-title,
+.sp-title,
+.account-card-title,
+.catalog-filter-title,
+.da-title,
+.url-kb-title {
+  border-left: none;
+  padding-left: 0;
+  color: var(--color-fg-primary);
+  font-weight: 700;
+  letter-spacing: -0.0125rem;
+}
+
+.kids-subtitle::before {
+  display: none;
+}
