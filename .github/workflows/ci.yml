@@ -30,5 +30,7 @@ jobs:
       - name: Run Rust WASM parity & benchmarks
         run: node scripts/test_wasm_and_service.js
 
-      - name: Verify Jixen WGT build
-        run: python3 scripts/build_wgt.py --out /tmp/Jixen-ci.wgt
+      - name: Verify Jixen WGT & IPK builds
+        run: |
+          python3 scripts/build_wgt.py --out /tmp/Jixen-ci.wgt
+          python3 scripts/build_ipk.py --out /tmp/Jixen-ci.ipk

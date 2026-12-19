@@ -4,8 +4,10 @@
   "name": "Jixen",
   "packageId": "JixenTV001",
   "appId": "JixenTV001.Jixen",
-  "updatedAt": "2026-12-18T23:43:57Z",
+  "updatedAt": "2026-12-19T00:13:00Z",
   "wgtUrl": "https://github.com/BryanFloresAvila/xuper-tizen-tv/releases/download/v1.0.0/Jixen-unsigned.wgt",
-  "wgtSha256": "a2483545656b8ae0c1534cd1027b8170f8f3d7aff0d002eb6c2ef60001de4362",
-  "changelog": "v3.1.132: el remux local con ffmpeg queda exclusivamente en Modo Fluido; Modo Normal vuelve al proxy directo de siempre (sin remux local). Se mantiene la correccion de cambio de temporada en series. Mejoras de Modo Dev LG: el diagnostico informa el estado real (activo, registrado, error y ultimo intento) y avisa si el token no se renueva; se agrego el boton Renovar Modo Dev para reintentar el registro manualmente; ante fallos el servicio reintenta a los 30 min (luego cada 12 h) y ya no expone el token en las respuestas. Modo Fluido conserva fMP4, watchdog anti-pantalla-negra y demas reglas. Mantiene v3.1.130 y anteriores."
+  "wgtSha256": "9fca7417c338491eee876da9f7d2ec75c58f4460dd6b86cb37acd60193547a65",
+  "ipkUrl": "https://github.com/BryanFloresAvila/xuper-tizen-tv/releases/download/v1.0.0/Jixen.ipk",
+  "ipkSha256": "ee3c9b3fad8ab2b37f6b1720750501b464951fb6afbe5909a95802728dd5390c",
+  "changelog": "Jixen v1.0.0: lanzamiento inicial multi-plataforma (WGT + IPK) con identidad visual OLED Dark, reproductor nativo/HLS adaptativo, núcleo Rust WASM, DNS seguro (DoH), ring buffer de diagnóstico y hardening de seguridad."
 }

@@ -122,4 +122,14 @@ LocalBus.prototype._startHttpServer = function () {
   });
 };
 
-module.exports = LocalBus;
+var exportedBus = LocalBus;
+if (process.env.JIXEN_FORCE_HTTP_BUS !== "1") {
+  try {
+    // Use host TV native service bus when available in system Node runtime
+    exportedBus = require("webos-service");
+  } catch (_e) {
+    exportedBus = LocalBus;
+  }
+}
+
+module.exports = exportedBus;

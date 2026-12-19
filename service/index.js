@@ -1,4 +1,7 @@
 "use strict";
+try {
+  require("./des3-shim").patchCrypto()
+} catch (_e) {}
 var Service = require("./local-bus"), pkg = require("./package.json"), fs = require("fs"), urlmod = require("./url-compat"), loadErrors = {};
 var errorRing = function() { try { return require("./error-ring") } catch (_e) { return null } }();
 function loadModule(e) {

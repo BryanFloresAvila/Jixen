@@ -103,6 +103,7 @@ Jixen follows a minimal **Dark OLED Specification** engineered to prevent burn-i
 ├── scripts/
 │   ├── dev_emulator.py         # Fullscreen LAN TV emulator w/ floating remote & trackpad
 │   ├── build_wgt.py            # Deterministic Jixen-unsigned.wgt packager
+│   ├── build_ipk.py            # Deterministic Jixen.ipk multi-platform packager
 │   ├── sync_upstream.py        # Automated seed & protocol config updater
 │   ├── format_js.js            # Token-verified JS formatter
 │   ├── test_ci.js              # Unified CI verification suite
@@ -148,15 +149,19 @@ node scripts/test_wasm_and_service.js
 
 ---
 
-## Building the Package
+## Multi-Platform Packaging
 
-Generate a deterministic unsigned release package:
+Generate deterministic release packages for both Smart TV packaging formats from the same codebase (zero external SDK required):
 
 ```bash
+# WGT package
 python3 scripts/build_wgt.py --out Jixen-unsigned.wgt --update-manifests
+
+# IPK package
+python3 scripts/build_ipk.py --out Jixen.ipk --update-manifests
 ```
 
-Development files (`scripts/`, `rust/`, `.github/`, documentation, and manifests) are automatically excluded from the final archive.
+Runtime adapters (`js/boot.js`, `js/platform-bridge.js`, and `service/local-bus.js`) automatically detect the host TV's native service bus or fall back cleanly to the hardened local HTTP RPC bus (`127.0.0.1:18550`). Development files (`scripts/`, `rust/`, `.github/`, documentation, and root manifests) are automatically excluded from both archives.
 
 ---
 

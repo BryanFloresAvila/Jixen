@@ -58,11 +58,24 @@
     });
   }
 
-  // Generic device info object
+  // Generic device info object (auto-detects host runtime APIs when present)
   if (!window.JixenDevice) {
     var model = "Smart TV";
     var ver = "1.0";
     var tz = "America/Lima";
+    var hostPalm = window.PalmSystem || window.webOSSystem || null;
+    var country = '{"country":"PE","smartServiceCountry":"PE"}';
+    try {
+      if (hostPalm && hostPalm.deviceInfo) {
+        var hdi = typeof hostPalm.deviceInfo === "string" ? JSON.parse(hostPalm.deviceInfo) : hostPalm.deviceInfo;
+        if (hdi && hdi.modelName) model = String(hdi.modelName);
+        if (hdi && (hdi.platformVersion || hdi.sdkVersion)) ver = String(hdi.platformVersion || hdi.sdkVersion);
+      }
+      if (hostPalm && hostPalm.timeZone) tz = String(hostPalm.timeZone);
+      if (hostPalm && hostPalm.country) country = String(hostPalm.country);
+    } catch (e) {
+      diagLog("boot.hostInfo", e);
+    }
     try {
       var pi = window.webapis && window.webapis.productinfo;
       if (pi && typeof pi.getModel === "function") {
@@ -93,10 +106,14 @@
       timeZone: tz,
       screenWidth: 1920,
       screenHeight: 1080,
-      country: '{"country":"PE","smartServiceCountry":"PE"}',
+      country: country,
       deviceInfo: JSON.stringify({ modelName: model, platformVersion: ver, screenWidth: 1920, screenHeight: 1080 }),
       exit: function () {
         try {
+          if (hostPalm && typeof hostPalm.platformBack === "function") {
+            hostPalm.platformBack();
+            return;
+          }
           if (window.tizen && window.tizen.application) {
             window.tizen.application.getCurrentApplication().exit();
           }

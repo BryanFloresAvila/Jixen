@@ -90,7 +90,12 @@
     }
   }
 
+  function hasNativeBus() {
+    return typeof window.PalmServiceBridge === "function";
+  }
+
   function ensureService(cb) {
+    if (hasNativeBus()) return cb(true);
     if (serviceReady) return cb(true);
     waitQueue.push(cb);
     if (serviceLaunching) return;
@@ -138,6 +143,38 @@
     var onFailure = typeof opts.onFailure === "function" ? opts.onFailure : function () {};
     var m = String(method || "").replace(/^\/+/, "");
     var payload = params && typeof params === "object" ? params : {};
+
+    // Native IPK TV service bridge when present in host runtime
+    if (hasNativeBus()) {
+      var svcId = (window.JIXEN_API && window.JIXEN_API.serviceId) || "app.jixen.media.service";
+      var bridge;
+      try {
+        bridge = new window.PalmServiceBridge();
+        bridge.onservicecallback = function (raw) {
+          var data;
+          try {
+            data = JSON.parse(raw || "{}");
+          } catch (_e) {
+            data = { returnValue: false, errorText: String(raw || "invalid response") };
+          }
+          if (data && data.returnValue === false) {
+            onFailure(data);
+          } else {
+            onSuccess(data);
+          }
+        };
+        bridge.call("luna://" + svcId + "/" + m, JSON.stringify(payload));
+        return {
+          cancel: function () {
+            try { if (bridge && typeof bridge.cancel === "function") bridge.cancel(); } catch (_e) {}
+          }
+        };
+      } catch (err) {
+        logDiag("bridge.nativeCall", err);
+        onFailure({ returnValue: false, errorText: (err && err.message) || String(err), errorCode: 500 });
+        return { cancel: function () {} };
+      }
+    }
 
     var xhr = new XMLHttpRequest();
     var cancelled = false;

@@ -150,6 +150,7 @@ async function checkProxySsrf() {
 
 async function checkOriginAllowlist() {
   const freePort = await getFreePort();
+  process.env.JIXEN_FORCE_HTTP_BUS = "1";
   process.env.JIXEN_BUS_PORT = String(freePort);
   const busPath = path.join(ROOT, "service/local-bus.js");
   delete require.cache[require.resolve(busPath)];
@@ -270,7 +271,13 @@ function checkBrandAndVersion() {
   assert(fs.existsSync(path.join(ROOT, "service/wasm/jixen_core.wasm")), "service/wasm/jixen_core.wasm missing");
   assert(!fs.existsSync(path.join(ROOT, "js/webOSTV.js")), "legacy js/webOSTV.js should be deleted");
 
-  const forbidden = ["xuper", "magis", "webos", "palmsystem", "palmservice"];
+  const runtimeAdapters = new Set([
+    "js/boot.js",
+    "js/platform-bridge.js",
+    "service/local-bus.js"
+  ]);
+  const alwaysForbidden = ["xuper", "magis"];
+  const uiForbidden = ["webos", "palmsystem", "palmservice"];
   const targets = [
     path.join(ROOT, "index.html"),
     path.join(ROOT, "README.md"),
@@ -282,13 +289,20 @@ function checkBrandAndVersion() {
   ];
   const violations = [];
   for (const f of targets) {
-    const rel = path.relative(ROOT, f);
+    const rel = path.relative(ROOT, f).replace(/\\/g, "/");
     if (rel.endsWith(".min.js")) continue;
     // Strip allowed GitHub repository URL slug until repo rename
     const clean = fs.readFileSync(f, "utf8").replace(/BryanFloresAvila\/xuper-tizen-tv/g, "").toLowerCase();
-    for (const term of forbidden) {
+    for (const term of alwaysForbidden) {
       if (clean.includes(term)) {
         violations.push(`${rel}: contains '${term}'`);
+      }
+    }
+    if (!runtimeAdapters.has(rel)) {
+      for (const term of uiForbidden) {
+        if (clean.includes(term)) {
+          violations.push(`${rel}: contains '${term}'`);
+        }
       }
     }
   }
@@ -363,6 +377,54 @@ function checkZeroDeprecations() {
   pass("node --throw-deprecation passed (0 [DEP0169] / [DEP0005] warnings)");
 }
 
+function checkIpkBuild() {
+  const os = require("os");
+  const outIpk = path.join(os.tmpdir(), "Jixen-ci-" + process.pid + ".ipk");
+  const pyCheck = `
+import io, json, os, subprocess, sys, tarfile
+out_ipk = sys.argv[1]
+root = sys.argv[2]
+subprocess.run(["python3", os.path.join(root, "scripts/build_ipk.py"), "--out", out_ipk], check=True, stdout=subprocess.PIPE)
+raw = open(out_ipk, "rb").read()
+assert raw.startswith(b"!<arch>\\n"), "invalid ar magic"
+pos = 8
+members = {}
+while pos < len(raw):
+    hdr = raw[pos:pos+60].decode("ascii")
+    pos += 60
+    name = hdr[:16].strip().rstrip("/")
+    size = int(hdr[48:58].strip())
+    members[name] = raw[pos:pos+size]
+    pos += size + (size % 2)
+assert set(["debian-binary", "control.tar.gz", "data.tar.gz"]).issubset(members), f"missing ar members: {members.keys()}"
+assert members["debian-binary"] == b"2.0\\n"
+with tarfile.open(fileobj=io.BytesIO(members["control.tar.gz"]), mode="r:gz") as ctf:
+    ctrl = ctf.extractfile("./control").read().decode("utf-8")
+    assert "Package: app.jixen.media" in ctrl and "Version: 1.0.0" in ctrl
+with tarfile.open(fileobj=io.BytesIO(members["data.tar.gz"]), mode="r:gz") as dtf:
+    names = set(dtf.getnames())
+    must = [
+        "./usr/palm/packages/app.jixen.media/packageinfo.json",
+        "./usr/palm/applications/app.jixen.media/appinfo.json",
+        "./usr/palm/applications/app.jixen.media/index.html",
+        "./usr/palm/services/app.jixen.media.service/services.json",
+        "./usr/palm/services/app.jixen.media.service/index.js",
+        "./usr/palm/services/app.jixen.media.service/wasm/jixen_core.wasm",
+    ]
+    for m in must:
+        assert m in names, f"missing in ipk: {m}"
+    for j in must[:2] + [must[3]]:
+        json.loads(dtf.extractfile(j).read().decode("utf-8"))
+    html = dtf.extractfile("./usr/palm/applications/app.jixen.media/index.html").read().decode("utf-8")
+    assert "$WEBAPIS" not in html and 'type="module"' not in html, "WGT-only script leaked into IPK index.html"
+    assert "./usr/palm/services/app.jixen.media.service/entry.js" not in names
+os.remove(out_ipk)
+print("IPK OK", len(raw), len(names))
+`;
+  execFileSync("python3", ["-c", pyCheck, outIpk, ROOT], { stdio: "pipe", timeout: 20000 });
+  pass("IPK build & POSIX ar/tar validation passed (appinfo, packageinfo, services, stripped HTML)");
+}
+
 (async () => {
   checkJsSyntax();
   checkCssAudit();
@@ -373,6 +435,7 @@ function checkZeroDeprecations() {
   checkUrlCompat();
   checkErrorRing();
   checkZeroDeprecations();
+  checkIpkBuild();
   await checkTsIndexer();
   await checkProxySsrf();
   await checkOriginAllowlist();

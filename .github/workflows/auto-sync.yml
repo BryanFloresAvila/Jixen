@@ -42,8 +42,10 @@ jobs:
           node scripts/test_ci.js
           node scripts/test_wasm_and_service.js
 
-      - name: Build unsigned WGT package
-        run: python3 scripts/build_wgt.py --out Jixen-unsigned.wgt --update-manifests
+      - name: Build unsigned WGT & IPK packages
+        run: |
+          python3 scripts/build_wgt.py --out Jixen-unsigned.wgt --update-manifests
+          python3 scripts/build_ipk.py --out Jixen.ipk --update-manifests
 
       - name: Commit and push updated catalog/protocol/wasm files
         run: |
@@ -75,9 +77,9 @@ jobs:
         run: |
           TAG="v${{ steps.sync.outputs.version }}"
           if [ "${{ steps.relcheck.outputs.exists }}" = "true" ]; then
-            gh release upload "$TAG" Jixen-unsigned.wgt --clobber
+            gh release upload "$TAG" Jixen-unsigned.wgt Jixen.ipk --clobber
           else
-            gh release create "$TAG" Jixen-unsigned.wgt \
+            gh release create "$TAG" Jixen-unsigned.wgt Jixen.ipk \
               --title "Jixen $TAG" \
-              --notes "Paquete Jixen compilado automáticamente desde $TAG con configuración remota, semillas actualizadas y núcleo Rust WASM."
+              --notes "Paquetes multi-plataforma Jixen (WGT + IPK) compilados automáticamente desde $TAG con configuración remota, semillas actualizadas y núcleo Rust WASM."
           fi
