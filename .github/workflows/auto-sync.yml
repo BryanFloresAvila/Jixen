@@ -15,7 +15,7 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -24,6 +24,23 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.11.1"
+
+      - name: Cache nodejs-mobile prebuilt archive
+        uses: actions/cache@v4
+        with:
+          path: android/.cache
+          key: nodejs-mobile-v18.20.4-android
 
       - name: Sync upstream seeds and protocol config
         id: sync
@@ -42,10 +59,24 @@ jobs:
           node scripts/test_ci.js
           node scripts/test_wasm_and_service.js
 
-      - name: Build unsigned WGT & IPK packages
+      - name: Prepare optional Android release keystore
+        env:
+          JIXEN_KEYSTORE_B64: ${{ secrets.JIXEN_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$JIXEN_KEYSTORE_B64" ]; then
+            echo "$JIXEN_KEYSTORE_B64" | base64 -d > /tmp/jixen-release.jks
+            echo "JIXEN_KEYSTORE_PATH=/tmp/jixen-release.jks" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build unsigned WGT, IPK & universal Android APK packages
+        env:
+          JIXEN_KEYSTORE_PASSWORD: ${{ secrets.JIXEN_KEYSTORE_PASSWORD }}
+          JIXEN_KEY_ALIAS: ${{ secrets.JIXEN_KEY_ALIAS }}
+          JIXEN_KEY_PASSWORD: ${{ secrets.JIXEN_KEY_PASSWORD }}
         run: |
           python3 scripts/build_wgt.py --out Jixen-unsigned.wgt --update-manifests
           python3 scripts/build_ipk.py --out Jixen.ipk --update-manifests
+          python3 scripts/build_apk.py --out Jixen.apk --update-manifests
 
       - name: Commit and push updated catalog/protocol/wasm files
         run: |
@@ -77,9 +108,9 @@ jobs:
         run: |
           TAG="v${{ steps.sync.outputs.version }}"
           if [ "${{ steps.relcheck.outputs.exists }}" = "true" ]; then
-            gh release upload "$TAG" Jixen-unsigned.wgt Jixen.ipk --clobber
+            gh release upload "$TAG" Jixen-unsigned.wgt Jixen.ipk Jixen.apk --clobber
           else
-            gh release create "$TAG" Jixen-unsigned.wgt Jixen.ipk \
+            gh release create "$TAG" Jixen-unsigned.wgt Jixen.ipk Jixen.apk \
               --title "Jixen $TAG" \
-              --notes "Paquetes multi-plataforma Jixen (WGT + IPK) compilados automáticamente desde $TAG con configuración remota, semillas actualizadas y núcleo Rust WASM."
+              --notes "Paquetes multi-plataforma Jixen (WGT + IPK + APK) compilados automáticamente desde $TAG con configuración remota, semillas actualizadas y núcleo Rust WASM."
           fi

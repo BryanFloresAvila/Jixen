@@ -1,5 +1,5 @@
 "use strict";
-var crypto = require("crypto"), https = require("https"), http = require("http"), fs = require("fs"), url = require("./url-compat"), errorRing = function() { try { return require("./error-ring") } catch (_e) { return null } }(), path = require("path"), dnsx = require("./dnsx"), upstream = require("./upstream"), wasmBridge = function() {
+var crypto = require("crypto"), https = require("https"), http = require("http"), fs = require("fs"), os = require("os"), url = require("./url-compat"), errorRing = function() { try { return require("./error-ring") } catch (_e) { return null } }(), path = require("path"), dnsx = require("./dnsx"), upstream = require("./upstream"), wasmBridge = function() {
   try {
     return require("./wasm-bridge")
   } catch (e) {
@@ -11,7 +11,13 @@ var crypto = require("crypto"), https = require("https"), http = require("http")
   } catch (e) {
     return null
   }
-}(), KEY_HEX = "db5ddfdb869cff5e1beffe1cd37fdadb4f7fdfcdde69dd5b", HOSTS = ["edastu.udigkkrc.com", "brkhzs.udigkkrc.com", "mptec.dhkrxuzcy.com", "ftmrmy.jdfey0cd.com", "fuxok.nguvmqhpk.com", "eajmnp.hcgv1dt8.com", "hinumz.a878kkoyc.com", "krdwvd.swcaw7qx.com", "osuhk.m3x8o50te.com", "oogoy.f30c96w8.com"], PORTAL_CODE = "masnew", APP_ID = "com.android.msandroid", APK_VERSION = "49920", SPKG_VER = "2024-12-06 10:43:45_33_13_", APK_VER_HEADER = "49920", CLIENT_META_SALT = "213f24ac-14b7-4c03-a209-383ead1b014f", USER_AGENT = "okhttp/3.12.12", CONTENT_TYPE = "application/json;charset=utf-8", SNTOKEN_SALT = "ntFT65w6itH!lHCPw7D=@qnsFC5adD28", FIXED_MAC = "02:00:00:00:00:00", FIXED_RESERVE1 = "583442714b345572434a4d5769637461545a735936413d3d", FIXED_DRM_ID = "0iSGEyv2EqiS/nqI/I3hqdu12irw5Q3/uqrWvRFx9bM=", UA_CDN = "Ranger/4.9.4-17294ac0", RATE_MS = 120, TREE_TTL = 6e5, SEARCH_TTL = 18e4, SLB_TTL = 3e5, KINO_SEED_URL = "https://x.xkplugins.site/seed", KINO_BEARER_DEFAULT = "UPdTgzYTsjit9K1MvT_KbCMnXOLOXeeWn3fYzluESfY", KINO_BEARER_FILE = "/tmp/jixen-bearer.json", SEED_URLS = ["https://raw.githubusercontent.com/BryanFloresAvila/xuper-tizen-tv/main/seeds.json", "https://cdn.jsdelivr.net/gh/BryanFloresAvila/xuper-tizen-tv@main/seeds.json", Buffer.from("aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2NyaXN0aWFuY283L1hVUEVSLUhZRFJBLVBPUlQtV0VCT1Mvc2VlZHMvc2VlZHMuanNvbg==","base64").toString("utf8")], SEED_URL = SEED_URLS[0], SEED_FILE = "/tmp/jixen-seeds.json", SEED_DEAD_FILE = "/tmp/jixen-seeds-dead.json", SHARED_EMAIL = "kinoplayer@outlook.es", SHARED_PASSWORD_SALT = "cloudstream", SHARED_PASSWORD_RAW = "Cris2337677", SEED_MAX = 200, SEED_MIN_LIFE_MS = 3e5, SEED_RESCUE_ROUNDS = 3, SEED_LOW_POOL = 10, SEED_POOL_FRESH_MS = 6e5, SEED_REFRESH_COOLDOWN_MS = 1e4, SEED_FAILED_COOLDOWN_MS = 3e4, DEAD_SEED_MS = 216e5, GEO_BLOCKED = "portal100024", SESSION_DEAD = {
+}(), DATA_DIR = process.env.JIXEN_DATA_DIR || os.tmpdir && os.tmpdir() || "/tmp";
+try {
+  DATA_DIR && !fs.existsSync(DATA_DIR) && fs.mkdirSync(DATA_DIR, {
+    recursive: !0
+  })
+} catch (_e) {}
+var KEY_HEX = "db5ddfdb869cff5e1beffe1cd37fdadb4f7fdfcdde69dd5b", HOSTS = ["edastu.udigkkrc.com", "brkhzs.udigkkrc.com", "mptec.dhkrxuzcy.com", "ftmrmy.jdfey0cd.com", "fuxok.nguvmqhpk.com", "eajmnp.hcgv1dt8.com", "hinumz.a878kkoyc.com", "krdwvd.swcaw7qx.com", "osuhk.m3x8o50te.com", "oogoy.f30c96w8.com"], PORTAL_CODE = "masnew", APP_ID = "com.android.msandroid", APK_VERSION = "49920", SPKG_VER = "2024-12-06 10:43:45_33_13_", APK_VER_HEADER = "49920", CLIENT_META_SALT = "213f24ac-14b7-4c03-a209-383ead1b014f", USER_AGENT = "okhttp/3.12.12", CONTENT_TYPE = "application/json;charset=utf-8", SNTOKEN_SALT = "ntFT65w6itH!lHCPw7D=@qnsFC5adD28", FIXED_MAC = "02:00:00:00:00:00", FIXED_RESERVE1 = "583442714b345572434a4d5769637461545a735936413d3d", FIXED_DRM_ID = "0iSGEyv2EqiS/nqI/I3hqdu12irw5Q3/uqrWvRFx9bM=", UA_CDN = "Ranger/4.9.4-17294ac0", RATE_MS = 120, TREE_TTL = 6e5, SEARCH_TTL = 18e4, SLB_TTL = 3e5, KINO_SEED_URL = "https://x.xkplugins.site/seed", KINO_BEARER_DEFAULT = "UPdTgzYTsjit9K1MvT_KbCMnXOLOXeeWn3fYzluESfY", KINO_BEARER_FILE = path.join(DATA_DIR, "jixen-bearer.json"), SEED_URLS = ["https://raw.githubusercontent.com/BryanFloresAvila/xuper-tizen-tv/main/seeds.json", "https://cdn.jsdelivr.net/gh/BryanFloresAvila/xuper-tizen-tv@main/seeds.json", Buffer.from("aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2NyaXN0aWFuY283L1hVUEVSLUhZRFJBLVBPUlQtV0VCT1Mvc2VlZHMvc2VlZHMuanNvbg==","base64").toString("utf8")], SEED_URL = SEED_URLS[0], SEED_FILE = path.join(DATA_DIR, "jixen-seeds.json"), SEED_DEAD_FILE = path.join(DATA_DIR, "jixen-seeds-dead.json"), SHARED_EMAIL = "kinoplayer@outlook.es", SHARED_PASSWORD_SALT = "cloudstream", SHARED_PASSWORD_RAW = "Cris2337677", SEED_MAX = 200, SEED_MIN_LIFE_MS = 3e5, SEED_RESCUE_ROUNDS = 3, SEED_LOW_POOL = 10, SEED_POOL_FRESH_MS = 6e5, SEED_REFRESH_COOLDOWN_MS = 1e4, SEED_FAILED_COOLDOWN_MS = 3e4, DEAD_SEED_MS = 216e5, GEO_BLOCKED = "portal100024", SESSION_DEAD = {
   aaa100027: 1, aaa100028: 1, aaa100080: 1, aaa100082: 1, aaa100083: 1, portal200001: 1
 }, SESSION_MAX_AGE_MS = 216e5, ROOT_CODES = {
   featured: "masnew_featured", movies: "masnew_movies", series: "masnew_series", anime: "masnew_anime", kids: "masnew_kids", free: "masnew_free"
@@ -226,7 +232,7 @@ function writeJsonSafe(e, r) {
     fs.writeFileSync(e, JSON.stringify(r))
   } catch (e) {}
 }
-var SESSION_FILE = "/tmp/jixen-session.json", SESSION_FILE_MS = 54e5;
+var SESSION_FILE = path.join(DATA_DIR, "jixen-session.json"), SESSION_FILE_MS = 54e5;
 function saveStoredSession() {
   session.userId && session.userToken && (session.usesSeed || writeJsonSafe(SESSION_FILE, {
     sn: session.sn, userId: session.userId, userToken: session.userToken, snToken: session.snToken, isShared: !!session.isShared, at: session.at || Date.now()
@@ -559,7 +565,7 @@ var swrSaveTimer = null, SWR_STALE_TTL = 864e5, LIVE_FRESH_TTL = 3e5, treeRefres
   homeHits: 0, homeBgRefreshes: 0, liveHits: 0, liveBgRefreshes: 0, savedAt: 0
 };
 function swrFilePath() {
-  return path.join(process.env.JIXEN_DATA_DIR || "/tmp", "jixen-swr-cache.json")
+  return path.join(DATA_DIR, "jixen-swr-cache.json")
 }
 function scheduleSwrSave() {
   swrSaveTimer || (swrSaveTimer = setTimeout(function() {

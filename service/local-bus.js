@@ -2,13 +2,13 @@
 
 var http = require("http");
 
-var PORT = Number(process.env.JIXEN_BUS_PORT || 18550);
+var PORT = Number(process.env.JIXEN_BUS_PORT || 18560);
 var HOST = "127.0.0.1";
 
 function isAllowedOrigin(origin) {
   if (!origin) return true;
   var o = String(origin).trim().toLowerCase();
-  if (o === "null" || o.indexOf("file://") === 0) return true;
+  if (o === "null" || o.indexOf("file://") === 0 || o.indexOf("widget://") === 0 || o.indexOf("app://") === 0) return true;
   return /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(o);
 }
 

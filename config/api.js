@@ -3,7 +3,7 @@ window.JIXEN_API = {
   mode: "portal",
   serviceId: "app.jixen.media.service",
   refresh: !0,
-  devServiceUrl: "http://127.0.0.1:8910",
+  devServiceUrl: "http://127.0.0.1:8920",
   useBundledCatalog: !0,
   baseUrl: "",
   catalogPath: "",

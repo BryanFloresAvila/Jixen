@@ -4,11 +4,11 @@
   "name": "Jixen",
   "version": "1.0.0",
   "upstreamVersion": "3.1.133",
-  "updatedAt": "2026-12-19T12:09:32Z",
+  "updatedAt": "2026-12-19T13:56:00Z",
   "downloadUrl": "https://github.com/BryanFloresAvila/xuper-tizen-tv/releases/download/v1.0.0/Jixen-unsigned.wgt",
-  "sha256": "e31751ea8663937222cbefc70375ba3b0b83a9d27a7cfe62eddfdf4599bd19c7",
+  "sha256": "481641af1789d9c5e9a88117806f4543c54e6296a06446ce7ad3e78d6e020c31",
   "remoteConfigUrl": "https://raw.githubusercontent.com/BryanFloresAvila/xuper-tizen-tv/main/remote-config.json",
   "seedsUrl": "https://raw.githubusercontent.com/BryanFloresAvila/xuper-tizen-tv/main/seeds.json",
   "ipkUrl": "https://github.com/BryanFloresAvila/xuper-tizen-tv/releases/download/v1.0.0/Jixen.ipk",
-  "ipkSha256": "10035c075b457df5eb853c1c56bdf72982fe42847d8f2738e60d86ef99670b0c"
+  "ipkSha256": "ed0a50857ec6f5c19ca35ffc0b26a60663030b5f26764d5f10a66ead2cb697d6"
 }

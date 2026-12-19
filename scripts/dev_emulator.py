@@ -76,7 +76,7 @@ class EmulatorState:
     def __init__(self, shim_port, server_port):
         self.shim_port = shim_port
         self.server_port = server_port
-        self.allowed_ports = {shim_port, 8910}
+        self.allowed_ports = {shim_port, 8920}
         self.ports_lock = threading.Lock()
         self.log_lock = threading.Lock()
         self.service_proc = None
@@ -2134,7 +2134,7 @@ def main():
     ap.add_argument("--host", default="127.0.0.1", help="Bind address (default: 127.0.0.1)")
     ap.add_argument("--lan", action="store_true", help="Bind on 0.0.0.0 for LAN access from iPad/iPhone")
     ap.add_argument("--port", type=int, default=8080, help="HTTP port for emulator (default: 8080)")
-    ap.add_argument("--shim-port", type=int, default=18550, help="Backend local-bus RPC port (default: 18550)")
+    ap.add_argument("--shim-port", type=int, default=18560, help="Backend local-bus RPC port (default: 18560)")
     ap.add_argument("--no-service", action="store_true", help="Do not spawn service/entry.js")
     args = ap.parse_args()
 

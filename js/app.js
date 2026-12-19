@@ -278,7 +278,7 @@ function _esc(v) {
   function V() {
     return!!(window.JixenBridge && "function" == typeof window.JixenBridge.request)
   }
-  var R = "El servicio local de Jixen no responde. Reinicia la aplicación e inténtalo de nuevo.", B = 8910;
+  var R = "El servicio local de Jixen no responde. Reinicia la aplicación e inténtalo de nuevo.", B = 8920;
   var H = {
     live: null, vod: null
   };
@@ -368,7 +368,7 @@ function _esc(v) {
       function finish() {
         if (!done) {
           done = !0, safety && (clearTimeout(safety), safety = null), m.refreshing = !1, m.lastSync = Date.now(), commit(), $(), a && m.retryTimer && (clearTimeout(m.retryTimer), m.retryTimer = null), a || u.length || _loadPortalSnapshot(function(err, snap) {
-            var t = snap ? C(snap): [];t.length && !u.length && (q(t, "portal-snapshot", !0), $())
+            var t = snap ? C(snap): [];t.length && !u.length && (m.error = null, q(t, "portal-snapshot", !0), $())
           }), a || m.retryTimer || (m.error = m.error || "El portal de Jixen no respondió desde tu red", en("El portal de Jixen no respondió. Reintentando en 20 segundos…"), m.retryTimer = setTimeout(function() {
             m.retryTimer = null, j()
           }, 2e4))

@@ -1,6 +1,7 @@
 "use strict";
 
 var fs = require("fs");
+var os = require("os");
 var path = require("path");
 var https = require("https");
 var urlmod = require("./url-compat");
@@ -12,9 +13,10 @@ var REMOTE_URLS = [
 ];
 
 var CACHE_PATHS = [
+  process.env.JIXEN_DATA_DIR ? path.join(process.env.JIXEN_DATA_DIR, "jixen-remote-config.json") : "",
   "/opt/usr/home/owner/apps_rw/JixenTV001/data/jixen-remote-config.json",
-  "/tmp/jixen-remote-config.json"
-];
+  path.join((os.tmpdir && os.tmpdir()) || "/tmp", "jixen-remote-config.json")
+].filter(Boolean);
 
 var REFRESH_INTERVAL_MS = 6 * 3600 * 1000;
 var REQUEST_TIMEOUT_MS = 6000;

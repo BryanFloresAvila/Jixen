@@ -7,7 +7,7 @@ import json
 import os
 import zipfile
 
-EXCLUDE_TOP_DIRS = {".git", ".github", "scripts", "rust", "__pycache__"}
+EXCLUDE_TOP_DIRS = {".git", ".github", "scripts", "rust", "android", "__pycache__"}
 EXCLUDE_ROOT_FILES = {
     "README.md",
     ".gitignore",
@@ -25,7 +25,7 @@ def should_include(root_dir, full_path, filename):
         return False
     if len(parts) == 1 and filename in EXCLUDE_ROOT_FILES:
         return False
-    if filename.endswith((".wgt", ".pyc", ".p12")) or filename == ".DS_Store":
+    if filename.endswith((".wgt", ".ipk", ".apk", ".pyc", ".p12")) or filename == ".DS_Store":
         return False
     return True
 

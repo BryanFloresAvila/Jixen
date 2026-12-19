@@ -13,6 +13,8 @@
   var seq = 0;
   var cbRef = null;
   var cachedRect = null;
+  var androidSessionSeq = 0;
+  var androidSettled = false;
 
   function logDiag(src, err) {
     try {
@@ -28,12 +30,20 @@
     }
   }
 
+  function getAndroidPlayer() {
+    try {
+      return window.JixenAndroidPlayer && typeof window.JixenAndroidPlayer.play === "function" ? window.JixenAndroidPlayer : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
   function hasObjectEl() {
     return !!document.getElementById("av-player");
   }
 
   function isSupported() {
-    return !!(getAvplay() && hasObjectEl());
+    return !!((getAvplay() && hasObjectEl()) || getAndroidPlayer());
   }
 
   function getMode() {
@@ -41,7 +51,7 @@
       var v = localStorage.getItem(ENGINE_KEY);
       if (v === "html5" || v === "avplay") return v;
     } catch (e) {}
-    return "html5";
+    return getAndroidPlayer() ? "avplay" : "html5";
   }
 
   function setMode(mode) {
@@ -99,6 +109,10 @@
   }
 
   function safeClose() {
+    var ap = getAndroidPlayer();
+    if (ap) {
+      try { ap.stop(); } catch (e) {}
+    }
     var av = getAvplay();
     if (!av) return;
     try { av.stop(); } catch (e) {}
@@ -107,6 +121,8 @@
 
   function stop() {
     seq++;
+    androidSessionSeq = 0;
+    androidSettled = false;
     clearTimers();
     active = false;
     paused = false;
@@ -117,6 +133,52 @@
     setHtmlPlane(false);
     safeClose();
   }
+
+  window.__jixenAndroidPlayerEvent = function (type, arg1, arg2) {
+    if (!androidSessionSeq || androidSessionSeq !== seq) return;
+    var mySeq = androidSessionSeq;
+    var ev = String(type || "");
+    if (ev === "buffering") {
+      if (cbRef && cbRef.onBuffering) cbRef.onBuffering(!!arg1);
+      return;
+    }
+    if (ev === "playing") {
+      androidSettled = true;
+      clearTimers();
+      active = true;
+      paused = false;
+      var dur = Number(arg1) || 0;
+      if (dur > 0) currentDurSec = dur;
+      if (cbRef && cbRef.onPlaying) cbRef.onPlaying(currentDurSec);
+      return;
+    }
+    if (ev === "timeupdate") {
+      var pos = Number(arg1);
+      var total = Number(arg2);
+      if (!isNaN(pos) && pos >= 0) currentPosSec = pos;
+      if (!isNaN(total) && total > 0) currentDurSec = total;
+      if (cbRef && cbRef.onTimeUpdate) cbRef.onTimeUpdate(currentPosSec, currentDurSec);
+      return;
+    }
+    if (ev === "ended") {
+      var endFn = cbRef && cbRef.onEnded;
+      if (endFn) endFn();
+      return;
+    }
+    if (ev === "error") {
+      var reason = "android_player_" + String(arg1 || "");
+      logDiag("androidPlayer.error", reason);
+      if (!androidSettled) {
+        var fb = cbRef && cbRef.onFallback;
+        stop();
+        if (fb) fb(reason);
+      } else {
+        var efn = cbRef && cbRef.onError;
+        stop();
+        if (efn && seq === mySeq + 1) efn(arg1);
+      }
+    }
+  };
 
   function startTicker(mySeq) {
     if (tickTimer) clearInterval(tickTimer);
@@ -138,6 +200,43 @@
 
   function play(url, opts) {
     if (!url || !(isEnabled() || (opts && opts.forceAvplay && isSupported()))) return false;
+    var ap = getAndroidPlayer();
+    if (ap) {
+      stop();
+      var aSeq = ++seq;
+      opts = opts || {};
+      cbRef = opts;
+      currentUrl = String(url);
+      currentMode = opts.mode || "vod";
+      currentPosSec = 0;
+      currentDurSec = 0;
+      paused = false;
+      androidSessionSeq = aSeq;
+      androidSettled = false;
+
+      setHtmlPlane(true);
+
+      var aTimeoutMs = currentMode === "vod" ? 12000 : 8000;
+      prepareTimer = setTimeout(function () {
+        if (!androidSettled && seq === aSeq) {
+          var fb = cbRef && cbRef.onFallback;
+          stop();
+          if (fb) fb("android_prepare_timeout");
+        }
+      }, aTimeoutMs);
+
+      try {
+        ap.play(currentUrl, currentMode, Math.floor(Number(opts.startSec) || 0));
+        return true;
+      } catch (e) {
+        logDiag("androidPlayer.play", e);
+        var fbErr = cbRef && cbRef.onFallback;
+        stop();
+        if (fbErr) fbErr("android_play_throw");
+        return false;
+      }
+    }
+
     var av = getAvplay();
     if (!av) return false;
 
@@ -276,6 +375,15 @@
   }
 
   function pause() {
+    var ap = getAndroidPlayer();
+    if (androidSessionSeq && ap) {
+      if (!active) return false;
+      try {
+        ap.pause();
+        paused = true;
+        return true;
+      } catch (e) { return false; }
+    }
     var av = getAvplay();
     if (!active || !av) return false;
     try {
@@ -288,6 +396,15 @@
   }
 
   function resume() {
+    var ap = getAndroidPlayer();
+    if (androidSessionSeq && ap) {
+      if (!active) return false;
+      try {
+        ap.resume();
+        paused = false;
+        return true;
+      } catch (e) { return false; }
+    }
     var av = getAvplay();
     if (!active || !av) return false;
     try {
@@ -304,12 +421,22 @@
   }
 
   function seekTo(sec) {
-    var av = getAvplay();
-    if (!active || !av) return false;
     var target = Math.max(0, Math.floor(Number(sec) || 0));
     if (currentDurSec > 0 && target > currentDurSec - 2) {
       target = Math.max(0, Math.floor(currentDurSec - 2));
     }
+    var ap = getAndroidPlayer();
+    if (androidSessionSeq && ap) {
+      if (!active) return false;
+      try {
+        ap.seekTo(target);
+        currentPosSec = target;
+        if (cbRef && cbRef.onTimeUpdate) cbRef.onTimeUpdate(currentPosSec, currentDurSec);
+        return true;
+      } catch (e) { return false; }
+    }
+    var av = getAvplay();
+    if (!active || !av) return false;
     try {
       av.seekTo(target * 1000);
       currentPosSec = target;
@@ -325,6 +452,14 @@
   }
 
   function setAspect(mode) {
+    var ap = getAndroidPlayer();
+    if (androidSessionSeq && ap) {
+      if (!active) return false;
+      try {
+        ap.setAspect(String(mode || "normal"));
+        return true;
+      } catch (e) { return false; }
+    }
     var av = getAvplay();
     if (!active || !av) return false;
     try {
@@ -354,6 +489,10 @@
     getCurrentTime: function () { return currentPosSec; },
     getDuration: function () { return currentDurSec; },
     getState: function () {
+      var ap = getAndroidPlayer();
+      if (androidSessionSeq && ap) {
+        try { return String(ap.getState() || "NONE"); } catch (e) { return "NONE"; }
+      }
       var av = getAvplay();
       try { return av ? av.getState() : "NONE"; } catch (e) { return "NONE"; }
     },

@@ -63,8 +63,24 @@
     var model = "Smart TV";
     var ver = "1.0";
     var tz = "America/Lima";
+    var screenWidth = 1920;
+    var screenHeight = 1080;
+    var isTv = false;
     var hostPalm = window.PalmSystem || window.webOSSystem || null;
+    var hostAndroid = window.JixenAndroid || null;
     var country = '{"country":"PE","smartServiceCountry":"PE"}';
+    try {
+      if (hostAndroid && typeof hostAndroid.getDeviceInfoJson === "function") {
+        var adi = JSON.parse(hostAndroid.getDeviceInfoJson() || "{}");
+        if (adi && adi.modelName) model = String(adi.modelName);
+        if (adi && adi.platformVersion) ver = String(adi.platformVersion);
+        if (adi && adi.screenWidth > 0) screenWidth = Number(adi.screenWidth);
+        if (adi && adi.screenHeight > 0) screenHeight = Number(adi.screenHeight);
+        if (adi && typeof adi.isTv === "boolean") isTv = adi.isTv;
+      }
+    } catch (e) {
+      diagLog("boot.androidInfo", e);
+    }
     try {
       if (hostPalm && hostPalm.deviceInfo) {
         var hdi = typeof hostPalm.deviceInfo === "string" ? JSON.parse(hostPalm.deviceInfo) : hostPalm.deviceInfo;
@@ -104,13 +120,19 @@
       modelName: model,
       platformVersion: ver,
       timeZone: tz,
-      screenWidth: 1920,
-      screenHeight: 1080,
+      screenWidth: screenWidth,
+      screenHeight: screenHeight,
       country: country,
+      isAndroid: !!hostAndroid,
+      isTv: isTv,
       isNativeMediaHost: !!hostPalm,
-      deviceInfo: JSON.stringify({ modelName: model, platformVersion: ver, screenWidth: 1920, screenHeight: 1080 }),
+      deviceInfo: JSON.stringify({ modelName: model, platformVersion: ver, screenWidth: screenWidth, screenHeight: screenHeight, isAndroid: !!hostAndroid, isTv: isTv }),
       exit: function () {
         try {
+          if (hostAndroid && typeof hostAndroid.exitApp === "function") {
+            hostAndroid.exitApp();
+            return;
+          }
           if (hostPalm && typeof hostPalm.platformBack === "function") {
             hostPalm.platformBack();
             return;

@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var BUS_BASE = "http://127.0.0.1:18550";
+  var BUS_BASE = "http://127.0.0.1:18560";
   var SERVICE_ID = "JixenTV001.Service";
   var serviceReady = false;
   var serviceLaunching = false;
@@ -58,6 +58,11 @@
       } catch (e2) { logDiag("bridge.appControl", e2); }
       fallbackLaunch();
     }
+    if (window.JixenAndroid && typeof window.JixenAndroid.ensureService === "function") {
+      try { window.JixenAndroid.ensureService(); } catch (e0) { logDiag("bridge.androidService", e0); }
+      doneCb();
+      return;
+    }
     if (window.__jixenNativeService) {
       try {
         Promise.resolve(new window.__jixenNativeService(SERVICE_ID).start()).then(doneCb, fallbackAppControl);
@@ -73,7 +78,13 @@
     xhr.timeout = 1200;
     xhr.onreadystatechange = function () {
       if (xhr.readyState === 4) {
-        cb(xhr.status >= 200 && xhr.status < 300);
+        if (xhr.status < 200 || xhr.status >= 300) return cb(false);
+        try {
+          var data = JSON.parse(xhr.responseText || "{}");
+          cb(!!(data && data.ok === true && data.service === "app.jixen.media.service"));
+        } catch (_e) {
+          cb(false);
+        }
       }
     };
     xhr.onerror = function () { cb(false); };

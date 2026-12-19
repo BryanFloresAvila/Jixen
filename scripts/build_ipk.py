@@ -17,7 +17,7 @@ APP_ROOT_IN_TAR = f"./usr/palm/applications/{APP_ID}"
 SVC_ROOT_IN_TAR = f"./usr/palm/services/{SERVICE_ID}"
 PKG_ROOT_IN_TAR = f"./usr/palm/packages/{APP_ID}"
 
-EXCLUDE_TOP_DIRS = {".git", ".github", "scripts", "rust", "service", "__pycache__"}
+EXCLUDE_TOP_DIRS = {".git", ".github", "scripts", "rust", "service", "android", "__pycache__"}
 EXCLUDE_ROOT_FILES = {
     "config.xml",
     "README.md",
@@ -168,7 +168,7 @@ def build_ipk(root_dir, out_path):
                 parts = rel.split("/")
                 if len(parts) == 1 and fname in EXCLUDE_ROOT_FILES:
                     continue
-                if fname.endswith((".wgt", ".ipk", ".pyc", ".p12")) or fname == ".DS_Store":
+                if fname.endswith((".wgt", ".ipk", ".apk", ".pyc", ".p12")) or fname == ".DS_Store":
                     continue
                 raw = open(fpath, "rb").read()
                 if rel == "index.html":

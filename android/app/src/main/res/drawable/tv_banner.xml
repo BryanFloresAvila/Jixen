@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+
+    <!-- Dark OLED background -->
+    <path
+        android:fillColor="#08090C"
+        android:pathData="M0,0h320v180h-320z" />
+
+    <!-- Subtle inner border -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M4,4h312v172h-312z"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="1.5" />
+
+    <!-- Ambient circle behind monogram -->
+    <path
+        android:fillColor="#143B82F6"
+        android:pathData="M118,90m-48,0a48,48 0,1 1,96 0a48,48 0,1 1,-96 0" />
+
+    <!-- JX Monogram (scaled cleanly from jixen-logo.svg) -->
+    <group
+        android:scaleX="0.52"
+        android:scaleY="0.52"
+        android:translateX="68"
+        android:translateY="42">
+        <!-- J hook + play triangle in Electric Blue -->
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M60,12 L60,104 A34,34 0 1 1 14,72"
+            android:strokeColor="#3B82F6"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="15" />
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M60,12 L136,68 L82,108"
+            android:strokeColor="#3B82F6"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="15" />
+        <!-- X chevrons in White Ink -->
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M182,22 L146,58"
+            android:strokeColor="#F5F6FA"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="14" />
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M146,78 L188,122"
+            android:strokeColor="#F5F6FA"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="14" />
+    </group>
+
+    <!-- Stylized palette accent dots (bottom-right) -->
+    <path
+        android:fillColor="#101218"
+        android:pathData="M242,158m-3.5,0a3.5,3.5 0,1 1,7 0a3.5,3.5 0,1 1,-7 0"
+        android:strokeColor="#334155"
+        android:strokeWidth="1" />
+    <path
+        android:fillColor="#3B82F6"
+        android:pathData="M256,158m-3.5,0a3.5,3.5 0,1 1,7 0a3.5,3.5 0,1 1,-7 0" />
+    <path
+        android:fillColor="#E50914"
+        android:pathData="M270,158m-3.5,0a3.5,3.5 0,1 1,7 0a3.5,3.5 0,1 1,-7 0" />
+    <path
+        android:fillColor="#F5F6FA"
+        android:pathData="M284,158m-3.5,0a3.5,3.5 0,1 1,7 0a3.5,3.5 0,1 1,-7 0" />
+
+    <!-- Wordmark accent underline -->
+    <path
+        android:fillColor="#3B82F6"
+        android:pathData="M180,108 L244,108 L244,111 L180,111 Z" />
+    <!-- Minimal geometric 'J' 'I' 'X' 'E' 'N' indicator bars -> clean badge text -->
+    <path
+        android:fillColor="#F5F6FA"
+        android:pathData="M186,70 L191,70 L191,92 C191,97 187,100 181,100 L179,100 L179,95 L181,95 C184,95 186,94 186,91 Z" />
+    <path
+        android:fillColor="#F5F6FA"
+        android:pathData="M198,70 L203,70 L203,99 L198,99 Z" />
+    <path
+        android:fillColor="#F5F6FA"
+        android:pathData="M210,70 L216,70 L222,80 L228,70 L234,70 L225,84.5 L234,99 L228,99 L222,89 L216,99 L210,99 L219,84.5 Z" />
+    <path
+        android:fillColor="#F5F6FA"
+        android:pathData="M240,70 L256,70 L256,75 L245,75 L245,82 L254,82 L254,87 L245,87 L245,94 L256,94 L256,99 L240,99 Z" />
+    <path
+        android:fillColor="#F5F6FA"
+        android:pathData="M262,70 L267,70 L278,89 L278,70 L283,70 L283,99 L278,99 L267,80 L267,99 L262,99 Z" />
+</vector>

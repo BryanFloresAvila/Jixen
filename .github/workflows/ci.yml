@@ -24,7 +24,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run Jixen CI checks (syntax, CSS, security, brand hygiene, SSRF, Origin, TS indexer)
+      - name: Run Jixen CI checks (syntax, CSS, security, brand hygiene, SSRF, Origin, TS indexer, Android assets)
         run: node scripts/test_ci.js
 
       - name: Run Rust WASM parity & benchmarks
@@ -34,3 +34,59 @@ jobs:
         run: |
           python3 scripts/build_wgt.py --out /tmp/Jixen-ci.wgt
           python3 scripts/build_ipk.py --out /tmp/Jixen-ci.ipk
+
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.11.1"
+
+      - name: Cache nodejs-mobile prebuilt archive
+        uses: actions/cache@v4
+        with:
+          path: android/.cache
+          key: nodejs-mobile-v18.20.4-android
+
+      - name: Build Jixen APK
+        run: python3 scripts/build_apk.py --out /tmp/Jixen-ci.apk
+
+      - name: Verify APK contents
+        run: |
+          python3 -c '
+          import sys, zipfile
+          with zipfile.ZipFile("/tmp/Jixen-ci.apk", "r") as zf:
+              names = set(zf.namelist())
+          must = [
+              "AndroidManifest.xml",
+              "classes.dex",
+              "lib/arm64-v8a/libnode.so",
+              "lib/armeabi-v7a/libnode.so",
+              "lib/arm64-v8a/libjixen_node_bridge.so",
+              "lib/armeabi-v7a/libjixen_node_bridge.so",
+              "assets/web/index.html",
+              "assets/service/index.js",
+              "assets/service/wasm/jixen_core.wasm",
+              "assets/service/service-manifest.json",
+          ]
+          missing = [m for m in must if m not in names]
+          if missing:
+              sys.exit(f"Missing in APK: {missing}")
+          print(f"APK OK: {len(names)} entries verified")
+          '

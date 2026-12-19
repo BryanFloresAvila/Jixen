@@ -28,7 +28,7 @@
 - **Rust WebAssembly Core (`rust/jixen-core`):** Hardware-agnostic `wasm32` module accelerating 3DES-ECB (`~13x` faster than pure JS), M3U playlist parsing, and search scoring.
 - **Resilient Networking:** Built-in DNS-over-HTTPS (DoH) resolution, automatic failover across CDN endpoints, and background remote configuration sync every 6 hours.
 - **Observability & Diagnostics:** Dual bounded error ring buffers (`JixenDiag` on the frontend and `service/error-ring.js` with secret redaction on the backend) surfaced directly inside the **Diagnóstico** panel.
-- **Hardened Local Architecture:** Strict `Origin` allowlist on local RPC APIs (`127.0.0.1:18550` & `127.0.0.1:8910`), full IPv4/IPv6/IPv4-mapped-hex SSRF protection on the image proxy, HTML escaping on dynamic DOM sinks, CSP without `'unsafe-eval'`, and zero Node deprecation warnings (`[DEP0005]` / `[DEP0169]`).
+- **Hardened Local Architecture:** Strict `Origin` allowlist on local RPC APIs (`127.0.0.1:18560` & `127.0.0.1:8920`), full IPv4/IPv6/IPv4-mapped-hex SSRF protection on the image proxy, HTML escaping on dynamic DOM sinks, CSP without `'unsafe-eval'`, and zero Node deprecation warnings (`[DEP0005]` / `[DEP0169]`).
 - **Modular OLED CSS:** Clean `@layer` cascade (`tokens`, `base`, `components`, `screens`, `states`) using responsive `rem` units and **`0` `!important`** declarations.
 - **Lazy Snapshot Loading:** Offline fallback catalog (`data/portal.json`) is fetched only when needed — zero startup parse cost during normal online boot.
 
@@ -86,8 +86,8 @@ Jixen follows a minimal **Dark OLED Specification** engineered to prevent burn-i
 │   └── portal.json             # On-demand offline snapshot
 ├── service/
 │   ├── entry.js                # Service bootstrap & DES3 compatibility hook
-│   ├── index.js                # RPC method registry & local HTTP API (8910)
-│   ├── local-bus.js            # Zero-dependency RPC bus (18550) w/ Origin allowlist
+│   ├── index.js                # RPC method registry & local HTTP API (8920)
+│   ├── local-bus.js            # Zero-dependency RPC bus (18560) w/ Origin allowlist
 │   ├── provider.js             # Catalog, session & seed resolver
 │   ├── proxy.js                # Stream & image proxy w/ IPv4/IPv6 SSRF guard
 │   ├── dnsx.js                 # DNS-over-HTTPS resolver
@@ -100,16 +100,22 @@ Jixen follows a minimal **Dark OLED Specification** engineered to prevent burn-i
 │   └── wasm/jixen_core.wasm    # Compiled wasm32 core
 ├── rust/
 │   └── jixen-core/             # Rust crate (3DES-ECB, M3U parser, search scorer)
+├── android/
+│   ├── app/src/main/cpp/       # JNI bridge for embedded nodejs-mobile (libnode.so)
+│   ├── app/src/main/java/      # MainActivity, NodeRuntime, LocalAssetServer, ExoPlayerController
+│   ├── app/src/main/res/       # TV banner, adaptive launcher icons & network config
+│   └── README.md               # Android TV & mobile build guide
 ├── scripts/
 │   ├── dev_emulator.py         # Fullscreen LAN TV emulator w/ floating remote & trackpad
 │   ├── build_wgt.py            # Deterministic Jixen-unsigned.wgt packager
 │   ├── build_ipk.py            # Deterministic Jixen.ipk multi-platform packager
+│   ├── build_apk.py            # Universal Android APK builder (nodejs-mobile + ExoPlayer)
 │   ├── sync_upstream.py        # Automated seed & protocol config updater
 │   ├── format_js.js            # Token-verified JS formatter
 │   ├── test_ci.js              # Unified CI verification suite
 │   └── test_wasm_and_service.js# Rust WASM parity & benchmark runner
 └── .github/workflows/
-    ├── ci.yml                  # Push/PR verification pipeline
+    ├── ci.yml                  # Push/PR verification pipeline (WGT, IPK & APK)
     └── auto-sync.yml           # Scheduled sync, WASM build & Release publisher
 ```
 
@@ -125,7 +131,7 @@ python3 scripts/dev_emulator.py --lan --port 8080
 
 - **Fullscreen stage (`100dvw × 100dvh`)** with auto-hiding top-right toolbar.
 - **Floating draggable D-Pad remote**, **transparent gesture trackpad**, and **clean mode**.
-- Built-in reverse proxy to the local Node service (`127.0.0.1:18550`), live client log viewer, and screenshot helper.
+- Built-in reverse proxy to the local Node service (`127.0.0.1:18560`), live client log viewer, and screenshot helper.
 
 ---
 
@@ -151,23 +157,26 @@ node scripts/test_wasm_and_service.js
 
 ## Multi-Platform Packaging
 
-Generate deterministic release packages for both Smart TV packaging formats from the same codebase (zero external SDK required):
+Generate release packages for all three platforms (Samsung Smart TV, LG Smart TV, and Android TV / Google TV / Fire TV / mobile & tablet) from the same codebase:
 
 ```bash
-# WGT package
+# WGT package (Samsung Tizen — zero external SDK required)
 python3 scripts/build_wgt.py --out Jixen-unsigned.wgt --update-manifests
 
-# IPK package
+# IPK package (LG — zero external SDK required)
 python3 scripts/build_ipk.py --out Jixen.ipk --update-manifests
+
+# Universal APK (Android TV & Mobile — embeds nodejs-mobile + Media3 ExoPlayer)
+python3 scripts/build_apk.py --out Jixen.apk --update-manifests
 ```
 
-Runtime adapters (`js/boot.js`, `js/platform-bridge.js`, and `service/local-bus.js`) automatically detect the host TV's native service bus or fall back cleanly to the hardened local HTTP RPC bus (`127.0.0.1:18550`). Development files (`scripts/`, `rust/`, `.github/`, documentation, and root manifests) are automatically excluded from both archives.
+Runtime adapters (`js/boot.js`, `js/platform-bridge.js`, `js/native-player.js`, and `service/local-bus.js`) automatically detect the host runtime (native TV service bus, embedded Android `nodejs-mobile` + Media3 ExoPlayer, or hardened local HTTP RPC bus on `127.0.0.1:18550`). Mutable service files respect `JIXEN_DATA_DIR` for Android's app-private storage. Development files (`scripts/`, `rust/`, `android/`, `.github/`, documentation, and root manifests) are automatically excluded from TV archives. See [android/README.md](android/README.md) for Android build requirements, ABI flags, and optional release signing.
 
 ---
 
 ## Auto-Sync Pipeline
 
-1. **Scheduled Workflow (`.github/workflows/auto-sync.yml`):** Updates seeds, protocol parameters, `jixen_core.wasm`, and publishes `Jixen-unsigned.wgt` to Releases every 6 hours.
+1. **Scheduled Workflow (`.github/workflows/auto-sync.yml`):** Updates seeds, protocol parameters, `jixen_core.wasm`, and publishes `Jixen-unsigned.wgt`, `Jixen.ipk`, and `Jixen.apk` to Releases every 6 hours.
 2. **Hot Remote Config (`service/remote-config.js`):** Pulls updated endpoint parameters on launch and every 6 hours without requiring app reinstallation.
 3. **Silent App Refresh (`js/platform-bridge.js`):** Refreshes configuration and catalog data automatically in the background while idle.
 

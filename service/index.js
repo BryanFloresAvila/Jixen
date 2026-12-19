@@ -2,7 +2,13 @@
 try {
   require("./des3-shim").patchCrypto()
 } catch (_e) {}
-var Service = require("./local-bus"), pkg = require("./package.json"), fs = require("fs"), urlmod = require("./url-compat"), loadErrors = {};
+var Service = require("./local-bus"), pkg = require("./package.json"), fs = require("fs"), os = require("os"), path = require("path"), urlmod = require("./url-compat"), loadErrors = {};
+var DATA_DIR = process.env.JIXEN_DATA_DIR || os.tmpdir && os.tmpdir() || "/tmp", PROXY_FILE = path.join(DATA_DIR, "jixen-proxy.json");
+try {
+  DATA_DIR && !fs.existsSync(DATA_DIR) && fs.mkdirSync(DATA_DIR, {
+    recursive: !0
+  })
+} catch (_e) {}
 var errorRing = function() { try { return require("./error-ring") } catch (_e) { return null } }();
 function loadModule(e) {
   try {
@@ -21,7 +27,7 @@ remoteConfig && remoteConfig.init && remoteConfig.init(function(e) {
   provider && provider.applyRemoteConfig && provider.applyRemoteConfig(e)
 });
 try {
-  var savedProxy = JSON.parse(fs.readFileSync("/tmp/jixen-proxy.json", "utf8"));
+  var savedProxy = JSON.parse(fs.readFileSync(PROXY_FILE, "utf8"));
   savedProxy && savedProxy.url && upstream && upstream.configure(savedProxy.url)
 } catch (e) {}
 try {
@@ -120,7 +126,7 @@ var httpMethods = {}, httpApiStarted = !1, lunaRegister = service.register;
 function isAllowedOrigin(o) {
   if (!o)return!0;
   var s = String(o).trim().toLowerCase();
-  return"null" === s || 0 === s.indexOf("file://") || /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(s)
+  return"null" === s || 0 === s.indexOf("file://") || 0 === s.indexOf("widget://") || 0 === s.indexOf("app://") || /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(s)
 }
 function startHttpApi() {
   if (!httpApiStarted) {
@@ -172,8 +178,8 @@ function startHttpApi() {
     });
     r.on("error", function(e) {
       console.log("[jixen-service] api local: "+(e && e.message || e))
-    }), r.listen(8910, "127.0.0.1", function() {
-      console.log("[jixen-service] api local escuchando en 127.0.0.1:8910")
+    }), r.listen(8920, "127.0.0.1", function() {
+      console.log("[jixen-service] api local escuchando en 127.0.0.1:8920")
     })
   }
 }
@@ -224,7 +230,7 @@ service.register = function(e, r) {
 }), service.register("setProxy", function(e) {
   if (needModule(e, upstream, "./upstream")) {
     var r = e.payload || {}, s = String(null == r.url ? "": r.url).replace(/^\s+|\s+$/g, "");if (s && !upstream.parse(s))return fail(e, new Error("Dirección de proxy inválida. Usa http://usuario:clave@host:puerto"));upstream.configure(s);try {
-      fs.writeFileSync("/tmp/jixen-proxy.json", JSON.stringify({
+      fs.writeFileSync(PROXY_FILE, JSON.stringify({
         url: s
       }))
     } catch (e) {} console.log("[jixen-service] upstream proxy "+(s ? "enabled: "+upstream.describe().host+":"+upstream.describe().port: "cleared")), e.respond({

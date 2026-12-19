@@ -165,12 +165,14 @@ async function checkOriginAllowlist() {
   for (const [label, hdrs] of [
     ["null", { Origin: "null" }],
     ["empty", {}],
-    ["localhost", { Origin: "http://localhost:8080" }]
+    ["localhost", { Origin: "http://localhost:8080" }],
+    ["widget", { Origin: "widget://JixenTV001" }],
+    ["app", { Origin: "app://jixen" }]
   ]) {
     const ok = await httpGet(freePort, "/health", hdrs);
     assert.strictEqual(ok.status, 200, `Expected 200 for ${label} Origin, got ${ok.status}`);
   }
-  pass("local-bus Origin allowlist passed (evil -> 403; null/empty/localhost -> 200)");
+  pass("local-bus Origin allowlist passed (evil -> 403; null/empty/localhost/widget/app -> 200)");
 }
 
 function encodePts(pts) {
@@ -439,6 +441,69 @@ print("IPK OK", len(raw), len(names))
   pass("IPK build & POSIX ar/tar validation passed (appinfo, packageinfo, services, stripped HTML)");
 }
 
+function checkAndroidSupport() {
+  const mustExist = [
+    "android/settings.gradle.kts",
+    "android/build.gradle.kts",
+    "android/app/build.gradle.kts",
+    "android/app/src/main/AndroidManifest.xml",
+    "android/app/src/main/cpp/CMakeLists.txt",
+    "android/app/src/main/cpp/native-lib.cpp",
+    "android/app/src/main/java/app/jixen/media/MainActivity.kt",
+    "android/app/src/main/java/app/jixen/media/NodeRuntime.kt",
+    "android/app/src/main/java/app/jixen/media/LocalAssetServer.kt",
+    "android/app/src/main/java/app/jixen/media/ExoPlayerController.kt",
+    "android/app/src/main/res/drawable/tv_banner.xml",
+    "android/app/src/main/res/xml/network_security_config.xml",
+    "android/README.md"
+  ];
+  for (const rel of mustExist) {
+    assert(fs.existsSync(path.join(ROOT, rel)), `Missing Android file: ${rel}`);
+  }
+
+  const manifestXml = fs.readFileSync(path.join(ROOT, "android/app/src/main/AndroidManifest.xml"), "utf8");
+  assert(manifestXml.includes("android.intent.category.LEANBACK_LAUNCHER"), "AndroidManifest missing LEANBACK_LAUNCHER");
+  assert(manifestXml.includes("android.intent.category.LAUNCHER"), "AndroidManifest missing LAUNCHER");
+  assert(manifestXml.includes("@drawable/tv_banner"), "AndroidManifest missing tv_banner");
+  assert(manifestXml.includes("@xml/network_security_config"), "AndroidManifest missing network_security_config");
+
+  const gradleSrc = fs.readFileSync(path.join(ROOT, "android/app/build.gradle.kts"), "utf8");
+  assert(gradleSrc.includes('applicationId = "app.jixen.media"'), "app/build.gradle.kts applicationId mismatch");
+
+  const bootSrc = fs.readFileSync(path.join(ROOT, "js/boot.js"), "utf8");
+  assert(bootSrc.includes("JixenAndroid") && bootSrc.includes("isAndroid"), "js/boot.js missing Android host detection");
+
+  const bridgeSrc = fs.readFileSync(path.join(ROOT, "js/platform-bridge.js"), "utf8");
+  assert(bridgeSrc.includes("JixenAndroid") && bridgeSrc.includes("ensureService"), "js/platform-bridge.js missing Android ensureService hook");
+
+  const playerSrc = fs.readFileSync(path.join(ROOT, "js/native-player.js"), "utf8");
+  assert(playerSrc.includes("JixenAndroidPlayer") && playerSrc.includes("__jixenAndroidPlayerEvent"), "js/native-player.js missing Android ExoPlayer bridge");
+
+  for (const svcFile of ["service/provider.js", "service/index.js", "service/remote-config.js"]) {
+    const src = fs.readFileSync(path.join(ROOT, svcFile), "utf8");
+    assert(src.includes("JIXEN_DATA_DIR"), `${svcFile} must honor JIXEN_DATA_DIR`);
+  }
+
+  const assetsWeb = path.join(ROOT, "android/app/src/main/assets/web");
+  const assetsSvc = path.join(ROOT, "android/app/src/main/assets/service");
+  try {
+    execFileSync("python3", [path.join(ROOT, "scripts/build_apk.py"), "--sync-assets-only"], { stdio: "pipe", timeout: 20000 });
+    const webIndex = fs.readFileSync(path.join(assetsWeb, "index.html"), "utf8");
+    assert(!webIndex.includes("$WEBAPIS") && !webIndex.includes('type="module"'), "WGT-only script leaked into Android assets/web/index.html");
+    const svcManifest = JSON.parse(fs.readFileSync(path.join(assetsSvc, "service-manifest.json"), "utf8"));
+    assert(Array.isArray(svcManifest.files), "service-manifest.json missing files array");
+    assert(svcManifest.files.includes("index.js"), "service-manifest.json missing index.js");
+    assert(svcManifest.files.includes("wasm/jixen_core.wasm"), "service-manifest.json missing wasm/jixen_core.wasm");
+    assert(!svcManifest.files.includes("entry.js"), "service-manifest.json must exclude WGT-only entry.js");
+    assert(typeof svcManifest.sha256 === "string" && svcManifest.sha256.length === 64, "service-manifest.json invalid sha256");
+  } finally {
+    fs.rmSync(assetsWeb, { recursive: true, force: true });
+    fs.rmSync(assetsSvc, { recursive: true, force: true });
+  }
+
+  pass("Android support & asset sync check passed (manifest, bridges, JIXEN_DATA_DIR, stripped HTML, service-manifest)");
+}
+
 (async () => {
   checkJsSyntax();
   checkCssAudit();
@@ -450,6 +515,7 @@ print("IPK OK", len(raw), len(names))
   checkErrorRing();
   checkZeroDeprecations();
   checkIpkBuild();
+  checkAndroidSupport();
   await checkTsIndexer();
   await checkProxySsrf();
   await checkOriginAllowlist();
