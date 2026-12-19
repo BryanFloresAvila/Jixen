@@ -1,4 +1,4 @@
-package app.jixen.media
+package app.jixen.media.server
 
 import android.content.res.AssetManager
 import android.util.Log
@@ -18,11 +18,10 @@ import java.util.concurrent.atomic.AtomicBoolean
 class LocalAssetServer(
     private val assets: AssetManager,
     private val assetRoot: String = "web",
-    private val preferredPort: Int = 18551
+    private val preferredPort: Int = 18551,
 ) {
     private val running = AtomicBoolean(false)
     private var serverSocket: ServerSocket? = null
-    private var acceptThread: Thread? = null
     private var workers: ExecutorService? = null
 
     @Volatile
@@ -43,15 +42,13 @@ class LocalAssetServer(
         running.set(true)
         workers = Executors.newFixedThreadPool(4)
 
-        acceptThread = Thread({
+        Thread({
             while (running.get()) {
                 try {
                     val client = socket.accept()
                     workers?.execute { handleClient(client) }
                 } catch (_: Throwable) {
-                    if (running.get()) {
-                        Log.w(TAG, "Asset server accept interrupted")
-                    }
+                    if (running.get()) Log.w(TAG, "Asset server accept interrupted")
                 }
             }
         }, "jixen-asset-server").apply {
@@ -65,14 +62,10 @@ class LocalAssetServer(
 
     fun stop() {
         running.set(false)
-        try {
-            serverSocket?.close()
-        } catch (_: Throwable) {
-        }
+        try { serverSocket?.close() } catch (_: Throwable) {}
         serverSocket = null
         workers?.shutdownNow()
         workers = null
-        acceptThread = null
     }
 
     private fun handleClient(socket: Socket) {
@@ -83,7 +76,6 @@ class LocalAssetServer(
                 val out = BufferedOutputStream(sock.getOutputStream())
 
                 val requestLine = readLine(input) ?: return
-                // Drain remaining request headers.
                 while (true) {
                     val line = readLine(input) ?: break
                     if (line.isEmpty()) break
@@ -102,21 +94,15 @@ class LocalAssetServer(
                 }
 
                 val rawTarget = parts[1].substringBefore('?').substringBefore('#')
-                val decoded = try {
-                    URLDecoder.decode(rawTarget, "UTF-8")
-                } catch (_: Throwable) {
-                    rawTarget
-                }
-
+                val decoded = try { URLDecoder.decode(rawTarget, "UTF-8") } catch (_: Throwable) { rawTarget }
                 val normalized = normalizePath(decoded)
                 if (normalized == null) {
                     sendText(out, 403, "Forbidden", "Forbidden path")
                     return
                 }
 
-                val assetPath = "$assetRoot/$normalized"
                 val bytes = try {
-                    assets.open(assetPath).use { it.readBytes() }
+                    assets.open("$assetRoot/$normalized").use { it.readBytes() }
                 } catch (_: FileNotFoundException) {
                     sendText(out, 404, "Not Found", "Not found: $normalized")
                     return
@@ -138,12 +124,9 @@ class LocalAssetServer(
                     append("Connection: close\r\n\r\n")
                 }
                 out.write(header.toByteArray(Charsets.US_ASCII))
-                if (method != "HEAD") {
-                    out.write(bytes)
-                }
+                if (method != "HEAD") out.write(bytes)
                 out.flush()
             } catch (_: Throwable) {
-                // Client disconnected or timeout.
             }
         }
     }
@@ -153,9 +136,7 @@ class LocalAssetServer(
         var sawAny = false
         while (true) {
             val ch = input.read()
-            if (ch == -1) {
-                return if (sawAny) baos.toString("UTF-8") else null
-            }
+            if (ch == -1) return if (sawAny) baos.toString("UTF-8") else null
             sawAny = true
             if (ch == '\n'.code) break
             if (ch != '\r'.code) {
@@ -170,15 +151,13 @@ class LocalAssetServer(
         if (raw.contains('\u0000') || raw.contains('\\')) return null
         val trimmed = raw.trimStart('/')
         val target = if (trimmed.isEmpty()) "index.html" else trimmed
-        val segments = target.split('/')
-        val out = ArrayList<String>(segments.size)
-        for (seg in segments) {
+        val out = ArrayList<String>()
+        for (seg in target.split('/')) {
             if (seg.isEmpty() || seg == ".") continue
             if (seg == "..") return null
             out.add(seg)
         }
-        if (out.isEmpty()) return "index.html"
-        return out.joinToString("/")
+        return if (out.isEmpty()) "index.html" else out.joinToString("/")
     }
 
     private fun sendText(out: BufferedOutputStream, code: Int, reason: String, body: String) {

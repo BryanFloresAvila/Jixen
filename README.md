@@ -101,15 +101,15 @@ Jixen follows a minimal **Dark OLED Specification** engineered to prevent burn-i
 ├── rust/
 │   └── jixen-core/             # Rust crate (3DES-ECB, M3U parser, search scorer)
 ├── android/
-│   ├── app/src/main/cpp/       # JNI bridge for embedded nodejs-mobile (libnode.so)
-│   ├── app/src/main/java/      # MainActivity, NodeRuntime, LocalAssetServer, ExoPlayerController
+│   ├── app/src/main/java/      # Native Kotlin Clean Architecture (domain, data, server, player, presentation, di)
 │   ├── app/src/main/res/       # TV banner, adaptive launcher icons & network config
+│   ├── app/src/test/           # Pure Kotlin JVM unit tests (3DES, signO3, SSRF, M3U, HLS)
 │   └── README.md               # Android TV & mobile build guide
 ├── scripts/
 │   ├── dev_emulator.py         # Fullscreen LAN TV emulator w/ floating remote & trackpad
 │   ├── build_wgt.py            # Deterministic Jixen-unsigned.wgt packager
 │   ├── build_ipk.py            # Deterministic Jixen.ipk multi-platform packager
-│   ├── build_apk.py            # Universal Android APK builder (nodejs-mobile + ExoPlayer)
+│   ├── build_apk.py            # Lightweight universal Android APK builder (~4–6 MB native Kotlin)
 │   ├── sync_upstream.py        # Automated seed & protocol config updater
 │   ├── format_js.js            # Token-verified JS formatter
 │   ├── test_ci.js              # Unified CI verification suite
@@ -166,11 +166,11 @@ python3 scripts/build_wgt.py --out Jixen-unsigned.wgt --update-manifests
 # IPK package (LG — zero external SDK required)
 python3 scripts/build_ipk.py --out Jixen.ipk --update-manifests
 
-# Universal APK (Android TV & Mobile — embeds nodejs-mobile + Media3 ExoPlayer)
+# Universal APK (Android TV & Mobile — native Kotlin Clean Architecture + Media3 ExoPlayer, ~4–6 MB)
 python3 scripts/build_apk.py --out Jixen.apk --update-manifests
 ```
 
-Runtime adapters (`js/boot.js`, `js/platform-bridge.js`, `js/native-player.js`, and `service/local-bus.js`) automatically detect the host runtime (native TV service bus, embedded Android `nodejs-mobile` + Media3 ExoPlayer, or hardened local HTTP RPC bus on `127.0.0.1:18550`). Mutable service files respect `JIXEN_DATA_DIR` for Android's app-private storage. Development files (`scripts/`, `rust/`, `android/`, `.github/`, documentation, and root manifests) are automatically excluded from TV archives. See [android/README.md](android/README.md) for Android build requirements, ABI flags, and optional release signing.
+Runtime adapters (`js/boot.js`, `js/platform-bridge.js`, `js/native-player.js`, and `service/local-bus.js`) automatically detect the host runtime (native TV service bus, native Kotlin RPC bus + Media3 ExoPlayer on Android, or hardened local HTTP RPC bus on `127.0.0.1:18560`). Mutable service files respect `JIXEN_DATA_DIR`. Samsung (`.wgt`) and LG (`.ipk`) continue using `service/` (Node.js + `jixen_core.wasm`) unchanged, while Android runs its lightweight native Kotlin backend with zero `libnode.so`/NDK overhead. Development files (`scripts/`, `rust/`, `android/`, `.github/`, documentation, and root manifests) are automatically excluded from TV archives. See [android/README.md](android/README.md) for Android build requirements and optional release signing.
 
 ---
 

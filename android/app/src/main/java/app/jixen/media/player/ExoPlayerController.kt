@@ -1,4 +1,4 @@
-package app.jixen.media
+package app.jixen.media.player
 
 import android.app.Activity
 import android.os.Handler
@@ -25,7 +25,7 @@ import java.util.Locale
 class ExoPlayerController(
     private val activity: Activity,
     private val playerView: PlayerView,
-    private val onEvent: (type: String, arg1: String, arg2: String) -> Unit
+    private val onEvent: (type: String, arg1: String, arg2: String) -> Unit,
 ) {
     private val mainHandler = Handler(Looper.getMainLooper())
     private var player: ExoPlayer? = null
@@ -37,7 +37,7 @@ class ExoPlayerController(
             val p = player ?: return
             if (!active) return
             try {
-                val posSec = (p.currentPosition.coerceAtLeast(0L)) / 1000.0
+                val posSec = p.currentPosition.coerceAtLeast(0L) / 1000.0
                 val rawDur = p.duration
                 val durSec = if (rawDur != C.TIME_UNSET && rawDur > 0L) rawDur / 1000.0 else 0.0
                 onEvent("timeupdate", posSec.toString(), durSec.toString())
@@ -51,10 +51,7 @@ class ExoPlayerController(
         override fun onPlaybackStateChanged(playbackState: Int) {
             val p = player ?: return
             when (playbackState) {
-                Player.STATE_BUFFERING -> {
-                    if (active) onEvent("buffering", "true", "")
-                }
-
+                Player.STATE_BUFFERING -> if (active) onEvent("buffering", "true", "")
                 Player.STATE_READY -> {
                     if (!active) return
                     onEvent("buffering", "false", "")
@@ -65,15 +62,11 @@ class ExoPlayerController(
                         startTicker()
                     }
                 }
-
                 Player.STATE_ENDED -> {
                     stopTicker()
                     if (active) onEvent("ended", "", "")
                 }
-
-                Player.STATE_IDLE -> {
-                    stopTicker()
-                }
+                Player.STATE_IDLE -> stopTicker()
             }
         }
 
@@ -92,7 +85,6 @@ class ExoPlayerController(
 
     private fun ensurePlayer(): ExoPlayer {
         player?.let { return it }
-
         val httpFactory = DefaultHttpDataSource.Factory()
             .setAllowCrossProtocolRedirects(true)
             .setConnectTimeoutMs(15_000)
@@ -140,12 +132,9 @@ class ExoPlayerController(
                 if (lower.contains(".m3u8") || lower.contains("/stream.m3u8")) {
                     itemBuilder.setMimeType(MimeTypes.APPLICATION_M3U8)
                 }
-
                 exo.setMediaItem(itemBuilder.build())
                 exo.prepare()
-                if (mode != "live" && startSec > 3) {
-                    exo.seekTo(startSec * 1000L)
-                }
+                if (mode != "live" && startSec > 3) exo.seekTo(startSec * 1000L)
                 exo.playWhenReady = true
                 onEvent("buffering", "true", "")
             } catch (t: Throwable) {
@@ -192,27 +181,22 @@ class ExoPlayerController(
         mainHandler.post {
             val p = player ?: return@post
             if (!active) return@post
-            val targetMs = (sec.coerceAtLeast(0)) * 1000L
-            p.seekTo(targetMs)
+            p.seekTo(sec.coerceAtLeast(0) * 1000L)
         }
     }
 
     fun setAspect(mode: String) {
         mainHandler.post {
-            val resizeMode = when (mode.lowercase(Locale.ROOT)) {
+            playerView.resizeMode = when (mode.lowercase(Locale.ROOT)) {
                 "full", "cover" -> AspectRatioFrameLayout.RESIZE_MODE_ZOOM
                 "16:9", "16-9" -> AspectRatioFrameLayout.RESIZE_MODE_FILL
-                "4:3", "4-3", "normal", "contain" -> AspectRatioFrameLayout.RESIZE_MODE_FIT
                 else -> AspectRatioFrameLayout.RESIZE_MODE_FIT
             }
-            playerView.resizeMode = resizeMode
         }
     }
 
     fun stop() {
-        mainHandler.post {
-            stopInternal()
-        }
+        mainHandler.post { stopInternal() }
     }
 
     fun getState(): String {

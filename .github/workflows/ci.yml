@@ -24,7 +24,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run Jixen CI checks (syntax, CSS, security, brand hygiene, SSRF, Origin, TS indexer, Android assets)
+      - name: Run Jixen CI checks (syntax, CSS, security, brand hygiene, SSRF, Origin, TS indexer, Android Clean Architecture)
         run: node scripts/test_ci.js
 
       - name: Run Rust WASM parity & benchmarks
@@ -37,7 +37,7 @@ jobs:
 
   android:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -58,35 +58,35 @@ jobs:
         with:
           gradle-version: "8.11.1"
 
-      - name: Cache nodejs-mobile prebuilt archive
-        uses: actions/cache@v4
-        with:
-          path: android/.cache
-          key: nodejs-mobile-v18.20.4-android
+      - name: Sync Android assets & run JVM unit tests
+        run: |
+          python3 scripts/build_apk.py --sync-assets-only
+          gradle -p android :app:testDebugUnitTest --no-daemon
 
-      - name: Build Jixen APK
+      - name: Build lightweight universal Jixen APK
         run: python3 scripts/build_apk.py --out /tmp/Jixen-ci.apk
 
-      - name: Verify APK contents
+      - name: Verify APK contents & lightweight size (< 15 MB, zero libnode.so)
         run: |
           python3 -c '
-          import sys, zipfile
-          with zipfile.ZipFile("/tmp/Jixen-ci.apk", "r") as zf:
+          import os, sys, zipfile
+          apk = "/tmp/Jixen-ci.apk"
+          size = os.path.getsize(apk)
+          with zipfile.ZipFile(apk, "r") as zf:
               names = set(zf.namelist())
           must = [
               "AndroidManifest.xml",
               "classes.dex",
-              "lib/arm64-v8a/libnode.so",
-              "lib/armeabi-v7a/libnode.so",
-              "lib/arm64-v8a/libjixen_node_bridge.so",
-              "lib/armeabi-v7a/libjixen_node_bridge.so",
               "assets/web/index.html",
-              "assets/service/index.js",
-              "assets/service/wasm/jixen_core.wasm",
-              "assets/service/service-manifest.json",
+              "assets/config/seeds-fallback.json",
           ]
           missing = [m for m in must if m not in names]
           if missing:
               sys.exit(f"Missing in APK: {missing}")
-          print(f"APK OK: {len(names)} entries verified")
+          node_libs = [n for n in names if "libnode.so" in n]
+          if node_libs:
+              sys.exit(f"Unexpected libnode.so in native APK: {node_libs}")
+          if size > 15 * 1024 * 1024:
+              sys.exit(f"APK unexpectedly large: {size} bytes")
+          print(f"APK OK: {size} bytes ({size / 1048576:.2f} MB), {len(names)} entries, zero libnode.so")
           '

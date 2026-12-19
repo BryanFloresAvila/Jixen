@@ -27,10 +27,6 @@ fun versionToCode(version: String): Int {
 
 val jixenVersionName = readWidgetVersion()
 val jixenVersionCode = versionToCode(jixenVersionName)
-val jixenAbis = (project.findProperty("jixenAbis") as? String ?: "arm64-v8a,armeabi-v7a")
-    .split(",")
-    .map { it.trim() }
-    .filter { it.isNotEmpty() }
 
 android {
     namespace = "app.jixen.media"
@@ -42,35 +38,9 @@ android {
         targetSdk = 34
         versionCode = jixenVersionCode
         versionName = jixenVersionName
-
-        ndk {
-            abiFilters += jixenAbis
-        }
-
-        externalNativeBuild {
-            cmake {
-                arguments += listOf("-DANDROID_STL=c++_shared")
-            }
-        }
-    }
-
-    externalNativeBuild {
-        cmake {
-            path = file("src/main/cpp/CMakeLists.txt")
-            version = "3.22.1"
-        }
-    }
-
-    sourceSets {
-        getByName("main") {
-            jniLibs.srcDirs("src/main/jniLibs", "../libnode/bin")
-        }
     }
 
     packaging {
-        jniLibs {
-            useLegacyPackaging = true
-        }
         resources {
             excludes += setOf(
                 "/META-INF/{AL2.0,LGPL2.1}",
@@ -131,6 +101,10 @@ android {
     kotlinOptions {
         jvmTarget = "17"
     }
+
+    testOptions {
+        unitTests.isReturnDefaultValues = true
+    }
 }
 
 dependencies {
@@ -143,4 +117,11 @@ dependencies {
     implementation("androidx.media3:media3-exoplayer-hls:1.5.1")
     implementation("androidx.media3:media3-ui:1.5.1")
     implementation("androidx.media3:media3-datasource:1.5.1")
+
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
+
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20240303")
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.9.0")
 }

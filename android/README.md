@@ -1,34 +1,63 @@
 # Jixen for Android (TV, Google TV, Fire TV & Mobile/Tablet)
 
-Universal Android shell (`app.jixen.media`) that reuses 100% of Jixen's Dark OLED web UI, Node.js `service/` layer, and Rust WebAssembly core (`jixen_core.wasm`).
+Lightweight universal Android app (`app.jixen.media`, **~4–6 MB**, zero `libnode.so`, zero NDK/C++) built with **Clean Architecture** in native Kotlin, reusing 100% of Jixen's Dark OLED web UI (`index.html`, `css/`, `js/`).
 
 ## Architecture
 
-- **Embedded Node.js Runtime (`NodeRuntime.kt` + `cpp/native-lib.cpp`)**: Bundles `nodejs-mobile` v18.20.4 (`libnode.so`) and executes `assets/service/index.js` in-process on `http://127.0.0.1:18550` with `JIXEN_DATA_DIR` pointed to app-private `filesDir/jixen-data`.
-- **Local Asset Server (`LocalAssetServer.kt`)**: Serves `assets/web/` from `http://127.0.0.1:18551` (ephemeral fallback) into a fullscreen transparent `WebView`, keeping `Origin` inside the service allowlist and preserving `localStorage`.
-- **Hardware Video Engine (`ExoPlayerController.kt`)**: AndroidX Media3 ExoPlayer (`1.5.1`, HLS + progressive/MPEG-TS + MediaCodec) rendered on a `PlayerView` behind the transparent `WebView`, controlled via `window.JixenAndroidPlayer` inside `js/native-player.js`, with automatic fallback to HTML5 `<video>` + `hls.js`.
-- **Universal Launcher & Input**: Declares both `CATEGORY_LEANBACK_LAUNCHER` (with 320×180 vector `tv_banner.xml`) and `CATEGORY_LAUNCHER` (adaptive icon + PNG fallback), with D-Pad, Back, Media, Channel, numeric key mapping, and touch support.
+```text
+app/src/main/java/app/jixen/media/
+├── JixenApplication.kt        # Application entry owning AppContainer lifecycle
+├── di/AppContainer.kt         # Dependency graph wiring domain -> data -> server
+├── domain/                    # Pure Kotlin (zero android.* imports, JVM-testable)
+│   ├── model/                 # Catalog, Live, Session & Diagnostic immutable models
+│   ├── crypto/                # PortalCipher (3DES-ECB/MD5/Base64URL) & LiveStreamSigner (signO3)
+│   ├── parser/                # M3uParser (#EXTINF / #EXTGRP)
+│   ├── security/              # SsrfGuard (IPv4/IPv6/hex-mapped) & OriginValidator
+│   ├── hls/                   # HlsManifestRewriter (child URLs, 24/7 trim, monotonic sequence)
+│   └── repository/            # Catalog, Live, Session & Config repository interfaces
+├── data/
+│   ├── storage/               # JsonFileStore (atomic file persistence)
+│   ├── diagnostics/           # ErrorRingBuffer (cap 50 + secret redaction)
+│   ├── config/                # PortalConfigStore (6h remote-config sync) & SeedStore
+│   ├── network/               # DohDnsResolver, HttpClientFactory & NetworkDiagnosticsRunner
+│   └── portal/                # PortalApiClient, SessionManager, TvPlusResolver, MovieZoneFallback, PortalCatalogRepository
+├── server/
+│   ├── LocalAssetServer.kt    # Loopback static UI server (127.0.0.1:18551)
+│   ├── MediaProxyServer.kt    # Loopback stream/HLS/subtitle/image proxy w/ CacheFly SNI & SSRF guard
+│   └── LocalRpcServer.kt      # Loopback JSON-RPC bus (127.0.0.1:18560) matching service/index.js
+├── player/
+│   └── ExoPlayerController.kt # Hardware AndroidX Media3 ExoPlayer (HLS/TS/MP4)
+└── presentation/
+    ├── MainActivity.kt        # Fullscreen PlayerView + transparent WebView host
+    ├── RemoteKeyMapper.kt     # Pure Android KeyEvent -> JS remote key mapper
+    └── WebViewBridge.kt       # @JavascriptInterface bridges (JixenAndroid + JixenAndroidPlayer)
+```
 
-## Building
+> **Samsung (`.wgt`) & LG (`.ipk`) remain untouched:** they continue using `service/` (Node.js + `jixen_core.wasm`).
+
+## Building & Testing
 
 From the repository root:
 
 ```bash
-# Sync web & service assets only (fast, no Android SDK required)
+# Sync shared web UI + seeds fallback only (no Android SDK required)
 python3 scripts/build_apk.py --sync-assets-only
 
-# Download nodejs-mobile v18.20.4 (cached in android/.cache/) and build release APK
+# Run pure Kotlin JVM unit tests (includes Node.js signO3 & 3DES parity vectors)
+gradle -p android :app:testDebugUnitTest --no-daemon
+
+# Build lightweight universal release APK (~4–6 MB)
 python3 scripts/build_apk.py --out Jixen.apk
 
-# Build debug APK or custom ABIs
-python3 scripts/build_apk.py --debug --abis arm64-v8a --out Jixen-debug.apk
+# Build debug APK
+python3 scripts/build_apk.py --debug --out Jixen-debug.apk
 ```
 
-Requires JDK 17, Gradle 8.11.1, Android SDK (API 35), NDK, and CMake 3.22.1.
+Requires JDK 17, Gradle 8.11.1, and Android SDK (API 35). **No NDK or CMake needed.**
 
 ## Release Signing (Optional)
 
-When all four environment variables are present, `app/build.gradle.kts` signs the release APK with your keystore; otherwise it falls back to the debug keystore so the APK remains directly installable:
+When all four environment variables are set, `app/build.gradle.kts` signs the release APK with your keystore; otherwise it falls back to the debug keystore so the APK remains directly installable:
 
 - `JIXEN_KEYSTORE_PATH`
 - `JIXEN_KEYSTORE_PASSWORD`
@@ -38,6 +67,5 @@ When all four environment variables are present, `app/build.gradle.kts` signs th
 ## Installing via ADB
 
 ```bash
-# Android TV / Google TV / Fire TV / Phone / Tablet
 adb install -r Jixen.apk
 ```

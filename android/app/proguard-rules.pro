@@ -3,5 +3,7 @@
     @android.webkit.JavascriptInterface <methods>;
 }
 
--keep class app.jixen.media.NodeRuntime { *; }
 -keep class androidx.media3.** { *; }
+-dontwarn okhttp3.**
+-dontwarn okio.**
+-dontwarn javax.annotation.**
