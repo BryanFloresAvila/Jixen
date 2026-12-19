@@ -14,6 +14,8 @@ import android.view.View
 import android.view.ViewGroup
 import android.webkit.ConsoleMessage
 import android.webkit.WebChromeClient
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -28,7 +30,6 @@ import androidx.media3.ui.PlayerView
 import app.jixen.media.BuildConfig
 import app.jixen.media.JixenApplication
 import app.jixen.media.player.ExoPlayerController
-import app.jixen.media.server.LocalAssetServer
 import org.json.JSONObject
 
 @UnstableApi
@@ -37,7 +38,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var playerView: PlayerView
     private lateinit var webView: WebView
     private lateinit var exoController: ExoPlayerController
-    private var assetServer: LocalAssetServer? = null
+    private var assetPort: Int = 18551
 
     @Volatile
     private var textInputActive: Boolean = false
@@ -97,8 +98,9 @@ class MainActivity : AppCompatActivity() {
 
         val container = (application as JixenApplication).container
         container.ensureStarted()
+        assetPort = container.assetServer.port.takeIf { it > 0 } ?: 18551
 
-        configureWebView(webView) { container.ensureStarted() }
+        configureWebView(webView, container)
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
@@ -106,16 +108,12 @@ class MainActivity : AppCompatActivity() {
             }
         })
 
-        val server = LocalAssetServer(assets, assetRoot = "web", preferredPort = 18551)
-        val port = server.start()
-        assetServer = server
-
-        webView.loadUrl("http://127.0.0.1:$port/index.html")
+        webView.loadUrl("http://127.0.0.1:$assetPort/index.html")
         webView.requestFocus()
     }
 
     @SuppressLint("SetJavaScriptEnabled")
-    private fun configureWebView(wv: WebView, ensureService: () -> Boolean) {
+    private fun configureWebView(wv: WebView, container: app.jixen.media.di.AppContainer) {
         val settings = wv.settings
         settings.javaScriptEnabled = true
         settings.domStorageEnabled = true
@@ -132,7 +130,18 @@ class MainActivity : AppCompatActivity() {
         settings.cacheMode = WebSettings.LOAD_DEFAULT
         settings.userAgentString = "${settings.userAgentString} JixenAndroid/${BuildConfig.VERSION_NAME}"
 
-        wv.webViewClient = object : WebViewClient() {}
+        wv.webViewClient = object : WebViewClient() {
+            override fun shouldInterceptRequest(
+                view: WebView?,
+                request: WebResourceRequest?,
+            ): WebResourceResponse? {
+                val uri = request?.url ?: return null
+                if (uri.scheme == "http" && uri.host == "127.0.0.1" && uri.port == assetPort) {
+                    return container.assetServer.intercept(uri.encodedPath ?: "/index.html")
+                }
+                return super.shouldInterceptRequest(view, request)
+            }
+        }
         wv.webChromeClient = object : WebChromeClient() {
             override fun onConsoleMessage(msg: ConsoleMessage): Boolean {
                 Log.d(TAG, "[JS:${msg.messageLevel()}] ${msg.message()}")
@@ -145,7 +154,7 @@ class MainActivity : AppCompatActivity() {
                 widthPx = { resources.displayMetrics.widthPixels },
                 heightPx = { resources.displayMetrics.heightPixels },
                 isTv = ::isTelevisionDevice,
-                ensureServiceStarted = ensureService,
+                ensureServiceStarted = { container.ensureStarted() },
                 onExit = { runOnUiThread { finishAffinity() } },
                 onTextInputChanged = { textInputActive = it },
             ),
@@ -217,8 +226,6 @@ class MainActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         exoController.release()
-        assetServer?.stop()
-        assetServer = null
         try { webView.destroy() } catch (_: Throwable) {}
         super.onDestroy()
     }

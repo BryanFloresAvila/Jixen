@@ -29,7 +29,6 @@ import org.json.JSONObject
 import java.io.BufferedInputStream
 import java.io.BufferedOutputStream
 import java.io.ByteArrayOutputStream
-import java.net.InetAddress
 import java.net.ServerSocket
 import java.net.Socket
 import java.net.URI
@@ -62,7 +61,7 @@ class LocalRpcServer(
     fun start() {
         if (running.get()) return
         val socket = try {
-            ServerSocket(port, 32, InetAddress.getLoopbackAddress())
+            LoopbackSockets.bind(port)
         } catch (t: Throwable) {
             errorRing.record("rpc.bind", t)
             Log.e(TAG, "Unable to bind RPC bus on 127.0.0.1:$port", t)

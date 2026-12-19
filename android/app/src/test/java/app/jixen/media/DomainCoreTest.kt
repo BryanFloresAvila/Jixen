@@ -9,6 +9,9 @@ import app.jixen.media.domain.parser.M3uParser
 import app.jixen.media.domain.security.OriginValidator
 import app.jixen.media.domain.security.SsrfGuard
 import app.jixen.media.presentation.RemoteKeyMapper
+import app.jixen.media.server.LoopbackSockets
+import java.net.Inet4Address
+import java.net.Socket
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -165,5 +168,22 @@ class DomainCoreTest {
         assertEquals(13, RemoteKeyMapper.map(23)?.code)   // DPAD_CENTER
         assertEquals(10252, RemoteKeyMapper.map(85)?.code) // MEDIA_PLAY_PAUSE
         assertNotNull(RemoteKeyMapper.map(166))            // CHANNEL_UP
+    }
+
+    @Test
+    fun loopbackSocketsBindIpv4() {
+        assertTrue(LoopbackSockets.IPV4_LOOPBACK is Inet4Address)
+        assertEquals("127.0.0.1", LoopbackSockets.IPV4_LOOPBACK.hostAddress)
+        LoopbackSockets.bind(0).use { server ->
+            val port = server.localPort
+            assertTrue(port > 0)
+            val acceptor = Thread {
+                server.accept().use { /* accepted */ }
+            }.apply { isDaemon = true; start() }
+            Socket("127.0.0.1", port).use { sock ->
+                assertTrue(sock.isConnected)
+            }
+            acceptor.join(2000)
+        }
     }
 }

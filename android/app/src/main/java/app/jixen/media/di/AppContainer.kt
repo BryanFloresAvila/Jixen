@@ -13,6 +13,7 @@ import app.jixen.media.data.portal.PortalCatalogRepository
 import app.jixen.media.data.portal.SessionManager
 import app.jixen.media.data.portal.TvPlusResolver
 import app.jixen.media.data.storage.JsonFileStore
+import app.jixen.media.server.LocalAssetServer
 import app.jixen.media.server.LocalRpcServer
 import app.jixen.media.server.MediaProxyServer
 import kotlinx.coroutines.CoroutineScope
@@ -23,6 +24,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import java.io.File
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 
 class AppContainer(context: Context) {
@@ -85,6 +88,7 @@ class AppContainer(context: Context) {
     )
     val diagnosticsRunner = NetworkDiagnosticsRunner(dnsResolver, httpFactory)
 
+    val assetServer = LocalAssetServer(appContext.assets, assetRoot = "web", preferredPort = 18551)
     val mediaProxyServer = MediaProxyServer(httpFactory, dnsResolver, errorRing)
     val localRpcServer = LocalRpcServer(
         catalogRepo = catalogRepository,
@@ -99,25 +103,39 @@ class AppContainer(context: Context) {
         errorRing = errorRing,
     )
 
-    fun ensureStarted(): Boolean {
-        if (!started.compareAndSet(false, true)) return true
-        mediaProxyServer.start()
-        localRpcServer.start()
+    private val serversReady = CountDownLatch(1)
 
-        bgScope.launch {
-            delay(500L)
-            while (isActive) {
-                try { configStore.refresh() } catch (_: Throwable) {}
-                delay(PortalConfigStore.REFRESH_INTERVAL_MS)
+    fun ensureStarted(): Boolean {
+        if (started.compareAndSet(false, true)) {
+            Thread({
+                try {
+                    try { assetServer.start() } catch (t: Throwable) { errorRing.record("asset.start", t) }
+                    try { mediaProxyServer.start() } catch (t: Throwable) { errorRing.record("proxy.start", t) }
+                    try { localRpcServer.start() } catch (t: Throwable) { errorRing.record("rpc.start", t) }
+                } finally {
+                    serversReady.countDown()
+                }
+            }, "jixen-servers-init").apply {
+                isDaemon = true
+                start()
+            }
+
+            bgScope.launch {
+                delay(500L)
+                while (isActive) {
+                    try { configStore.refresh() } catch (_: Throwable) {}
+                    delay(PortalConfigStore.REFRESH_INTERVAL_MS)
+                }
+            }
+            bgScope.launch {
+                delay(2_000L)
+                while (isActive) {
+                    try { seedStore.refreshSeeds() } catch (_: Throwable) {}
+                    delay(15 * 60_000L)
+                }
             }
         }
-        bgScope.launch {
-            delay(2_000L)
-            while (isActive) {
-                try { seedStore.refreshSeeds() } catch (_: Throwable) {}
-                delay(15 * 60_000L)
-            }
-        }
+        try { serversReady.await(2_000L, TimeUnit.MILLISECONDS) } catch (_: Throwable) {}
         return true
     }
 
@@ -125,5 +143,6 @@ class AppContainer(context: Context) {
         bgScope.cancel()
         localRpcServer.stop()
         mediaProxyServer.stop()
+        assetServer.stop()
     }
 }

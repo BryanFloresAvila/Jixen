@@ -2,11 +2,12 @@ package app.jixen.media.server
 
 import android.content.res.AssetManager
 import android.util.Log
+import android.webkit.WebResourceResponse
 import java.io.BufferedInputStream
 import java.io.BufferedOutputStream
+import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.FileNotFoundException
-import java.net.InetAddress
 import java.net.ServerSocket
 import java.net.Socket
 import java.net.URLDecoder
@@ -32,9 +33,9 @@ class LocalAssetServer(
         if (running.get() && port > 0) return port
 
         val socket = try {
-            ServerSocket(preferredPort, 32, InetAddress.getLoopbackAddress())
+            LoopbackSockets.bind(preferredPort)
         } catch (_: Throwable) {
-            ServerSocket(0, 32, InetAddress.getLoopbackAddress())
+            LoopbackSockets.bind(0)
         }
 
         serverSocket = socket
@@ -58,6 +59,53 @@ class LocalAssetServer(
 
         Log.i(TAG, "Local asset server listening on http://127.0.0.1:$port")
         return port
+    }
+
+    fun intercept(rawUrlPath: String): WebResourceResponse {
+        val rawTarget = rawUrlPath.substringBefore('?').substringBefore('#')
+        val decoded = try { URLDecoder.decode(rawTarget, "UTF-8") } catch (_: Throwable) { rawTarget }
+        val normalized = normalizePath(decoded)
+            ?: return WebResourceResponse(
+                "text/plain",
+                "utf-8",
+                403,
+                "Forbidden",
+                mapOf("Cache-Control" to "no-store"),
+                ByteArrayInputStream("Forbidden path".toByteArray(Charsets.UTF_8)),
+            )
+
+        val stream = try {
+            assets.open("$assetRoot/$normalized")
+        } catch (_: FileNotFoundException) {
+            return WebResourceResponse(
+                "text/plain",
+                "utf-8",
+                404,
+                "Not Found",
+                mapOf("Cache-Control" to "no-store"),
+                ByteArrayInputStream("Not found: $normalized".toByteArray(Charsets.UTF_8)),
+            )
+        }
+
+        val mime = guessMime(normalized)
+        val bareMime = mime.substringBefore(';').trim()
+        val encoding = if (mime.contains("charset=utf-8")) "utf-8" else null
+        val cacheControl = if (normalized.endsWith(".html") || normalized.endsWith(".json")) {
+            "no-store"
+        } else {
+            "public, max-age=3600"
+        }
+        return WebResourceResponse(
+            bareMime,
+            encoding,
+            200,
+            "OK",
+            mapOf(
+                "Cache-Control" to cacheControl,
+                "X-Content-Type-Options" to "nosniff",
+            ),
+            stream,
+        )
     }
 
     fun stop() {

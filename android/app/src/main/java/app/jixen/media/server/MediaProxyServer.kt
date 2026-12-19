@@ -16,7 +16,6 @@ import org.json.JSONObject
 import java.io.BufferedInputStream
 import java.io.BufferedOutputStream
 import java.io.ByteArrayOutputStream
-import java.net.InetAddress
 import java.net.ServerSocket
 import java.net.Socket
 import java.net.URI
@@ -77,7 +76,7 @@ class MediaProxyServer(
 
     fun start(): Int {
         if (running.get() && port > 0) return port
-        val socket = ServerSocket(0, 32, InetAddress.getLoopbackAddress())
+        val socket = LoopbackSockets.bind(0)
         serverSocket = socket
         port = socket.localPort
         running.set(true)
