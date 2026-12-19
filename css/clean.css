@@ -65,10 +65,6 @@
 .player-channels .pc-cat-pill.is-focused { background: #e50914; border-color: #fff; color: #fff; box-shadow: none; }
 .player-channels .pc-div { top: 144px; }
 .player-channels .pc-list { top: 146px; }
-.pc-search-box { position: absolute; z-index: 4; left: 16px; right: 16px; top: 84px; height: 58px; padding: 8px; display: flex; align-items: center; background: #1c1c1c; border: 1px solid #e50914; border-radius: 8px; }
-.pc-search-label { flex: 1; color: #aeb7c3; font-size: 15px; }
-.pc-search-input { width: 100%; height: 32px; margin-top: 2px; padding: 0 10px; border: 0; border-radius: 4px; background: #0f0f0f; color: #fff; font-size: 17px; outline: none; }
-.pc-search-input.is-focused { box-shadow: 0 0 0 2px #fff; }
 .player-channels { position: absolute; left: 0; top: 0; width: 760px; height: 1080px; -webkit-backdrop-filter: blur(28px); backdrop-filter: blur(28px); border-right: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 25px 0 70px rgba(0, 0, 0, 0.9); z-index: 100; }
 .screen:not(#screen-player) .player-channels,
 #screen-player:not(.is-active) .player-channels,
@@ -81,9 +77,9 @@
 .player-channels .pc-title-row { display: flex; align-items: center; margin-bottom: 0; }
 .player-channels .pc-title { position: static; font-size: 34px; font-weight: 900; color: #ffffff; letter-spacing: 0.5px; line-height: 1; height: auto; }
 .player-channels .pc-cat-badge { display: inline-block; margin-left: 16px; padding: 6px 18px; font-size: 22px; font-weight: 800; border-radius: 10px; background: rgba(229, 9, 20, 0.22); color: #ffffff; border: 1px solid rgba(229, 9, 20, 0.5); max-width: 320px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.player-channels .pc-toolbar { display: flex; align-items: center; gap: 10px; margin-top: 14px; width: 100%; }
-.player-channels .pc-toolbar-btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; height: 56px; line-height: 54px; padding: 0 10px; border-radius: 14px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); color: #ffffff; font-size: 22px; font-weight: 800; white-space: nowrap; outline: none; cursor: pointer; -webkit-transition: all 0.12s ease; transition: all 0.12s ease; box-sizing: border-box; }
-.player-channels .pc-toolbar-btn svg { display: inline-block; width: 24px; height: 24px; margin-right: 8px; vertical-align: middle; flex-shrink: 0; }
+.player-channels .pc-toolbar { display: flex; align-items: center; gap: 8px; margin-top: 14px; width: 100%; }
+.player-channels .pc-toolbar-btn { flex: 1; min-width: 0; display: inline-flex; align-items: center; justify-content: center; height: 52px; line-height: 1; padding: 0 8px; border-radius: 12px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); color: #ffffff; font-size: 18px; font-weight: 800; white-space: nowrap; outline: none; cursor: pointer; -webkit-transition: all 0.12s ease; transition: all 0.12s ease; box-sizing: border-box; }
+.player-channels .pc-toolbar-btn svg { display: inline-block; width: 20px; height: 20px; margin-right: 6px; vertical-align: middle; flex-shrink: 0; }
 .player-channels .pc-toolbar-btn span { white-space: nowrap; overflow: visible; }
 .player-channels .pc-toolbar-btn.is-focused { background: rgba(255, 255, 255, 0.25); color: #ffffff; border-color: #ffffff; outline: none; -webkit-transform: scale(1.025); transform: scale(1.025); box-shadow: 0 0 0 2px #ffffff, 0 6px 18px rgba(0, 0, 0, 0.6); }
 .player-channels .pc-toolbar-btn.is-active { background: rgba(229, 9, 20, 0.3); border-color: #e50914; color: #ffffff; }
@@ -119,10 +115,6 @@
 .player-channels .pc-menu .ic { display: none; }
 .player-channels .pc-menu .l1 { position: static; font-size: 22px; font-weight: 800; color: #ffffff; line-height: 1; height: auto; }
 .player-channels .pc-menu .l2 { position: static; font-size: 22px; font-weight: 700; color: #e5e7eb; line-height: 1; height: auto; }
-.pc-search-box { position: absolute; left: 20px; right: 20px; top: 176px; z-index: 20; padding: 18px 24px; background: rgba(20, 22, 28, 0.98); border-radius: 14px; border: 1px solid rgba(229, 9, 20, 0.8); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.85); }
-.pc-search-label { display: block; font-size: 20px; color: #b3b3b3; margin-bottom: 10px; font-weight: 700; }
-.pc-search-input { width: 100%; height: 52px; padding: 0 16px; background: #0b0c10; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 10px; color: #ffffff; font-size: 22px; outline: none; box-sizing: border-box; }
-.pc-search-input.is-focused { border-color: #e50914; box-shadow: 0 0 0 3px #ffffff; }
 .player-infobar { position: absolute; left: 0; right: 0; bottom: 0; width: 1920px; height: 180px; z-index: 90; box-sizing: border-box; }
 .player-infobar.is-active { display: block; }
 .pi-logo { position: absolute; left: 80px; top: 40px; width: 130px; height: 90px; background-size: contain; background-position: center; background-repeat: no-repeat; filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.8)); }
@@ -196,8 +188,6 @@
 .player-channels .pc-channel-fav { position: absolute; right: 18px; top: 50%; width: 48px; height: 48px; margin-top: -24px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #9aa0a8; font-size: 32px; line-height: 48px; text-align: center; outline: none; }
 .player-channels .pc-channel-fav.is-favorite { color: #ffcc00; text-shadow: 0 0 8px rgba(255, 204, 0, .5); }
 .player-channels .pc-channel-fav.is-focused { background: #e50914; color: #ffffff; box-shadow: 0 0 0 2px #ffffff; }
-.player-categories { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 500; background: rgba(10, 11, 14, 0.98); -webkit-backdrop-filter: blur(28px); backdrop-filter: blur(28px); padding: 0; box-sizing: border-box; }
-.player-categories.is-active { display: block; }
 .catalog-rail::-webkit-scrollbar { display: none; }
 .catalog-rail { scrollbar-width: none; -ms-overflow-style: none; }
 .poster.see-more { background: #1a1a1a url(../assets/original/common/bg_vod_more.png) center center / 100% 100% no-repeat; border: 2px solid rgba(212, 175, 55, .45); border-radius: 6px; text-align: center; display: -webkit-box; display: flex; -webkit-box-orient: vertical; -webkit-box-pack: center; flex-direction: column; justify-content: center; align-items: center; }

@@ -107,6 +107,7 @@
       screenWidth: 1920,
       screenHeight: 1080,
       country: country,
+      isNativeMediaHost: !!hostPalm,
       deviceInfo: JSON.stringify({ modelName: model, platformVersion: ver, screenWidth: 1920, screenHeight: 1080 }),
       exit: function () {
         try {

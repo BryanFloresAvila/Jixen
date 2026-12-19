@@ -402,11 +402,12 @@ service.register = function(e, r) {
     }, respond(e, null, i))
   }
 }), service.register("checkUpdate", function(e) {
-  if (needModule(e, updater, "./updater")) {
-    var r = pkg.version;updater.checkUpdate(r, function(r, s) {
-      if (r)return fail(e, r);respond(e, null, s)
-    })
-  }
+  if (!updater)return respond(e, null, {
+    hasUpdate: !1, version: pkg.version
+  });
+  var r = pkg.version;updater.checkUpdate(r, function(r, s) {
+    if (r)return fail(e, r);respond(e, null, s)
+  })
 }), service.register("applyUpdate", function(e) {
   if (needModule(e, updater, "./updater")) {
     var r = (e.payload || {}).ipkUrl;if (!r)return fail(e, new Error("URL de actualizacion no especificada"));var s = (e.payload || {}).targetVersion || (e.payload || {}).version || "";updater.applyUpdate(r, function(r, s, t) {

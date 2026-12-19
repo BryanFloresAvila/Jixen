@@ -312,6 +312,20 @@ function checkBrandAndVersion() {
     appSrc.includes("function _isBackKey") && appSrc.includes("10009 === code") && appSrc.includes('"Return" === key'),
     "js/app.js must handle Back keyCode 10009 and key 'Return' in _isBackKey"
   );
+  const bootSrc = fs.readFileSync(path.join(ROOT, "js/boot.js"), "utf8");
+  assert(
+    bootSrc.includes("isNativeMediaHost"),
+    "js/boot.js must expose isNativeMediaHost on JixenDevice"
+  );
+  assert(
+    appSrc.includes("isNativeMediaHost") && appSrc.includes("function openLiveSearch") && appSrc.includes("function _liveCatMeta") && appSrc.includes("pcat-tabs"),
+    "js/app.js must use isNativeMediaHost, openLiveSearch, _liveCatMeta, and pcat-tabs"
+  );
+  const htmlSrc = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  assert(
+    htmlSrc.includes('id="pcat-tabs"') && htmlSrc.includes('id="live-search-modal"'),
+    "index.html must include #pcat-tabs and #live-search-modal"
+  );
   pass(`Brand hygiene & v1.0.0 checks passed (${targets.length} files clean)`);
 }
 

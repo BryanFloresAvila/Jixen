@@ -212,15 +212,45 @@
     </div>
   </section>
 
-  <!-- Live column picker (Categorías de TV). Kept outside the player screen
+  <!-- Live column picker (Categorías y Países de TV). Kept outside the player screen
        so it can be opened from the live home screen or from inside the player. -->
   <div class="player-categories" id="player-categories">
     <div class="pcat-head">
-      <div class="pcat-title">Categorías de TV</div>
-      <div class="pcat-sub" id="pcat-sub"></div>
-      <div class="pcat-close focusable" id="pcat-close">‹ Volver</div>
+      <div class="pcat-head-copy">
+        <div class="pcat-title">Categorías y Países</div>
+        <div class="pcat-sub" id="pcat-sub"></div>
+      </div>
+      <button type="button" class="pcat-close focusable" id="pcat-close">‹ Volver</button>
     </div>
+    <div class="pcat-tabs" id="pcat-tabs" role="tablist"></div>
     <div class="pcat-grid scrollable" id="pcat-grid"></div>
+  </div>
+
+  <!-- Unified Live Channel Search Modal (usable from Live Home or Fullscreen Player). -->
+  <div class="live-search-modal" id="live-search-modal" role="dialog" aria-label="Buscar canales en vivo">
+    <div class="ls-shell">
+      <div class="ls-head">
+        <div class="ls-head-copy">
+          <div class="ls-title">Buscar canales</div>
+          <div class="ls-sub" id="ls-sub">Escribe el nombre del canal o usa el teclado</div>
+        </div>
+        <button type="button" class="ls-scope focusable" id="ls-scope"></button>
+        <button type="button" class="ls-close focusable" id="ls-close">‹ Volver</button>
+      </div>
+      <div class="ls-body">
+        <div class="ls-left">
+          <div class="ls-input-row">
+            <input type="text" id="ls-input" class="ls-input focusable" placeholder="Ej. ESPN, Perú, HBO, CNN…" autocomplete="off" spellcheck="false">
+            <button type="button" id="ls-clear" class="ls-clear focusable" aria-label="Limpiar búsqueda">Limpiar</button>
+          </div>
+          <div class="ls-kbd" id="ls-kbd"></div>
+        </div>
+        <div class="ls-right">
+          <div class="ls-results-head" id="ls-results-head">Canales</div>
+          <div class="ls-results scrollable" id="ls-results"></div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Modal Dialog: Ajuste de reproducir (SelectSubTitleAndAudioDialog).
