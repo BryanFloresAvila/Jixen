@@ -1479,30 +1479,40 @@ function _esc(v) {
     }
   }
   window.switchTab = ea;
-  var ta = null;
+  var ta = null, _lastHydrateAt = 0;
+  function _hydrateVisiblePosters() {
+    _lastHydrateAt = Date.now();
+    if ("player" !== te.screen) {
+      var e = null;if (e = "home" === te.screen ? document.querySelector(".home-page.is-current"): "detail" === te.screen ? n("screen-detail"): "search" === te.screen ? n("screen-search"): "section" === te.screen ? n("screen-section"): document.querySelector(".screen.is-active") || document) {
+        var t = window.innerWidth || 1920, a = window.innerHeight || 1080, r = function(e) {
+          e && !e.hasAttribute("src") && (e.style.display = "", e.src = e.getAttribute("data-poster-src"))
+        }, i = function(e) {
+          e && e.hasAttribute("src") && e.removeAttribute("src")
+        }, l = e.querySelectorAll(".catalog-rail");if (l && l.length) {
+          var s = e.scrollTop || 0, d = e.querySelectorAll(".bento img[data-poster-src]");if (s < 900)for (var c = 0;c < d.length;c++)r(d[c]);else for (var u = 0;u < d.length;u++)i(d[u]);for (var p = 0;p < l.length;p++) {
+            var f = l[p], v = f.getBoundingClientRect();if (v.bottom < -500 || v.top > a+800)for (var h = f.querySelectorAll("img[src]"), g = 0;g < h.length;g++)i(h[g]);else if (!(v.bottom < -80 || v.top > a+160))for (var m = f.querySelectorAll("img[data-poster-src]"), y = f.scrollLeft || 0, rw = f.clientWidth || 1824, b = 0;b < m.length;b++) {
+              var C = m[b], w = C.parentElement, S = w && w.offsetLeft || 0;ra(S, y, rw) ? r(C): ia(S, y, rw) && i(C)
+            }
+          }
+        } else for (var x = e.querySelectorAll("img[data-poster-src]"), M = 0;M < x.length;M++) {
+          var _ = x[M], k = o(_, ".poster, .bento"), T = k && k.classList.contains("bento"), L = k && k.getBoundingClientRect ? k.getBoundingClientRect(): null;T || L && L.bottom > -80 && L.top < a+180 && L.right > -80 && L.left < t+180 ? r(_): L && (L.bottom < -400 || L.top > a+600 || L.right < -400 || L.left > t+600) && i(_)
+        }
+      }
+    }
+  }
   function aa(e) {
     var t = "number" == typeof e ? e: 80;
     ta && clearTimeout(ta), ta = setTimeout(function() {
-      ta = null, function() {
-        if ("player" !== te.screen) {
-          var e = null;if (e = "home" === te.screen ? document.querySelector(".home-page.is-current"): "detail" === te.screen ? n("screen-detail"): "search" === te.screen ? n("screen-search"): "section" === te.screen ? n("screen-section"): document.querySelector(".screen.is-active") || document) {
-            var t = window.innerWidth || 1920, a = window.innerHeight || 1080, r = function(e) {
-              e && !e.hasAttribute("src") && (e.style.display = "", e.src = e.getAttribute("data-poster-src"))
-            }, i = function(e) {
-              e && e.hasAttribute("src") && e.removeAttribute("src")
-            }, l = e.querySelectorAll(".catalog-rail");if (l && l.length) {
-              var s = e.scrollTop || 0, d = e.querySelectorAll(".bento img[data-poster-src]");if (s < 900)for (var c = 0;c < d.length;c++)r(d[c]);else for (var u = 0;u < d.length;u++)i(d[u]);for (var p = 0;p < l.length;p++) {
-                var f = l[p], v = f.getBoundingClientRect();if (v.bottom < -500 || v.top > a+800)for (var h = f.querySelectorAll("img[src]"), g = 0;g < h.length;g++)i(h[g]);else if (!(v.bottom < -80 || v.top > a+160))for (var m = f.querySelectorAll("img[data-poster-src]"), y = f.scrollLeft || 0, b = 0;b < m.length;b++) {
-                  var C = m[b], w = C.parentElement, S = w && w.offsetLeft || 0;ra(S, y, t) ? r(C): ia(S, y, t) && i(C)
-                }
-              }
-            } else for (var x = e.querySelectorAll("img[data-poster-src]"), M = 0;M < x.length;M++) {
-              var _ = x[M], k = o(_, ".poster, .bento"), T = k && k.classList.contains("bento"), L = k && k.getBoundingClientRect ? k.getBoundingClientRect(): null;T || L && L.bottom > -80 && L.top < a+180 && L.right > -80 && L.left < t+180 ? r(_): L && (L.bottom < -400 || L.top > a+600 || L.right < -400 || L.left > t+600) && i(_)
-            }
-          }
-        }
-      }()
+      ta = null, _hydrateVisiblePosters()
     }, t)
+  }
+  function _onScrollHydrate() {
+    if ("player" === te.screen)return;
+    var now = Date.now();
+    if (now-_lastHydrateAt >= 90) {
+      ta && (clearTimeout(ta), ta = null), _hydrateVisiblePosters()
+    }
+    aa(110)
   }
   function na(e) {
     return 2*(e > 0 ? e: 1280)+200
@@ -2055,9 +2065,94 @@ function _esc(v) {
       }()
     }
   }
+  function _createLiveListRow(p, d, s) {
+    var f = a("div", "live-row focusable");
+    f._channel = p;
+    var v = a("div", "row-icon");
+    J[p].logo && (v.style.backgroundImage = "url("+J[p].logo+")", v.style.backgroundSize = "contain", v.style.backgroundRepeat = "no-repeat", v.style.backgroundPosition = "center");
+    var h = a("div", "row-play"), g = a("div", "row-name", J[p].name), m = !(!te.liveFavorites[de(J[p])] && !J[p].fav), y = a("button", "channel-star focusable"+(m ? " is-favorite": ""));
+    return y.innerHTML = t(m), f.appendChild(v), f.appendChild(h), f.appendChild(g), f.appendChild(y), p === te.channel && f.classList.add("is-current"), f._activate = function(e) {
+      return function() {
+        te.channel === e ? Zs("live"): Ya(e, !0)
+      }
+    }(p), f._onMove = function(e, rowStar) {
+      return function(dir) {
+        if ("left" === dir) {
+          var n = document.querySelector(".live-fast .f-all") || document.querySelector(".live-fast .fast-btn");
+          return n ? (kt(n), !0): (tt[0] && kt(tt[0]), !0)
+        }
+        if ("up" === dir) {
+          var r = (o = s.indexOf(e)) > 0 ? s[o-1]: -1, i = r >= 0 ? st[r]: null;
+          if (r >= 0)return i || (Ja(!!d, r), i = st[r]), !i || (kt(i), !0);
+          var clEl = document.getElementById("live-filter-clear");
+          return clEl && wt(clEl) ? (kt(clEl), !0): (!tt[0] || kt(tt[0]), !0)
+        }
+        if ("down" === dir) {
+          var o, l = (o = s.indexOf(e)) < s.length-1 ? s[o+1]: -1, c = l >= 0 ? st[l]: null;
+          if (l >= 0)return c || (Ja(!!d, l), c = st[l]), !c || (kt(c), !0);
+          var u = document.querySelector(".live-fast .fast-btn");
+          return!u || (kt(u), !0)
+        }
+        return"right" === dir && (kt(rowStar), !0)
+      }
+    }(p, y), y._channel = p, y._activate = function(e, starEl) {
+      return function() {
+        Ra(e, null), starEl = at.filter(function(item) {
+          return item._channel === e
+        })[0], starEl && kt(starEl.querySelector(".channel-star"))
+      }
+    }(p, y), y._onMove = function(e, rowEl) {
+      return function(dir) {
+        if ("left" === dir)return kt(rowEl), !0;
+        if ("up" === dir || "down" === dir) {
+          var n = s.indexOf(e), r = "up" === dir ? n-1: n+1, i = r >= 0 && r < s.length ? s[r]: -1, o = i >= 0 ? st[i]: null, l = o && o.querySelector(".channel-star");
+          if (i >= 0)return l || (Ja(d, i), l = (o = st[i]) && o.querySelector(".channel-star")), !l || (kt(l), !0);
+          if ("up" === dir) {
+            var clBtn = document.getElementById("live-filter-clear");
+            if (clBtn && wt(clBtn))return kt(clBtn), !0;
+            var c = document.querySelector(".live-fast .f-srch");
+            return!c || (kt(c), !0)
+          }
+          return!0
+        }
+        return"right" === dir
+      }
+    }(p, f), f._magicActivate = function(e) {
+      return function() {
+        te.channel === e ? Zs("live"): Ya(e, !0)
+      }
+    }(p), Ht(f, f._magicActivate), Ht(y), f
+  }
+  function _expandLiveListOnScroll(el) {
+    if (!el || el._winBusy || !el._liveWin)return;
+    var w = el._liveWin;
+    if (w.end < w.list.length && el.scrollTop+el.clientHeight >= el.scrollHeight-360) {
+      el._winBusy = !0;
+      var nextEnd = Math.min(w.list.length, w.end+24), frag = document.createDocumentFragment();
+      for (var k = w.end;k < nextEnd;k++) {
+        var p = w.list[k];
+        if (st[p])continue;
+        var row = _createLiveListRow(p, w.favOnly, w.list);
+        frag.appendChild(row), st[p] = row, at.push(row)
+      }
+      el.appendChild(frag), w.end = nextEnd, el._winBusy = !1
+    } else if (w.start > 0 && el.scrollTop <= 240) {
+      el._winBusy = !0;
+      var nextStart = Math.max(0, w.start-24), prevH = el.scrollHeight, pFrag = document.createDocumentFragment(), added = [];
+      for (var j = nextStart;j < w.start;j++) {
+        var chIdx = w.list[j];
+        if (st[chIdx])continue;
+        var pRow = _createLiveListRow(chIdx, w.favOnly, w.list);
+        pFrag.appendChild(pRow), st[chIdx] = pRow, added.push(pRow)
+      }
+      el.insertBefore(pFrag, el.firstChild), at = added.concat(at), w.start = nextStart;
+      var deltaH = el.scrollHeight-prevH;
+      deltaH > 0 && (el.scrollTop += deltaH), el._winBusy = !1
+    }
+  }
   function Ja(e, n) {
     var i = te.focus, o = i && void 0 !== i._channel ? i._channel: -1, l = i && i.classList && i.classList.contains("channel-star");
-    if (be)if (r(be), at = [], st = {}, J.length) {
+    if (be)if (r(be), be._liveWin = null, at = [], st = {}, J.length) {
       var s = Za();
       e && (s = s.filter(function(e) {
         return!!te.liveFavorites[de(J[e])]
@@ -2082,65 +2177,15 @@ function _esc(v) {
         }, Ht(_rst), _empty.appendChild(_rst), be.appendChild(_empty);
         return
       }
-      for (var d = !!e, c = function(e, t) {
-        var a = e.indexOf(t);a < 0 && (a = 0);var n = Math.max(0, a-Math.floor(gt/2)), r = Math.min(e.length, n+gt);return e.slice(Math.max(0, r-gt), r)
-      }(s, null == n ? te.channel: n), u = 0;u < c.length;u++) {
-        var p = c[u], f = a("div", "live-row focusable");
-        f._channel = p;
-        var v = a("div", "row-icon");
-        J[p].logo && (v.style.backgroundImage = "url("+J[p].logo+")", v.style.backgroundSize = "contain", v.style.backgroundRepeat = "no-repeat", v.style.backgroundPosition = "center");
-        var h = a("div", "row-play"), g = a("div", "row-name", J[p].name), m = !(!te.liveFavorites[de(J[p])] && !J[p].fav), y = a("button", "channel-star focusable"+(m ? " is-favorite": ""));
-        y.innerHTML = t(m), f.appendChild(v), f.appendChild(h), f.appendChild(g), f.appendChild(y), p === te.channel && f.classList.add("is-current"), f._activate = function(e) {
-          return function() {
-            te.channel === e ? Zs("live"): Ya(e, !0)
-          }
-        }(p), f._onMove = function(e, t) {
-          return function(a) {
-            if ("left" === a) {
-              var n = document.querySelector(".live-fast .f-all") || document.querySelector(".live-fast .fast-btn");
-              return n ? (kt(n), !0): (tt[0] && kt(tt[0]), !0)
-            }
-            if ("up" === a) {
-              var r = (o = s.indexOf(e)) > 0 ? s[o-1]: -1, i = r >= 0 ? st[r]: null;
-              if (r >= 0)return i || (Ja(!!d, r), i = st[r]), !i || (kt(i), !0);
-              var clEl = document.getElementById("live-filter-clear");
-              return clEl && wt(clEl) ? (kt(clEl), !0): (!tt[0] || kt(tt[0]), !0)
-            }
-            if ("down" === a) {
-              var o, l = (o = s.indexOf(e)) < s.length-1 ? s[o+1]: -1, c = l >= 0 ? st[l]: null;
-              if (l >= 0)return c || (Ja(!!d, l), c = st[l]), !c || (kt(c), !0);
-              var u = document.querySelector(".live-fast .fast-btn");
-              return!u || (kt(u), !0)
-            }
-            return"right" === a && (kt(t), !0)
-          }
-        }(p, y), y._channel = p, y._activate = function(e, t) {
-          return function() {
-            Ra(e, null), t = at.filter(function(t) {
-              return t._channel === e
-            })[0], t && kt(t.querySelector(".channel-star"))
-          }
-        }(p, y), y._onMove = function(e, t) {
-          return function(a) {
-          if ("left" === a)return kt(t), !0;
-          if ("up" === a || "down" === a) {
-            var n = s.indexOf(e), r = "up" === a ? n-1: n+1, i = r >= 0 && r < s.length ? s[r]: -1, o = i >= 0 ? st[i]: null, l = o && o.querySelector(".channel-star");
-            if (i >= 0)return l || (Ja(d, i), l = (o = st[i]) && o.querySelector(".channel-star")), !l || (kt(l), !0);
-            if ("up" === a) {
-              var clBtn = document.getElementById("live-filter-clear");
-              if (clBtn && wt(clBtn))return kt(clBtn), !0;
-              var c = document.querySelector(".live-fast .f-srch");
-              return!c || (kt(c), !0)
-            }
-              return!0
-            }
-            return"right" === a
-          }
-        }(p, f), f._magicActivate = function(e) {
-          return function() {
-            te.channel === e ? Zs("live"): Ya(e, !0)
-          }
-        }(p), Ht(f, f._magicActivate), Ht(y), be.appendChild(f), st[p] = f, at.push(f)
+      var d = !!e, centerPos = s.indexOf(null == n ? te.channel: n);
+      centerPos < 0 && (centerPos = 0);
+      var winStart = Math.max(0, centerPos-Math.floor(gt/2)), winEnd = Math.min(s.length, winStart+gt);
+      winStart = Math.max(0, winEnd-gt), be._liveWin = {
+        favOnly: d, list: s, start: winStart, end: winEnd
+      };
+      for (var u = winStart;u < winEnd;u++) {
+        var p = s[u], f = _createLiveListRow(p, d, s);
+        be.appendChild(f), st[p] = f, at.push(f)
       }
       if (J[te.channel] && ge && (ge.textContent = J[te.channel].name), Ka(), "home" === te.screen && o >= 0 && !wt(i)) {
         var b = at.filter(function(e) {
@@ -3765,7 +3810,18 @@ function _esc(v) {
     var n = Math.ceil(a.length/Er), i = Math.max(0, Math.min(n-1, e || 0));
     te.searchPage = i;
     var l = i*Er, s = Math.min(a.length, l+Er);
-    Ie && (Ie.textContent = "Resultados "+(l+1)+"-"+s+" de "+a.length+(n > 1 ? "  ·  Página "+(i+1)+"/"+n: ""));
+    Ie && (r(Ie), n > 1 ? function() {
+      var prevBtn = document.createElement("button");
+      prevBtn.type = "button", prevBtn.className = "search-nav-btn", prevBtn.textContent = "‹ Anterior", i <= 0 && (prevBtn.disabled = !0), prevBtn.onclick = function(ev) {
+        ev && ev.stopPropagation && ev.stopPropagation(), i > 0 && Ir(i-1, -1)
+      };
+      var lbl = document.createElement("span");
+      lbl.className = "search-nav-label", lbl.textContent = "Resultados "+(l+1)+"-"+s+" de "+a.length+"  ·  Página "+(i+1)+"/"+n;
+      var nextBtn = document.createElement("button");
+      nextBtn.type = "button", nextBtn.className = "search-nav-btn", nextBtn.textContent = "Siguiente ›", i >= n-1 && (nextBtn.disabled = !0), nextBtn.onclick = function(ev) {
+        ev && ev.stopPropagation && ev.stopPropagation(), i < n-1 && Ir(i+1, -1)
+      }, Ie.appendChild(prevBtn), Ie.appendChild(lbl), Ie.appendChild(nextBtn)
+    }(): Ie.textContent = "Resultados "+(l+1)+"-"+s+" de "+a.length);
     for (var d = l;d < s;d++) {
       var c = d-l, u = yr(L(a[d], d+1), c), p = u.querySelector(".poster");
       p && function(e, t) {
@@ -3781,6 +3837,7 @@ function _esc(v) {
       var v = Tt(Ee);
       v && kt(v)
     }
+    aa(20)
   }
   function Ar() {
     te.searchNumeric = !te.searchNumeric;
@@ -5829,7 +5886,7 @@ function _esc(v) {
     if (qe) {
       var l = qe.querySelector(".pc-list");
       if (l) {
-        if (r(l), lt = {}, ba && ba.isAddon) {
+        if (r(l), l._pcWin = null, lt = {}, ba && ba.isAddon) {
           var d = a("div", "pc-row-addon-promo focusable"), c = a("div", "promo-icon");
           c.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M25.2 6.8l-2.8 2.8M9.6 22.4l-2.8 2.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>', d.appendChild(c);
           var u = a("div", "promo-info");
@@ -5851,54 +5908,90 @@ function _esc(v) {
         e = Number(e), isFinite(e) || (e = te.channel), e = Math.max(0, Math.min(J.length-1, e || 0));
         var v = p.indexOf(e);
         v < 0 && (v = 0);
-        for (var h = Math.max(0, v-Math.floor(gt/2)), g = Math.min(p.length, h+gt), m = h = Math.max(0, g-gt);m < g;m++) {
-          var y = p[m], b = a("div", "pc-row focusable");
-          b._channel = y;
-          var C = a("div", "ic");
-          J[y].logo && (C.style.backgroundImage = "url("+J[y].logo+")", C.style.backgroundSize = "contain", C.style.backgroundRepeat = "no-repeat", C.style.backgroundPosition = "center");
-          var w = a("div", "num", s(J[y].index || y+1)), S = a("div", "nm", J[y].name), x = a("div", "epg", J[y].now || "En vivo"), M = a("button", "pc-channel-fav focusable"+(te.liveFavorites[de(J[y])] || J[y].fav ? " is-favorite": ""));
-          M.innerHTML = t(!(!te.liveFavorites[de(J[y])] && !J[y].fav)), b.appendChild(C), b.appendChild(w), b.appendChild(S), b.appendChild(x), b.appendChild(M), y === te.channel && b.classList.add("is-current"), b._activate = function(e) {
-            return function() {
-              if (Fa || !!qa)return qa = "", Fa && $l(), Ya(e, !0), void es(e);
-              if (te.channel === e)return void Fd();
-              Ya(e, !0), kt(this)
-            }
-          }(y), b._onMove = function(e, t) {
-            return function(a) {
-              if ("left" === a)return (n = qe.querySelector(".pc-btn-search")) && kt(n), !0;
-              if ("right" === a)return kt(t), !0;
-              if ("up" === a) {
-                if (e > 0)es(p[e-1]);
-                else if (0 === e) {
-                  var n;
-                  if (n = qe.querySelector(".pc-row-addon-promo"))kt(n);
-                  else {
-                    var r = qe.querySelector(".pc-btn-all");
-                    r && kt(r)
-                  }
-                }
-                return!0
-              }
-              return"down" === a && (e < p.length-1 && es(p[e+1]), !0)
-            }
-          }(m, M), M._channel = y, M._activate = function(e, t) {
-            return function() {
-              Ra(e, null), (t = lt[e] && lt[e].querySelector(".pc-channel-fav")) && kt(t)
-            }
-          }(y, M), M._onMove = function(e, t) {
-            return function(a) {
-              if ("left" === a)return kt(t), !0;
-              if ("right" === a)return kt(Oe), !0;
-              if ("up" === a || "down" === a) {
-                var n = p.indexOf(e), r = "up" === a ? n-1: n+1, i = r >= 0 && r < p.length ? lt[p[r]]: null, o = i && i.querySelector(".pc-channel-fav");
-                return i || r >= 0 && r < p.length && (ns(p[r]), o = (i = lt[p[r]]) && i.querySelector(".pc-channel-fav")), o && kt(o), !0
-              }
-              return!1
-            }
-          }(y, b), Ht(b), Ht(M), l.appendChild(b), lt[y] = b
+        var h = Math.max(0, v-Math.floor(gt/2)), g = Math.min(p.length, h+gt);
+        h = Math.max(0, g-gt), l._pcWin = {
+          list: p, start: h, end: g
+        };
+        for (var m = h;m < g;m++) {
+          var y = p[m], b = _createPcChannelRow(p, m);
+          l.appendChild(b), lt[y] = b
         }
         "player" === te.screen && te.channelsOpen && i >= 0 && !wt(n) && lt[i] && kt(o && lt[i].querySelector(".pc-channel-fav") || lt[i])
       }
+    }
+  }
+  function _createPcChannelRow(p, m) {
+    var y = p[m], b = a("div", "pc-row focusable");
+    b._channel = y;
+    var C = a("div", "ic");
+    J[y].logo && (C.style.backgroundImage = "url("+J[y].logo+")", C.style.backgroundSize = "contain", C.style.backgroundRepeat = "no-repeat", C.style.backgroundPosition = "center");
+    var w = a("div", "num", s(J[y].index || y+1)), S = a("div", "nm", J[y].name), x = a("div", "epg", J[y].now || "En vivo"), M = a("button", "pc-channel-fav focusable"+(te.liveFavorites[de(J[y])] || J[y].fav ? " is-favorite": ""));
+    return M.innerHTML = t(!(!te.liveFavorites[de(J[y])] && !J[y].fav)), b.appendChild(C), b.appendChild(w), b.appendChild(S), b.appendChild(x), b.appendChild(M), y === te.channel && b.classList.add("is-current"), b._activate = function(e) {
+      return function() {
+        if (Fa || !!qa)return qa = "", Fa && $l(), Ya(e, !0), void es(e);
+        if (te.channel === e)return void Fd();
+        Ya(e, !0), kt(this)
+      }
+    }(y), b._onMove = function(e, favBtn) {
+      return function(dir) {
+        if ("left" === dir)return (n = qe.querySelector(".pc-btn-search")) && kt(n), !0;
+        if ("right" === dir)return kt(favBtn), !0;
+        if ("up" === dir) {
+          if (e > 0)es(p[e-1]);
+          else if (0 === e) {
+            var n;
+            if (n = qe.querySelector(".pc-row-addon-promo"))kt(n);
+            else {
+              var r = qe.querySelector(".pc-btn-all");
+              r && kt(r)
+            }
+          }
+          return!0
+        }
+        return"down" === dir && (e < p.length-1 && es(p[e+1]), !0)
+      }
+    }(m, M), M._channel = y, M._activate = function(e, favEl) {
+      return function() {
+        Ra(e, null), (favEl = lt[e] && lt[e].querySelector(".pc-channel-fav")) && kt(favEl)
+      }
+    }(y, M), M._onMove = function(e, rowEl) {
+      return function(dir) {
+        if ("left" === dir)return kt(rowEl), !0;
+        if ("right" === dir)return kt(Oe), !0;
+        if ("up" === dir || "down" === dir) {
+          var n = p.indexOf(e), r = "up" === dir ? n-1: n+1, i = r >= 0 && r < p.length ? lt[p[r]]: null, o = i && i.querySelector(".pc-channel-fav");
+          return i || r >= 0 && r < p.length && (ns(p[r]), o = (i = lt[p[r]]) && i.querySelector(".pc-channel-fav")), o && kt(o), !0
+        }
+        return!1
+      }
+    }(y, b), Ht(b), Ht(M), b
+  }
+  function _expandPcListOnScroll(el) {
+    if (!el || el._winBusy || !el._pcWin)return;
+    var w = el._pcWin;
+    if (w.end < w.list.length && el.scrollTop+el.clientHeight >= el.scrollHeight-360) {
+      el._winBusy = !0;
+      var nextEnd = Math.min(w.list.length, w.end+24), frag = document.createDocumentFragment();
+      for (var m = w.end;m < nextEnd;m++) {
+        var y = w.list[m];
+        if (lt[y])continue;
+        var row = _createPcChannelRow(w.list, m);
+        frag.appendChild(row), lt[y] = row
+      }
+      el.appendChild(frag), w.end = nextEnd, el._winBusy = !1
+    } else if (w.start > 0 && el.scrollTop <= 240) {
+      el._winBusy = !0;
+      var nextStart = Math.max(0, w.start-24), prevH = el.scrollHeight, pFrag = document.createDocumentFragment();
+      for (var k = nextStart;k < w.start;k++) {
+        var chIdx = w.list[k];
+        if (lt[chIdx])continue;
+        var pRow = _createPcChannelRow(w.list, k);
+        pFrag.appendChild(pRow), lt[chIdx] = pRow
+      }
+      var anchor = el.querySelector(".pc-row") || el.firstChild;
+      el.insertBefore(pFrag, anchor), w.start = nextStart;
+      var deltaH = el.scrollHeight-prevH;
+      deltaH > 0 && (el.scrollTop += deltaH), el._winBusy = !1
     }
   }
   var rs = "", is = "", os = 0, ls = "", ss = 0, ds = !1, cs = null, us = "", ps = "", fs = "", vs = "", hs = 0, gs = "", ms = 0, ys = null;
@@ -6781,7 +6874,12 @@ function _esc(v) {
       var t = e.deltaY || e.wheelDelta || 0;if (t) {
         var a = l(e.target, !1);if (a)return xt(a, null, a.scrollTop+(t > 0 ? 140: -140), 160), void (e.preventDefault && e.preventDefault());var n = l(e.target, !0);return n ? (xt(n, n.scrollLeft+(t > 0 ? 240: -240), null, 160), void (e.preventDefault && e.preventDefault())): void 0
       }
-    }, !1);
+    }, !1), document.addEventListener("scroll", function(e) {
+      var t = e && e.target;
+      if (t === be)_expandLiveListOnScroll(be);
+      else if (t && t.classList && t.classList.contains("pc-list"))_expandPcListOnScroll(t);
+      _onScrollHydrate()
+    }, !0);
     try {
       mr()
     } catch (a) {

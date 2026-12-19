@@ -134,3 +134,14 @@ body,
 .kids-subtitle::before {
   display: none;
 }
+
+/* Smooth momentum scrolling on touch devices */
+.home-page,
+.live-list,
+.pc-list,
+.section-grid,
+.section-cat-list,
+.search-results,
+.history-grid {
+  -webkit-overflow-scrolling: touch;
+}
