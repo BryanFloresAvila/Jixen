@@ -13,6 +13,7 @@ EXCLUDE_TOP_DIRS = {".git", ".github", "scripts", "rust", "service", "android", 
 EXCLUDE_ROOT_FILES = {
     "config.xml",
     "README.md",
+    "INSTALL.md",
     ".gitignore",
     "remote-config.json",
     "seeds.json",

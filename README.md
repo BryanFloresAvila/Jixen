@@ -18,6 +18,8 @@
 
 **Jixen** is a lightweight, zero-dependency Smart TV media player designed around a true OLED dark palette, crisp D-Pad focus affordances, low memory footprint, and an embedded local Node.js streaming service backed by a Rust WebAssembly core.
 
+> **¿Solo quieres instalar la app?** Consulta la [Guía de instalación paso a paso en español (INSTALL.md)](INSTALL.md) para **Android** (`Jixen.apk`), **Samsung TV** (`Jixen-unsigned.wgt`) y **LG TV** (`Jixen.ipk`).
+
 ---
 
 ## Key Features

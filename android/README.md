@@ -66,6 +66,8 @@ When all four environment variables are set, `app/build.gradle.kts` signs the re
 
 ## Installing via ADB
 
+For non-technical step-by-step instructions (Android TV, Google TV, Fire TV, phones/tablets, Samsung & LG), see [../INSTALL.md](../INSTALL.md).
+
 ```bash
 adb install -r Jixen.apk
 ```

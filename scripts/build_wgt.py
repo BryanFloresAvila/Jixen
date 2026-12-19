@@ -10,6 +10,7 @@ import zipfile
 EXCLUDE_TOP_DIRS = {".git", ".github", "scripts", "rust", "android", "__pycache__"}
 EXCLUDE_ROOT_FILES = {
     "README.md",
+    "INSTALL.md",
     ".gitignore",
     "remote-config.json",
     "seeds.json",
