@@ -1,13 +1,13 @@
 {
   "version": "1.0.0",
-  "upstreamVersion": "3.1.132",
+  "upstreamVersion": "3.1.133",
   "name": "Jixen",
   "packageId": "JixenTV001",
   "appId": "JixenTV001.Jixen",
-  "updatedAt": "2026-12-19T00:18:02Z",
+  "updatedAt": "2026-12-19T01:11:22Z",
   "wgtUrl": "https://github.com/BryanFloresAvila/xuper-tizen-tv/releases/download/v1.0.0/Jixen-unsigned.wgt",
-  "wgtSha256": "c29be9b909602145a7fc14adbde06a81985e85b0c4a84a47a6df3529ec6a3710",
+  "wgtSha256": "8e62f6f534aaff7d51df6897221f562ce07134abec6c823b7e2ff6c3412e7ece",
+  "changelog": "v3.1.133: corrige la deteccion de version webOS en TVs como webOS 6.6.0-21. PalmSystem.deviceInfo.version es la version de firmware (p. ej. 03.60.96), no la de webOS; interpretarla como plataforma hacia que la TV se detectara como webOS 3.6 y Modo Fluido pidiera fMP4 (solo audio, sin imagen). Ahora se usan solo los campos de plataforma (platformVersion / platformVersionMajor / sdkVersion) y se deduce desde Chromium, con lo que webOS 4+ usa MPEG-TS en Modo Fluido. Mantiene v3.1.132 y anteriores.",
   "ipkUrl": "https://github.com/BryanFloresAvila/xuper-tizen-tv/releases/download/v1.0.0/Jixen.ipk",
-  "ipkSha256": "ae11d902f1f2725b952533ce2e20fc1889ef236bfc84d9c4f4613e60fe3c0578",
-  "changelog": "Jixen v1.0.0: reproducción nativa por hardware en televisores con pipeline nativo, búsqueda unificada de canales con teclado en pantalla, agrupación por países y categorías, filtros activos visibles y clic completo en controles."
+  "ipkSha256": "e7c9a2ed63087c305a9dc97c81e4546efbd8b8b8136c5dedacadde06f484e3bb"
 }
