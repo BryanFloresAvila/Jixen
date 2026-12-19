@@ -1221,34 +1221,71 @@ function _esc(v) {
       }, pBtn._activate = function() {
         Kl(pBtn, "countries")
       }, o._activate = function() {
-        Kl(o, "genres")
+        Kl(o, "featured")
       }, r._activate = function() {
         Pa = !Pa, Ba(), Ja(Pa), en(Pa ? "Mostrando canales favoritos": "Mostrando todos los canales"), kt(r)
       }, i._activate = function() {
         Ua(i)
       };
-      for (var _fi = 0;_fi < _fastList.length;_fi++)_wireFast(_fastList[_fi], _fi);
-      e.appendChild(t)
+      for (var _fi = 0;_fi < _fastList.length;_fi++) {
+        _wireFast(_fastList[_fi], _fi);
+        (function(btn, idx) {
+          var prevMove = btn._onMove;
+          btn._onMove = function(dir) {
+            if ("down" === dir) {
+              var qEls = document.querySelectorAll("#live-quick-cats .live-quick-chip.focusable");
+              if (qEls && qEls.length) {
+                var targetIdx = Math.min(qEls.length-1, Math.min(5, Math.round(idx*5/Math.max(1, _fastList.length-1))));
+                return kt(qEls[targetIdx]), !0
+              }
+            }
+            return prevMove(dir)
+          }
+        })(_fastList[_fi], _fi)
+      }
+      e.appendChild(t);
+      var qSec = a("div", "live-quick-section");
+      qSec.id = "live-quick-section";
+      var qHead = a("div", "live-quick-head");
+      qHead.appendChild(a("div", "live-quick-title", "Explorar rápido"));
+      qHead.appendChild(a("div", "live-quick-hint", "Elige una categoría para filtrar los canales"));
+      var qGrid = a("div", "live-quick-cats");
+      qGrid.id = "live-quick-cats";
+      qSec.appendChild(qHead), qSec.appendChild(qGrid), e.appendChild(qSec), _renderLiveQuickCats()
     }(), function() {
       var fb = a("div", "live-filter-bar");
       fb.id = "live-filter-bar";
-      var fi = a("div", "live-filter-info");
-      fi.id = "live-filter-info";
-      var fc = a("button", "live-filter-clear focusable", "× Limpiar");
-      fc.id = "live-filter-clear", fc.type = "button", fc.style.display = "none", fc._activate = function() {
-        Ua(document.querySelector(".live-fast .f-all"))
-      }, fc._onMove = function(dir) {
+      var fi = a("button", "live-filter-info live-filter-trigger focusable");
+      fi.id = "live-filter-info", fi.type = "button", fi.setAttribute("aria-label", "Cambiar filtro de canales");
+      fi._activate = function() {
+        Kl(fi, ba && "country" === _liveCatMeta(ba).group ? "countries": "featured")
+      };
+      var fc = a("button", "live-filter-clear focusable", "✕ Ver todos");
+      fc.id = "live-filter-clear", fc.type = "button", fc.style.display = "none";
+      fi._onMove = function(dir) {
         if ("left" === dir) {
           var fsEl = document.querySelector(".live-info .live-fullscreen");
           return!fsEl || (kt(fsEl), !0)
         }
+        if ("right" === dir)return fc && wt(fc) ? (kt(fc), !0): !0;
         if ("up" === dir)return!tt[0] || (kt(tt[0]), !0);
         if ("down" === dir) {
           var chEl = at.filter(function(x) { return x._channel === te.channel })[0] || at[0];
           return!chEl || (kt(chEl), !0)
         }
         return!0
-      }, Ht(fc), fb.appendChild(fi), fb.appendChild(fc), e.appendChild(fb)
+      };
+      fc._activate = function() {
+        Ua(document.querySelector(".live-fast .f-all"))
+      }, fc._onMove = function(dir) {
+        if ("left" === dir)return fi && wt(fi) ? (kt(fi), !0): !0;
+        if ("up" === dir)return!tt[0] || (kt(tt[0]), !0);
+        if ("down" === dir) {
+          var chEl = at.filter(function(x) { return x._channel === te.channel })[0] || at[0];
+          return!chEl || (kt(chEl), !0)
+        }
+        return!0
+      }, Ht(fi), Ht(fc), fb.appendChild(fi), fb.appendChild(fc), e.appendChild(fb)
     }(), be = a("div", "live-list scrollable"), e.appendChild(be), Ja(!1), Qa(), (ye = a("div", "live-focus focusable"))._onMove = function(e) {
       if ("up" === e)return!(t = document.querySelector(".live-fast .f-srch")) || kt(t), !0;if ("down" === e) {
         te.channel < J.length-1 && Ya(te.channel+1);var t = at.filter(function(e) {
@@ -1796,48 +1833,213 @@ function _esc(v) {
   var _COUNTRY_PATTERNS = [
     [/^peru$/, "🇵🇪"], [/^mexico$/, "🇲🇽"], [/^colombia$/, "🇨🇴"], [/^argentina$/, "🇦🇷"], [/^chile$/, "🇨🇱"], [/^ecuador$/, "🇪🇨"], [/^venezuela$/, "🇻🇪"], [/^bolivia$/, "🇧🇴"], [/^uruguay$/, "🇺🇾"], [/^paraguay$/, "🇵🇾"], [/^panama$/, "🇵🇦"], [/^puerto rico$/, "🇵🇷"], [/^espana$|^spain$/, "🇪🇸"], [/^costa rica$/, "🇨🇷"], [/^estados unidos$|^usa$|^ee\.?\s*uu\.?$/, "🇺🇸"], [/^centroamerica$/, "🌎"], [/^honduras$/, "🇭🇳"], [/^el salvador$/, "🇸🇻"], [/^republica dominicana$|^rep\.?\s*dom\.?$/, "🇩🇴"], [/^guatemala$/, "🇬🇹"], [/^nicaragua$/, "🇳🇮"], [/^brasil$|^brazil$/, "🇧🇷"], [/^italia$|^italy$/, "🇮🇹"], [/^francia$|^france$/, "🇫🇷"], [/^reino unido$|^uk$/, "🇬🇧"], [/^alemania$|^germany$/, "🇩🇪"], [/^portugal$/, "🇵🇹"], [/^canada$/, "🇨🇦"]
   ];
+  var _LIVE_QUICK_IDS = [77970, 76206, 76205, 76193, 79146, 76189, 76183, 76196, 76200, 87034, 77977];
+  var _LIVE_QUICK_PATTERNS = [
+    /popular|vistos/i,
+    /deport|sport/i,
+    /cine|serie|pelic|movie/i,
+    /noticia|news/i,
+    /infantil|kids|anim/i,
+    /24\/7|maraton/i,
+    /music/i,
+    /cultur|docum/i,
+    /ppv|evento/i,
+    /abierta|gratis|free/i,
+    /full hd|1080/i
+  ];
+  var _LIVE_FRIENDLY_BY_ID = {
+    76182: { icon: "📺", name: "Todos los canales", desc: "Lista completa sin filtros", priority: 0 },
+    77970: { icon: "🔥", name: "Más Vistos", desc: "Los canales más populares", priority: 1 },
+    76206: { icon: "⚽", name: "Deportes", desc: "Fútbol, tenis, motor y más", priority: 2 },
+    76205: { icon: "🎬", name: "Cine y Series", desc: "Películas y maratones", priority: 3 },
+    76193: { icon: "📰", name: "Noticias", desc: "Actualidad las 24 horas", priority: 4 },
+    79146: { icon: "🧸", name: "Infantil", desc: "Dibujos y familia", priority: 5 },
+    76189: { icon: "🕒", name: "Maratones 24/7", desc: "Series y cine sin parar", priority: 6 },
+    76183: { icon: "🎵", name: "Música", desc: "Videos y conciertos", priority: 7 },
+    76196: { icon: "🏛", name: "Cultura", desc: "Documentales e historia", priority: 8 },
+    76200: { icon: "🎟", name: "Eventos en Vivo", desc: "Partidos y peleas especiales", priority: 9 },
+    87034: { icon: "📡", name: "TV Abierta", desc: "Señales libres en vivo", priority: 10 },
+    77977: { icon: "🎞", name: "Full HD", desc: "Imagen nítida 1080p", priority: 11 },
+    76204: { icon: "✨", name: "Alta Definición", desc: "Máxima calidad de imagen", priority: 12 },
+    76198: { icon: "⏪", name: "Repeticiones", desc: "Programas recientes", priority: 13 },
+    76186: { icon: "🏈", name: "NFL", desc: "Fútbol americano en vivo", priority: 14 },
+    76184: { icon: "🏀", name: "NBA", desc: "Baloncesto en vivo", priority: 15 },
+    76195: { icon: "⚾", name: "MLB", desc: "Béisbol en vivo", priority: 16 },
+    directv_espn_live: { icon: "🏆", name: "Deportes Extra", desc: "Señales deportivas en directo", priority: 17 },
+    79148: { icon: "🕊", name: "Religioso", desc: "Canales de fe y familia", priority: 18 },
+    76192: { icon: "🌐", name: "Canales Web", desc: "Señales desde internet", priority: 19 },
+    addons: { icon: "🧩", name: "Listas Extra", desc: "Canales agregados", priority: 20 }
+  };
   function _liveCatMeta(cat) {
     if (!cat)return {
-      group: "genre", icon: "📺", name: "Todos"
+      group: "genre", icon: "📺", name: "Todos los canales", desc: "Lista completa sin filtros", priority: 0
     };
-    var raw = String(cat.name || "").trim();
-    var cleanName = "ChannelList" === raw || "76182" === String(cat.id) ? "Todos": raw || "Categoría";
+    if (cat.isVirtualFav)return {
+      group: "genre", icon: "★", name: "Mis Favoritos", desc: "Tus canales guardados", priority: 0
+    };
+    var raw = String(cat.name || "").replace(/^\s+|\s+$/g, "");
     var idKey = String(cat.id || "");
+    var preset = _LIVE_FRIENDLY_BY_ID[idKey];
+    if (preset)return {
+      group: "genre", icon: preset.icon, name: preset.name, desc: preset.desc, priority: preset.priority
+    };
+    var cleanName = "ChannelList" === raw || "76182" === idKey ? "Todos los canales": raw || "Categoría";
     if (_COUNTRY_IDS[idKey])return {
-      group: "country", icon: _COUNTRY_IDS[idKey], name: cleanName
+      group: "country", icon: _COUNTRY_IDS[idKey], name: cleanName, desc: "Canales de "+cleanName, priority: 50
     };
     var norm = d(cleanName).replace(/^\s+|\s+$/g, "");
     for (var i = 0;i < _COUNTRY_PATTERNS.length;i++)if (_COUNTRY_PATTERNS[i][0].test(norm))return {
-      group: "country", icon: _COUNTRY_PATTERNS[i][1], name: cleanName
+      group: "country", icon: _COUNTRY_PATTERNS[i][1], name: cleanName, desc: "Canales de "+cleanName, priority: 50
     };
-    var icon = "📡";
-    if (Ha(cat))icon = "📺";
-    else if (/popular/i.test(norm))icon = "🔥";
-    else if (/deport|sport|nfl|nba|mlb|directv|espn|futbol/i.test(norm))icon = "⚽";
-    else if (/cine|serie|pelic|movie/i.test(norm))icon = "🎬";
-    else if (/noticia|news/i.test(norm))icon = "📰";
-    else if (/infantil|kids|anim/i.test(norm))icon = "🧸";
-    else if (/music/i.test(norm))icon = "🎵";
-    else if (/cultur|docum/i.test(norm))icon = "🏛";
-    else if (/relig/i.test(norm))icon = "✨";
-    else if (/24\/7/.test(cleanName))icon = "🕒";
-    else if (/ppv|evento/i.test(norm))icon = "🎟";
-    else if (/full hd|hd\+|4k|uhd/i.test(norm))icon = "🎞";
-    else if (cat.isAddon || /addon|m3u/i.test(norm))icon = "🧩";
-    else if (/18\+|\+18|adult/.test(cleanName))icon = "🔒";
-    return {
-      group: "genre", icon: icon, name: cleanName
+    var icon = "📡", desc = "Canales en vivo", priority = 30;
+    if (Ha(cat)) {
+      icon = "📺", cleanName = "Todos los canales", desc = "Lista completa sin filtros", priority = 0
+    } else if (/popular/i.test(norm)) {
+      icon = "🔥", cleanName = "Más Vistos", desc = "Los canales más populares", priority = 1
+    } else if (/deport|sport|directv|espn|futbol/i.test(norm)) {
+      icon = "⚽", desc = "Fútbol, tenis, motor y más", priority = 2
+    } else if (/nfl/i.test(norm)) {
+      icon = "🏈", desc = "Fútbol americano en vivo", priority = 14
+    } else if (/nba/i.test(norm)) {
+      icon = "🏀", desc = "Baloncesto en vivo", priority = 15
+    } else if (/mlb/i.test(norm)) {
+      icon = "⚾", desc = "Béisbol en vivo", priority = 16
+    } else if (/cine|serie|pelic|movie/i.test(norm)) {
+      icon = "🎬", desc = "Películas y maratones", priority = 3
+    } else if (/noticia|news/i.test(norm)) {
+      icon = "📰", desc = "Actualidad las 24 horas", priority = 4
+    } else if (/infantil|kids|anim/i.test(norm)) {
+      icon = "🧸", desc = "Dibujos y familia", priority = 5
+    } else if (/24\/7/.test(cleanName)) {
+      icon = "🕒", desc = "Series y cine sin parar", priority = 6
+    } else if (/music/i.test(norm)) {
+      icon = "🎵", desc = "Videos y conciertos", priority = 7
+    } else if (/cultur|docum/i.test(norm)) {
+      icon = "🏛", desc = "Documentales e historia", priority = 8
+    } else if (/ppv|evento/i.test(norm)) {
+      icon = "🎟", desc = "Partidos y peleas especiales", priority = 9
+    } else if (/vivo gratis|abierta/i.test(norm)) {
+      icon = "📡", desc = "Señales libres en vivo", priority = 10
+    } else if (/full hd|1080/i.test(norm)) {
+      icon = "🎞", desc = "Imagen nítida 1080p", priority = 11
+    } else if (/hd\+|4k|uhd/i.test(norm)) {
+      icon = "✨", desc = "Máxima calidad de imagen", priority = 12
+    } else if (/playback|repetic/i.test(norm)) {
+      icon = "⏪", desc = "Programas recientes", priority = 13
+    } else if (/relig/i.test(norm)) {
+      icon = "🕊", desc = "Canales de fe y familia", priority = 18
+    } else if (/internet|web/i.test(norm)) {
+      icon = "🌐", desc = "Señales desde internet", priority = 19
+    } else if (cat.isAddon || /addon|m3u/i.test(norm)) {
+      icon = "🧩", desc = "Canales agregados", priority = 20
+    } else if (/18\+|\+18|adult/.test(cleanName)) {
+      icon = "🔒", desc = "Contenido restringido", priority = 99
     }
+    return {
+      group: "genre", icon: icon, name: cleanName, desc: desc, priority: priority
+    }
+  }
+  function _getLiveQuickCategories() {
+    var pool = (ya && ya.length ? ya: ma).slice();
+    if (!te.adultEnabled)pool = pool.filter(function(c) {
+      return!(!c || !c.isAddon && ce(c))
+    });
+    var chosen = [], used = {};
+    for (var i = 0;i < _LIVE_QUICK_IDS.length;i++) {
+      var wantId = String(_LIVE_QUICK_IDS[i]), hit = null;
+      for (var j = 0;j < pool.length;j++) {
+        if (pool[j] && String(pool[j].id) === wantId) {
+          hit = pool[j];
+          break
+        }
+      }
+      if (!hit && _LIVE_QUICK_PATTERNS[i]) {
+        for (var k = 0;k < pool.length;k++) {
+          var cand = pool[k];
+          if (!cand || used[String(cand.id)] || Ha(cand))continue;
+          var nm = d(String(cand.name || ""));
+          if (_LIVE_QUICK_PATTERNS[i].test(nm)) {
+            hit = cand;
+            break
+          }
+        }
+      }
+      if (hit && !used[String(hit.id)]) {
+        used[String(hit.id)] = !0, chosen.push(hit)
+      }
+    }
+    if (chosen.length < 11) {
+      for (var m = 0;m < pool.length && chosen.length < 11;m++) {
+        var extra = pool[m];
+        if (!extra || used[String(extra.id)] || Ha(extra) || "country" === _liveCatMeta(extra).group)continue;
+        used[String(extra.id)] = !0, chosen.push(extra)
+      }
+    }
+    return chosen.slice(0, 11)
+  }
+  function _renderLiveQuickCats() {
+    var grid = document.getElementById("live-quick-cats");
+    if (!grid)return;
+    r(grid);
+    var items = _getLiveQuickCategories().concat([{
+      id: "__open_countries__", isCountryShortcut: !0, name: "Por País…", icon: "🌍"
+    }]);
+    var chips = [];
+    for (var i = 0;i < items.length;i++)(function(cat, idx) {
+      var meta = cat.isCountryShortcut ? {
+        icon: cat.icon, name: cat.name
+      }: _liveCatMeta(cat);
+      var btn = a("button", "live-quick-chip focusable");
+      btn.type = "button";
+      btn._catId = String(cat.id);
+      btn.appendChild(a("span", "lqc-ico", meta.icon));
+      btn.appendChild(a("span", "lqc-txt", meta.name));
+      btn.setAttribute("aria-label", cat.isCountryShortcut ? "Filtrar por país": "Filtrar canales por "+meta.name);
+      if (!cat.isCountryShortcut && ba && String(ba.id) === String(cat.id) && !Pa)btn.classList.add("is-selected");
+      btn._activate = function() {
+        if (cat.isCountryShortcut)return void Kl(btn, "countries");
+        en(meta.icon+" "+meta.name);
+        Wa(cat, function() {
+          "home" === te.screen && (Ja(Pa), at[0] && wt(at[0]) ? (kt(at[0]), J[0] && ja(J[0])): _renderLiveQuickCats())
+        })
+      };
+      btn._onMove = function(dir) {
+        var col = idx%6, row = Math.floor(idx/6);
+        if ("left" === dir)return col > 0 && chips[idx-1] ? (kt(chips[idx-1]), !0): !0;
+        if ("right" === dir) {
+          if (col < 5 && chips[idx+1])return kt(chips[idx+1]), !0;
+          var chEl = at.filter(function(x) { return x._channel === te.channel })[0] || at[0];
+          return!chEl || (kt(chEl), !0)
+        }
+        if ("up" === dir) {
+          if (row > 0 && chips[idx-6])return kt(chips[idx-6]), !0;
+          var fBtns = document.querySelectorAll(".live-fast .fast-btn.focusable");
+          if (fBtns && fBtns.length) {
+            var fi = Math.min(fBtns.length-1, Math.round(col*(fBtns.length-1)/5));
+            return kt(fBtns[fi]), !0
+          }
+          return!tt[0] || (kt(tt[0]), !0)
+        }
+        if ("down" === dir)return row === 0 && chips[idx+6] ? (kt(chips[idx+6]), !0): !0;
+        return!1
+      };
+      Ht(btn), grid.appendChild(btn), chips.push(btn)
+    })(items[i], i)
   }
   function _syncLiveFilterBar(count) {
     var fb = document.getElementById("live-filter-bar"), fi = document.getElementById("live-filter-info"), fc = document.getElementById("live-filter-clear");
     var m = _liveCatMeta(ba);
     var total = "number" == typeof count ? count: Za().length;
-    var label = m.icon+" "+m.name;
-    var hasFilter = !!(Pa || qa || ba && !Ha(ba));
+    var isAll = Ha(ba);
+    var label = isAll ? "Todos los canales": m.icon+" "+m.name;
+    var hasFilter = !!(Pa || qa || ba && !isAll);
     if (qa)label = '🔍 "'+qa+'"';
-    else if (Pa)label = "★ Favoritos · "+m.name;
-    if (fi)fi.innerHTML = '<span class="lfb-label"></span><span class="lfb-count"></span>', fi.querySelector(".lfb-label").textContent = label, fi.querySelector(".lfb-count").textContent = total+(1 === total ? " canal": " canales");
+    else if (Pa)label = "★ Favoritos"+(isAll ? "": " · "+m.name);
+    if (fi) {
+      fi.innerHTML = '<span class="live-filter-trigger-copy"><span class="lfb-prefix">Viendo:</span><span class="lfb-label"></span></span><span class="lfb-count"></span>';
+      fi.querySelector(".lfb-label").textContent = label;
+      fi.querySelector(".lfb-count").textContent = total+(1 === total ? " canal": " canales")
+    }
     if (fc)fc.style.display = hasFilter ? "": "none";
     if (qe) {
       var badge = qe.querySelector(".pc-cat-badge");
@@ -1845,11 +2047,16 @@ function _esc(v) {
     }
     var countryBtn = document.querySelector(".live-fast .f-country"), catBtn = document.querySelector(".live-fast .f-cat");
     countryBtn && countryBtn.classList.toggle("is-active", "country" === m.group && !Pa);
-    catBtn && catBtn.classList.toggle("is-active", "genre" === m.group && !Ha(ba) && !Pa);
+    catBtn && catBtn.classList.toggle("is-active", "genre" === m.group && !isAll && !Pa);
     var pcCountry = qe && qe.querySelector(".pc-btn-country"), pcCat = qe && qe.querySelector(".pc-btn-filter");
     pcCountry && pcCountry.classList.toggle("is-active", "country" === m.group && !Pa);
-    pcCat && pcCat.classList.toggle("is-active", "genre" === m.group && !Ha(ba) && !Pa);
-    fb && fb.classList.toggle("has-filter", hasFilter)
+    pcCat && pcCat.classList.toggle("is-active", "genre" === m.group && !isAll && !Pa);
+    fb && fb.classList.toggle("has-filter", hasFilter);
+    var qChips = document.querySelectorAll("#live-quick-cats .live-quick-chip");
+    for (var qi = 0;qi < qChips.length;qi++) {
+      var cEl = qChips[qi];
+      cEl.classList.toggle("is-selected", !Pa && !qa && ba && cEl._catId === String(ba.id))
+    }
   }
   function Ua(e) {
     Pa = !1, qa = "", Ba(), Wa(function() {
@@ -2033,7 +2240,7 @@ function _esc(v) {
         for (var e = 0;e < a.length;e++)if (a[e] && a[e].id === ga.id)return;a.push(ga)
       }(), a.push({
         id: "addons", name: "Addons M3U", isAddon: !0
-      }), ya = a, Ca = !0, ba || (ba = ya[0]), Ql(), J.length && _saveLiveBootCache()
+      }), ya = a, Ca = !0, ba || (ba = ya[0]), Ql(), _renderLiveQuickCats(), J.length && _saveLiveBootCache()
     }))
   }
 
@@ -2084,6 +2291,8 @@ function _esc(v) {
         if ("up" === dir) {
           var r = (o = s.indexOf(e)) > 0 ? s[o-1]: -1, i = r >= 0 ? st[r]: null;
           if (r >= 0)return i || (Ja(!!d, r), i = st[r]), !i || (kt(i), !0);
+          var fiEl = document.getElementById("live-filter-info");
+          if (fiEl && wt(fiEl))return kt(fiEl), !0;
           var clEl = document.getElementById("live-filter-clear");
           return clEl && wt(clEl) ? (kt(clEl), !0): (!tt[0] || kt(tt[0]), !0)
         }
@@ -2110,6 +2319,8 @@ function _esc(v) {
           if ("up" === dir) {
             var clBtn = document.getElementById("live-filter-clear");
             if (clBtn && wt(clBtn))return kt(clBtn), !0;
+            var fiBtn = document.getElementById("live-filter-info");
+            if (fiBtn && wt(fiBtn))return kt(fiBtn), !0;
             var c = document.querySelector(".live-fast .f-srch");
             return!c || (kt(c), !0)
           }
@@ -5293,7 +5504,7 @@ function _esc(v) {
     }, pcC._activate = function() {
       Kl(pcC, "countries")
     }, L._activate = function() {
-      Kl(L, "genres")
+      Kl(L, "featured")
     }, k._activate = function() {
       Pa = !Pa, Ba(), _syncLiveFilterBar(), ns(te.channel), en(Pa ? "Mostrando canales favoritos": "Mostrando todos los canales"), kt(k)
     }, T._activate = function() {
@@ -5627,12 +5838,17 @@ function _esc(v) {
         te.adultEnabled || (t = t.filter(function(e) {
           return!(!e || !e.isAddon && ce(e))
         }));
+        t = t.slice().sort(function(x, y) {
+          var mx = _liveCatMeta(x), my = _liveCatMeta(y);
+          if (mx.priority !== my.priority)return mx.priority-my.priority;
+          return String(mx.name || "").localeCompare(String(my.name || ""), "es")
+        });
         for (var n = "", i = 0;i < t.length;i++)n += t[i].id+"|";
         var o = te.focus && te.focus._cat ? te.focus._cat: null;
         if (n !== ht) {
           r(e);
           for (var l = [], s = 0;s < t.length;s++) {
-            var d = t[s], c = a("button", "pc-cat-pill focusable", d.name);
+            var d = t[s], dm = _liveCatMeta(d), c = a("button", "pc-cat-pill focusable", dm.icon+" "+dm.name);
             c._cat = d, c._idx = s, c._activate = function(e) {
               return function() {
                 var t = J[te.channel] ? de(J[te.channel]): "";
@@ -5672,12 +5888,14 @@ function _esc(v) {
       }
     }
   }
-  var Jl = null, _pcatTab = "genres";
+  var Jl = null, _pcatTab = "featured";
   function Kl(e, initialTab) {
     if (Jl = e || te.focus, dt || (dt = n("player-categories"), ct = n("pcat-grid"), ut = n("pcat-sub")), dt && ct) {
       var t = n("screen-player");
       t && t.classList.add("categories-open"), qe && qe.classList.remove("is-active"), Pe && (Pe.classList.remove("is-active"), Pe.style.display = "none"), te.categoryPickerOpen = !0, dt.classList.add("is-active"), oi();
-      var tabsEl = n("pcat-tabs"), closeBtn = n("pcat-close");
+      var tabsEl = n("pcat-tabs"), closeBtn = n("pcat-close"), resetBtn = n("pcat-reset");
+      var hasActiveFilter = !!(Pa || qa || ba && !Ha(ba));
+      if (resetBtn)resetBtn.style.display = hasActiveFilter ? "": "none";
       function _getLists() {
         var all = (ya && ya.length ? ya: ma.slice()).slice();
         te.adultEnabled || (all = all.filter(function(c) {
@@ -5689,26 +5907,41 @@ function _esc(v) {
           "country" === meta.group ? countries.push(all[k]): genres.push(all[k])
         }
         countries.sort(function(x, y) {
-          return String(x.name || "").localeCompare(String(y.name || ""), "es")
+          return String(_liveCatMeta(x).name || "").localeCompare(String(_liveCatMeta(y).name || ""), "es")
         });
         genres.sort(function(x, y) {
-          if (Ha(x))return-1;
-          if (Ha(y))return 1;
-          return 0
+          var mx = _liveCatMeta(x), my = _liveCatMeta(y);
+          if (mx.priority !== my.priority)return mx.priority-my.priority;
+          return String(mx.name || "").localeCompare(String(my.name || ""), "es")
         });
+        var orderedAll = genres.concat(countries);
+        var todosCat = null;
+        for (var ti = 0;ti < genres.length;ti++)if (Ha(genres[ti])) {
+          todosCat = genres[ti];
+          break
+        }
+        var favTile = {
+          id: "__virtual_favorites__", isVirtualFav: !0, name: "Mis Favoritos"
+        };
+        var featured = [];
+        todosCat && featured.push(todosCat);
+        featured.push(favTile);
+        var quick = _getLiveQuickCategories();
+        for (var qi = 0;qi < quick.length;qi++)featured.push(quick[qi]);
         return {
-          all: all, countries: countries, genres: genres
+          featured: featured, all: orderedAll, countries: countries, genres: genres
         }
       }
       var lists = _getLists();
-      _pcatTab = "countries" === initialTab || "genres" === initialTab || "all" === initialTab ? initialTab: ba && "country" === _liveCatMeta(ba).group ? "countries": "genres";
+      _pcatTab = "featured" === initialTab || "countries" === initialTab || "genres" === initialTab || "all" === initialTab ? initialTab: ba && "country" === _liveCatMeta(ba).group ? "countries": "featured";
       var _tabEls = [];
       function _renderGrid() {
         if (!ct)return;
-        var items = "countries" === _pcatTab ? lists.countries: "genres" === _pcatTab ? lists.genres: lists.all;
+        var items = "featured" === _pcatTab ? lists.featured: "countries" === _pcatTab ? lists.countries: "genres" === _pcatTab ? lists.genres: lists.all;
         r(ct);
         if (ut) {
-          ut.textContent = items.length ? items.length+("countries" === _pcatTab ? " países y regiones · selecciona para filtrar canales": "genres" === _pcatTab ? " categorías y géneros · selecciona para ver canales": " opciones en total · países y categorías"): "Cargando categorías…"
+          var subHint = "featured" === _pcatTab ? " categorías recomendadas · elige una para filtrar al instante": "countries" === _pcatTab ? " países y regiones · selecciona para filtrar canales": "genres" === _pcatTab ? " temáticas y géneros · selecciona para ver canales": " opciones en total · temáticas y países";
+          ut.textContent = items.length ? items.length+subHint: "Cargando categorías…"
         }
         var tileEls = [];
         for (var idx = 0;idx < items.length;idx++)(function(cat, pos) {
@@ -5716,11 +5949,26 @@ function _esc(v) {
           var tile = a("button", "pcat-tile focusable");
           tile.type = "button";
           var icoSpan = a("span", "pcat-ico", meta.icon);
+          var copyWrap = a("span", "pcat-copy");
           var nmSpan = a("span", "pcat-name", meta.name);
-          tile.appendChild(icoSpan), tile.appendChild(nmSpan);
-          ba && String(ba.id) === String(cat.id) && tile.classList.add("is-selected");
+          var descSpan = a("span", "pcat-desc", meta.desc || "Canales en vivo");
+          copyWrap.appendChild(nmSpan), copyWrap.appendChild(descSpan);
+          tile.appendChild(icoSpan), tile.appendChild(copyWrap);
+          if (cat.isVirtualFav)Pa && tile.classList.add("is-selected");
+          else if (!Pa && ba && String(ba.id) === String(cat.id))tile.classList.add("is-selected");
           tile._cat = cat;
           tile._activate = function() {
+            if (cat.isVirtualFav) {
+              Pa = !0, Ba(), Yl(!0), en("★ Mis Favoritos");
+              if ("home" === te.screen) {
+                Ja(!0);
+                var fRow = at[0] || document.querySelector(".live-fast .f-fav");
+                fRow && wt(fRow) && kt(fRow)
+              } else if ("player" === te.screen) {
+                _syncLiveFilterBar(), ns(te.channel), qe && qe.classList.add("is-active")
+              }
+              return
+            }
             var chosen = cat;
             Yl(!0), en(meta.icon+" "+meta.name), "player" === te.screen && Oe && kt(Oe), Wa(chosen, function() {
               if (te.channel = 0, "player" === te.screen)J && J.length && J[0] && Ad(J[0], !0), qd();
@@ -5749,11 +5997,13 @@ function _esc(v) {
         if (!tabsEl)return;
         r(tabsEl), _tabEls = [];
         var defs = [{
+          id: "featured", label: "⭐ Recomendados ("+lists.featured.length+")"
+        }, {
+          id: "genres", label: "📺 Temáticas ("+lists.genres.length+")"
+        }, {
           id: "countries", label: "🌍 Países ("+lists.countries.length+")"
         }, {
-          id: "genres", label: "📺 Géneros ("+lists.genres.length+")"
-        }, {
-          id: "all", label: "⭐ Todo ("+lists.all.length+")"
+          id: "all", label: "📋 Todo ("+lists.all.length+")"
         }];
         for (var ti = 0;ti < defs.length;ti++)(function(def, tIdx) {
           var tb = a("button", "pcat-tab focusable"+(_pcatTab === def.id ? " is-active": ""), def.label);
@@ -5772,7 +6022,10 @@ function _esc(v) {
           tb._onMove = function(dir) {
             if ("left" === dir && tIdx > 0 && _tabEls[tIdx-1])return kt(_tabEls[tIdx-1]), !0;
             if ("right" === dir && tIdx < _tabEls.length-1 && _tabEls[tIdx+1])return kt(_tabEls[tIdx+1]), !0;
-            if ("up" === dir)return!closeBtn || !wt(closeBtn) || (kt(closeBtn), !0);
+            if ("up" === dir) {
+              if (resetBtn && wt(resetBtn))return kt(resetBtn), !0;
+              return!closeBtn || !wt(closeBtn) || (kt(closeBtn), !0)
+            }
             if ("down" === dir) {
               var g0 = ct && (ct.querySelector(".pcat-tile.is-selected") || ct.querySelector(".pcat-tile.focusable"));
               return!g0 || (kt(g0), !0)
@@ -5782,9 +6035,20 @@ function _esc(v) {
           Ht(tb), tabsEl.appendChild(tb), _tabEls.push(tb)
         })(defs[ti], ti)
       }
+      resetBtn && (resetBtn._activate = function() {
+        Yl(!0), Ua("home" === te.screen ? document.querySelector(".live-fast .f-all"): qe && qe.querySelector(".pc-btn-all"))
+      }, resetBtn._onMove = function(dir) {
+        if ("right" === dir)return!closeBtn || !wt(closeBtn) || (kt(closeBtn), !0);
+        if ("down" === dir) {
+          var t0 = tabsEl && (tabsEl.querySelector(".pcat-tab.is-active") || tabsEl.querySelector(".pcat-tab.focusable")) || ct && ct.querySelector(".pcat-tile.focusable");
+          return!t0 || (kt(t0), !0)
+        }
+        return!1
+      }, Ht(resetBtn));
       closeBtn && (closeBtn._activate = function() {
         Yl()
       }, closeBtn._onMove = function(dir) {
+        if ("left" === dir)return!resetBtn || !wt(resetBtn) || (kt(resetBtn), !0);
         if ("down" === dir) {
           var t0 = tabsEl && (tabsEl.querySelector(".pcat-tab.is-active") || tabsEl.querySelector(".pcat-tab.focusable")) || ct && ct.querySelector(".pcat-tile.focusable");
           return!t0 || (kt(t0), !0)

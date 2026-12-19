@@ -7,6 +7,13 @@
   color: var(--color-fg-primary);
 }
 
+.search-keyboard .kb-edit,
+.da-input,
+.url-kb-input,
+.proxy-input {
+  border-radius: var(--radius-control);
+}
+
 .search-keyboard .kb-edit.is-focused {
   border: 2px solid var(--color-focus-bg);
   box-shadow: 0 0 0 0.125rem var(--color-focus-bg);
@@ -50,7 +57,8 @@
 .settings-item.is-selected:not(.is-focused) {
   background: rgba(255, 255, 255, 0.09);
   border: 1px solid var(--color-border-default);
-  border-left: 3px solid #ffffff;
+  box-shadow: inset 0.25rem 0 0 #ffffff;
+  overflow: hidden;
   color: var(--color-fg-primary);
 }
 
@@ -79,14 +87,16 @@
   color: var(--color-fg-primary);
 }
 
+.settings-right .panel-box,
 .account-metric-card,
 .account-card,
 .pb-row,
 .dg-note,
 .sp-about-update-box {
   background: var(--color-surface-1);
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-lg);
+  border: var(--border-hairline);
+  border-radius: var(--radius-card);
+  overflow: hidden;
 }
 
 .account-metric-card .am-label {
@@ -94,7 +104,7 @@
 }
 
 .dg-note {
-  border-left: 3px solid #ffffff;
+  box-shadow: inset 0.25rem 0 0 #ffffff;
 }
 
 .account-badge.badge-vip {
@@ -119,8 +129,9 @@
 .dialog-url-kb-box {
   background: var(--color-surface-1);
   border: 1px solid var(--color-border-strong);
-  border-radius: 1.375rem;
+  border-radius: var(--radius-modal);
   box-shadow: var(--shadow-float);
+  overflow: hidden;
 }
 
 .da-section-title {
@@ -151,15 +162,19 @@
 }
 
 .search-nav-btn {
-  padding: 4px 18px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.25rem 1.125rem;
+  border-radius: var(--radius-pill);
+  border: var(--border-soft);
   background: rgba(255, 255, 255, 0.08);
   color: #ffffff;
-  font-size: 20px;
+  font-size: 1.25rem;
   font-weight: 600;
-  line-height: 28px;
+  line-height: 1.75rem;
   cursor: pointer;
+}
+
+.app-toast {
+  border-radius: var(--radius-pill);
 }
 
 .search-nav-btn:disabled {

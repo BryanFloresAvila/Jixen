@@ -2,15 +2,51 @@
    CARDS, POSTERS, BENTO HERO, FEEDBACK BANNERS, FILTER & MI LISTA
    ============================================================================= */
 
-.poster,
-.poster .p-img {
-  border-radius: var(--radius-md);
-  background-color: var(--color-surface-1);
+.poster {
+  background: var(--color-surface-1);
+  background-image: none;
+  background-clip: padding-box;
+  border: var(--border-hairline);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: none;
 }
 
-.poster {
-  border: 1px solid var(--color-border-subtle);
-  box-shadow: 0 0.375rem 1.25rem rgba(0, 0, 0, 0.5);
+.poster .p-img {
+  background: transparent;
+  background-image: none;
+  border-radius: calc(var(--radius-card) - 1px);
+  object-fit: cover;
+  display: block;
+}
+
+.poster .p-score,
+.poster .p-cat,
+.bento .p-score,
+.bento .p-cat {
+  border-radius: var(--radius-xs);
+}
+
+.poster.gold.is-focused::after,
+.free-tile.is-focused .tile-poster::after,
+.detail-player.is-focused::after {
+  display: none;
+  content: none;
+  border-image: none;
+}
+
+.poster.see-more {
+  background: var(--color-surface-1);
+  background-image: none;
+  background-clip: padding-box;
+  border: var(--border-soft);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.poster.see-more.is-focused {
+  border: 3px solid var(--color-focus-bg);
+  background: var(--color-surface-focus);
 }
 
 .poster.is-focused,
@@ -22,6 +58,20 @@
   outline: none;
 }
 
+.section-explorer-card,
+.catalog-card,
+.vod-card {
+  border-radius: var(--radius-card);
+  background: var(--color-surface-1);
+  background-clip: padding-box;
+  overflow: hidden;
+  border: var(--border-hairline);
+}
+
+.section-explorer-card .p-img {
+  border-radius: calc(var(--radius-card) - 1px) calc(var(--radius-card) - 1px) 0 0;
+}
+
 .section-explorer-card.is-focused .section-card-title {
   color: #ffffff;
 }
@@ -29,6 +79,7 @@
 .poster .p-title {
   color: var(--color-fg-primary);
   background: linear-gradient(to bottom, rgba(8, 9, 12, 0) 0%, rgba(8, 9, 12, 0.94) 100%);
+  border-radius: 0 0 calc(var(--radius-card) - 1px) calc(var(--radius-card) - 1px);
 }
 
 /* Matte obsidian fallback card when poster artwork fails/missing */
@@ -54,8 +105,15 @@
 /* Hero Bento */
 .bento {
   background: var(--color-surface-1);
-  border: 1px solid var(--color-border-subtle);
-  border-radius: 1.125rem;
+  background-image: none;
+  background-clip: padding-box;
+  border: var(--border-hairline);
+  border-radius: var(--radius-surface);
+  overflow: hidden;
+}
+
+.bento-img {
+  border-radius: calc(var(--radius-surface) - 1px);
 }
 
 .bento.is-focused {
@@ -67,7 +125,7 @@
 .catalog-filter-box {
   background: var(--color-surface-1);
   border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-2xl);
+  border-radius: var(--radius-modal);
 }
 
 /* Status Banner (#catalog-feedback) */
@@ -79,7 +137,7 @@
   padding: var(--space-5) var(--space-6);
   background: rgba(14, 16, 23, 0.96);
   border: 1px solid var(--color-border-default);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-surface);
   box-shadow: var(--shadow-float);
   display: none;
   align-items: center;
@@ -224,8 +282,10 @@
 
 .history-card {
   background: var(--color-surface-1);
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-md);
+  background-clip: padding-box;
+  border: var(--border-hairline);
+  border-radius: var(--radius-card);
+  overflow: hidden;
 }
 
 .history-poster {
@@ -255,6 +315,7 @@
 
 .history-grid-empty {
   background: var(--color-surface-1);
-  border: 1px solid var(--color-border-subtle);
+  border: var(--border-hairline);
+  border-radius: var(--radius-card);
   color: var(--color-fg-secondary);
 }
