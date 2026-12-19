@@ -404,6 +404,7 @@ class MediaProxyServer(
             val call = client.newCall(reqBuilder.build())
             activeCalls.add(call)
             try {
+                var retryMasked = false
                 call.execute().use { resp ->
                     reqCount.incrementAndGet()
                     lastStatus.set(resp.code)
@@ -415,7 +416,8 @@ class MediaProxyServer(
                         (resp.code == 403 || resp.code == 451)
                     ) {
                         entry.maskSni = true
-                        continue
+                        retryMasked = true
+                        return@use
                     }
 
                     val rawCt = resp.header("Content-Type").orEmpty().lowercase(Locale.ROOT)
@@ -495,6 +497,7 @@ class MediaProxyServer(
                     }
                     return resp.code
                 }
+                if (retryMasked) continue
             } catch (t: Throwable) {
                 errCount.incrementAndGet()
                 val msg = t.message ?: t.javaClass.simpleName
