@@ -1,15 +1,15 @@
 {
   "version": "1.0.0",
-  "upstreamVersion": "3.1.135",
+  "upstreamVersion": "3.1.137",
   "name": "Jixen",
   "packageId": "JixenTV001",
   "appId": "JixenTV001.Jixen",
-  "updatedAt": "2026-12-20T00:19:50Z",
+  "updatedAt": "2026-12-20T06:11:56Z",
   "wgtUrl": "https://github.com/BryanFloresAvila/xuper-tizen-tv/releases/download/v1.0.0/Jixen-unsigned.wgt",
-  "wgtSha256": "70dbe62f6b49dd12dbaf63841bd5d9915dae43bb2df123ef0095763336923072",
-  "changelog": "v3.1.135: corrige la regresion de TV en vivo de la v3.1.134. Se restaura la firma Content-Auth del resolve (la firma por peticion provocaba HTTP 409/503 en varias redes y el canal no abria) y se evita que peticiones tardias del canal anterior roben el token activo del proxy y corten el canal nuevo al cambiar de canal. Se mantiene el arreglo de pantalla completa de la v3.1.134: al montar una senal nueva no se envia /media/abort ni abortMedia. Mantiene v3.1.133 y anteriores.",
+  "wgtSha256": "3ae714c560d0ef382d8bd055b2e0dfdabea9e8a0321c9a898a5ff1875a704d64",
+  "changelog": "v3.1.137: (1) Corrige la carga de canales en vivo de v3.1.136: si la re-firma de Content-Auth recibe HTTP 403/409/451/503 tras recalibrar el reloj, hace fallback a la firma original de resolveLive (comportamiento de v3.1.132/v3.1.135) y, si el manifiesto sigue rechazado, rota automaticamente a backupUrls. (2) Nuevo sistema de envio de reportes desde Diagnostico -> Enviar reporte (incluye modelo de TV, version de webOS, errores JS/app, liveLog y proxyStats con el ultimo codigo HTTP), listo para reenviar a Telegram via Cloudflare Worker o por enlace corto. Mantiene v3.1.136 y anteriores.",
   "ipkUrl": "https://github.com/BryanFloresAvila/xuper-tizen-tv/releases/download/v1.0.0/Jixen.ipk",
-  "ipkSha256": "8d9429f8eb0c07259f48f99e51a1c35a77e52dce3894a924ee2bf8f4ff390965",
+  "ipkSha256": "57bc029a18b8ed5b122cc0e2872a7044da366fd674084cdbb4a8b8cfef97b5c9",
   "apkUrl": "https://github.com/BryanFloresAvila/xuper-tizen-tv/releases/download/v1.0.0/Jixen.apk",
-  "apkSha256": "82d61f564aa6abee225ff4fead0d2ffd03bb8370828df12252068054cca2705f"
+  "apkSha256": "7a9a45793d679d93ca7ce84f724ef9866b1795c636ba9de63ca4274bffc94d16"
 }
