@@ -1,15 +1,15 @@
 {
   "version": "1.0.0",
-  "upstreamVersion": "3.1.137",
+  "upstreamVersion": "3.1.141",
   "name": "Jixen",
   "packageId": "JixenTV001",
   "appId": "JixenTV001.Jixen",
-  "updatedAt": "2026-12-20T12:09:47Z",
+  "updatedAt": "2026-12-20T18:08:51Z",
   "wgtUrl": "https://github.com/BryanFloresAvila/xuper-tizen-tv/releases/download/v1.0.0/Jixen-unsigned.wgt",
-  "wgtSha256": "3ae714c560d0ef382d8bd055b2e0dfdabea9e8a0321c9a898a5ff1875a704d64",
-  "changelog": "v3.1.137: (1) Corrige la carga de canales en vivo de v3.1.136: si la re-firma de Content-Auth recibe HTTP 403/409/451/503 tras recalibrar el reloj, hace fallback a la firma original de resolveLive (comportamiento de v3.1.132/v3.1.135) y, si el manifiesto sigue rechazado, rota automaticamente a backupUrls. (2) Nuevo sistema de envio de reportes desde Diagnostico -> Enviar reporte (incluye modelo de TV, version de webOS, errores JS/app, liveLog y proxyStats con el ultimo codigo HTTP), listo para reenviar a Telegram via Cloudflare Worker o por enlace corto. Mantiene v3.1.136 y anteriores.",
+  "wgtSha256": "756eb600993254c74ff7b6d637595bd82df27e664f6213478ecdc41c1a55c13e",
+  "changelog": "v3.1.141: TV en vivo: (1) Guarda _resignAuth en hlsState tambien ante HTTP 403 (no solo 409) para que los segmentos siguientes re-firmen al primer intento sin acumular 403. (2) Rotacion circular de backupUrls incluyendo el CDN primario, evitando quedar atrapado en un respaldo con HTTP 503. Mantiene v3.1.140 y anteriores.",
   "ipkUrl": "https://github.com/BryanFloresAvila/xuper-tizen-tv/releases/download/v1.0.0/Jixen.ipk",
-  "ipkSha256": "57bc029a18b8ed5b122cc0e2872a7044da366fd674084cdbb4a8b8cfef97b5c9",
+  "ipkSha256": "665d4cbf65c067d50c87e6dbfe7b7dd0e70eb04b212274deff13817fac6c3fdc",
   "apkUrl": "https://github.com/BryanFloresAvila/xuper-tizen-tv/releases/download/v1.0.0/Jixen.apk",
-  "apkSha256": "7bfd3cfa289f516a30a59ace4d3c90b6920e01c15660f439467c5a2937150869"
+  "apkSha256": "30cef1cee94357e09f6717d1073968db299ae21c820d8ff50fc22df7c729fb88"
 }
