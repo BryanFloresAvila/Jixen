@@ -4,12 +4,12 @@
   "name": "Jixen",
   "packageId": "JixenTV001",
   "appId": "JixenTV001.Jixen",
-  "updatedAt": "2026-12-21T06:17:57Z",
+  "updatedAt": "2026-12-21T12:11:22Z",
   "wgtUrl": "https://github.com/BryanFloresAvila/xuper-tizen-tv/releases/download/v1.0.0/Jixen-unsigned.wgt",
   "wgtSha256": "7cb72b05397eba305d05c216ddce1a8dc963edfa94c97a6924ca8836f7026da2",
   "changelog": "v3.1.145: TV en vivo sin lag: (1) Al rotar a un CDN de respaldo (backupUrls), proxy.js fija ese host sano en tokens[n] en lugar de volver a golpear el CDN caido en cada refresco de manifiesto cada 5 s (que vaciaba el buffer). (2) Ante HTTP 5xx (502/503/530) no pierde tiempo re-firmando Content-Auth sobre el mismo servidor caido y rota de inmediato. Mantiene v3.1.144 y anteriores.",
   "ipkUrl": "https://github.com/BryanFloresAvila/xuper-tizen-tv/releases/download/v1.0.0/Jixen.ipk",
   "ipkSha256": "5c669982738bf08b087b67f62c63db90e5edf7873a58ecc5774e1b4072b63c57",
   "apkUrl": "https://github.com/BryanFloresAvila/xuper-tizen-tv/releases/download/v1.0.0/Jixen.apk",
-  "apkSha256": "cd613e5042912c3ce1d3a5a74c8c208c4c59a4aa8ffc417998114853d60055ac"
+  "apkSha256": "276a124c83e33fb9fc0f1ee45e78fb250d108d753fbbf31f53a6ffc071c94c51"
 }
