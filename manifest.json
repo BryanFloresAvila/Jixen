@@ -3,14 +3,14 @@
   "appId": "JixenTV001.Jixen",
   "name": "Jixen",
   "version": "1.0.0",
-  "upstreamVersion": "3.1.141",
-  "updatedAt": "2026-12-20T18:08:51Z",
+  "upstreamVersion": "3.1.144",
+  "updatedAt": "2026-12-21T00:20:23Z",
   "downloadUrl": "https://github.com/BryanFloresAvila/xuper-tizen-tv/releases/download/v1.0.0/Jixen-unsigned.wgt",
-  "sha256": "756eb600993254c74ff7b6d637595bd82df27e664f6213478ecdc41c1a55c13e",
+  "sha256": "7530da48f70d3f672f17f53fbc0fbda045a6ea560a5f7cd8f863df4c4fe01383",
   "remoteConfigUrl": "https://raw.githubusercontent.com/BryanFloresAvila/xuper-tizen-tv/main/remote-config.json",
   "seedsUrl": "https://raw.githubusercontent.com/BryanFloresAvila/xuper-tizen-tv/main/seeds.json",
   "ipkUrl": "https://github.com/BryanFloresAvila/xuper-tizen-tv/releases/download/v1.0.0/Jixen.ipk",
-  "ipkSha256": "665d4cbf65c067d50c87e6dbfe7b7dd0e70eb04b212274deff13817fac6c3fdc",
+  "ipkSha256": "8244b226539759d3ee55d6ff00b28902f507c7ca581ba5f0e91e887e7623dac2",
   "apkUrl": "https://github.com/BryanFloresAvila/xuper-tizen-tv/releases/download/v1.0.0/Jixen.apk",
-  "apkSha256": "30cef1cee94357e09f6717d1073968db299ae21c820d8ff50fc22df7c729fb88"
+  "apkSha256": "da42ad91ced43577ca4c1cbe944b155c6207a4dd6ee7ddb02f2f61afc7f504ef"
 }
