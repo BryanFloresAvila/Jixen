@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22T00:19:14Z",
-  "upstreamVersion": "3.1.149",
-  "source": "https://github.com/cristianco7/XUPER-HYDRA-PORT-WEBOS/releases/download/v3.1.149/com.webosflux.xuptertv.fidelity_3.1.149_all.ipk",
+  "updatedAt": "2026-12-22T06:13:24Z",
+  "upstreamVersion": "3.1.152",
+  "source": "https://github.com/cristianco7/XUPER-HYDRA-PORT-WEBOS/releases/download/v3.1.152/com.webosflux.xuptertv.fidelity_3.1.152_all.ipk",
   "keyHex": "db5ddfdb869cff5e1beffe1cd37fdadb4f7fdfcdde69dd5b",
   "hosts": [
     "edastu.udigkkrc.com",
@@ -35,8 +35,8 @@
     "free": "masnew_free"
   },
   "seedUrls": [
-    "https://raw.githubusercontent.com/BryanFloresAvila/xuper-tizen-tv/main/seeds.json",
-    "https://cdn.jsdelivr.net/gh/BryanFloresAvila/xuper-tizen-tv@main/seeds.json",
+    "https://raw.githubusercontent.com/BryanFloresAvila/Jixen/main/seeds.json",
+    "https://cdn.jsdelivr.net/gh/BryanFloresAvila/Jixen@main/seeds.json",
     "https://raw.githubusercontent.com/cristianco7/XUPER-HYDRA-PORT-WEBOS/seeds/seeds.json"
   ]
 }

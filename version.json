@@ -1,15 +1,15 @@
 {
   "version": "1.0.0",
-  "upstreamVersion": "3.1.149",
+  "upstreamVersion": "3.1.152",
   "name": "Jixen",
   "packageId": "JixenTV001",
   "appId": "JixenTV001.Jixen",
-  "updatedAt": "2026-12-22T00:19:14Z",
-  "wgtUrl": "https://github.com/BryanFloresAvila/xuper-tizen-tv/releases/download/v1.0.0/Jixen-unsigned.wgt",
-  "wgtSha256": "330ddc54e40db1969c0a24ea6ad93a6c0232768b7519c2fe84f4fa101a6f89fd",
-  "changelog": "v3.1.149: (1) El diagnóstico comprueba las URLs de TV en vivo con GET y Range mínimo y ya no marca HTTP 4xx como OK. (2) El proxy conserva las respuestas de error de manifiestos HLS sin reescribirlas como playlists inválidas.",
-  "ipkUrl": "https://github.com/BryanFloresAvila/xuper-tizen-tv/releases/download/v1.0.0/Jixen.ipk",
-  "ipkSha256": "3814c2c6f227706b9932db56d21596ab7b095d341089bd20ed935684b4ee0c31",
-  "apkUrl": "https://github.com/BryanFloresAvila/xuper-tizen-tv/releases/download/v1.0.0/Jixen.apk",
-  "apkSha256": "ca852bff3a71319816449d6666c112402e8eb6d4cf5595deeb5b875addf42411"
+  "updatedAt": "2026-12-22T06:13:24Z",
+  "wgtUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen-unsigned.wgt",
+  "wgtSha256": "6e7eec9397c9eb466afd0bbab1dd7ef07fd003549ecb8f35b48cdd6d15bb5a16",
+  "changelog": "v3.1.152: el catálogo del portal ahora normaliza títulos que llegan solo con vodId, para que Películas y Series no queden vacías cuando el portal omite id.",
+  "ipkUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen.ipk",
+  "ipkSha256": "9736c2c946622e4029e05cd94a42fedd065d851bc1a57edbaa2fd29aba57755b",
+  "apkUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen.apk",
+  "apkSha256": "21c14f1f28fad8a7ac1d907d1efb60c5e23422ecad81c62683e10ee75b8b0335"
 }
