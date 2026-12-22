@@ -1,15 +1,15 @@
 {
   "version": "1.0.0",
-  "upstreamVersion": "3.1.152",
+  "upstreamVersion": "3.1.158",
   "name": "Jixen",
   "packageId": "JixenTV001",
   "appId": "JixenTV001.Jixen",
-  "updatedAt": "2026-12-22T12:10:52Z",
+  "updatedAt": "2026-12-22T18:09:34Z",
   "wgtUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen-unsigned.wgt",
-  "wgtSha256": "b7ea7d01ed9c647f70e7c07e1f4c6b426403af1b75c52d22a9045a905e9a3f59",
-  "changelog": "v3.1.152: el catálogo del portal ahora normaliza títulos que llegan solo con vodId, para que Películas y Series no queden vacías cuando el portal omite id.",
+  "wgtSha256": "fe48a0dd821186a145dc9a1489d4922ca0994eb136ed79be27d0be20582cb94b",
+  "changelog": "v3.1.158: la app detecta mejor la versión de webOS (antes podía confundirla con la del firmware) y elige el formato correcto para Modo Fluido en cada TV. Si ese formato falla, ahora prueba de verdad con el otro, y el diagnóstico muestra el que se usó.",
   "ipkUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen.ipk",
-  "ipkSha256": "cffdf78d0a3160d7014aa24dab45ad2a3db79b910eb232062fbe726dc984c99d",
+  "ipkSha256": "e751c80843cb1cb72960d92dd0d37d7e6fad14f2c04a57f4a22f3151cfb78557",
   "apkUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen.apk",
-  "apkSha256": "09277ed6d30008caca443c1159b641535bd884266c581421e8e59d3372bd4323"
+  "apkSha256": "438c59e768005ba61ba04f890e708438829e4486dc5d05390ae8dc8d87ebf786"
 }
