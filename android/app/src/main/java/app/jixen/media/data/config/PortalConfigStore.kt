@@ -346,6 +346,7 @@ class PortalConfigStore(
             "anime" to "masnew_anime",
             "kids" to "masnew_kids",
             "free" to "masnew_free",
+            "explore" to "masnew_explorar",
         )
 
         val ROOT_CATEGORY = mapOf(
@@ -355,6 +356,7 @@ class PortalConfigStore(
             "anime" to "anime",
             "kids" to "infantil",
             "free" to "gratis",
+            "explore" to "explorar",
         )
 
         private val REMOTE_URLS = listOf(

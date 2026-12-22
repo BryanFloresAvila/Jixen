@@ -86,7 +86,7 @@ function _esc(v) {
     loading: !1, source: "demo", error: null
   }, m = {
     refreshing: !1, lastSync: 0, roots: 0, error: null
-  }, y = ["featured", "movies", "series", "anime", "kids", "free"], b = {
+  }, y = (Array.isArray(v.roots) && v.roots.length ? v.roots.slice(): ["featured", "movies", "series", "anime", "kids", "free", "explore"]), b = {
     at: 0, total: 0, moviezone: 0
   };
   function C(e) {
@@ -343,53 +343,60 @@ function _esc(v) {
     }, null), !0): (d("El servicio Jixen no está disponible", null), !1)
   }
   function j() {
-    if (!m.refreshing) {
-      m.refreshing = !0, m.error = null, $();
-      var e = {}, a = !1, pending = y.length, done = !1, safety = null;
-      function commit() {
-        !(function(e) {
-          var t = {}, a = [], n = {};function r(e) {
-            if (e && e.id) {
-              var r = String(e.id);if (t[r]) {
-                var i = t[r];for (var o in e)Object.prototype.hasOwnProperty.call(e, o) && "row" !== o && "" !== e[o] && "—" !== e[o] && null !== e[o] && void 0 !== e[o] && (i[o] = e[o])
-              } else t[r] = e, a.push(r);var l = String(e.category || "").split(",");n[r] = n[r] || {};for (var s = 0;s < l.length;s++)l[s] && (n[r][l[s]] = !0)
-            }
-          } for (var i = 0;i < y.length;i++)for (var o = e[y[i]] || [], l = 0;l < o.length;l++)o[l].portal = !0, r(o[l]);for (var s = 0, d = 0, c = 0;c < y.length;c++)for (var u = e[y[c]] || [], p = 0;p < u.length;p++)s++, "moviezone" === u[p].source && d++;if (s && (b.at = Date.now(), b.total = s, b.moviezone = d), a.length) {
-            for (var f = [], v = 0;v < a.length;v++) {
-              var h = t[a[v]];h.category = Object.keys(n[a[v]]).join(","), f.push(h)
-            } for (var g = function() {
-              for (var e = F(), t = [], a = 0;a < e.length;a++)if (e[a] && e[a].streamUrl) {
-                var n = {};for (var r in e[a])Object.prototype.hasOwnProperty.call(e[a], r) && (n[r] = e[a][r]);n.category = "demo", n.portal = !1, t.push(n)
-              } return t
-            }(), m = 0;m < g.length;m++)f.push(g[m]);f.length && q(f, "portal", !0)
+    if (m.refreshing) return;
+    m.refreshing = !0, m.error = null, $();
+    var e = {}, pending = y.length, failed = [], settled = !1;
+    function commit() {
+      !(function(e) {
+        var t = {}, a = [], n = {};function r(e) {
+          if (e && e.id) {
+            var r = String(e.id);if (t[r]) {
+              var i = t[r];for (var o in e)Object.prototype.hasOwnProperty.call(e, o) && "row" !== o && "" !== e[o] && "—" !== e[o] && null !== e[o] && void 0 !== e[o] && (i[o] = e[o])
+            } else t[r] = e, a.push(r);var l = String(e.category || "").split(",");n[r] = n[r] || {};for (var s = 0;s < l.length;s++)l[s] && (n[r][l[s]] = !0)
           }
-        })(e)
-      }
-      function finish() {
-        if (!done) {
-          done = !0, safety && (clearTimeout(safety), safety = null), m.refreshing = !1, m.lastSync = Date.now(), commit(), $(), a && m.retryTimer && (clearTimeout(m.retryTimer), m.retryTimer = null), a || u.length || _loadPortalSnapshot(function(err, snap) {
-            var t = snap ? C(snap): [];t.length && !u.length && (m.error = null, q(t, "portal-snapshot", !0), $())
-          }), a || m.retryTimer || (m.error = m.error || "El portal de Jixen no respondió desde tu red", en("El portal de Jixen no respondió. Reintentando en 20 segundos…"), m.retryTimer = setTimeout(function() {
-            m.retryTimer = null, j()
-          }, 2e4))
+        } for (var i = 0;i < y.length;i++)for (var o = e[y[i]] || [], l = 0;l < o.length;l++)o[l].portal = !0, r(o[l]);for (var s = 0, d = 0, c = 0;c < y.length;c++)for (var u = e[y[c]] || [], p = 0;p < u.length;p++)s++, "moviezone" === u[p].source && d++;if (s && (b.at = Date.now(), b.total = s, b.moviezone = d), a.length) {
+          for (var f = [], v = 0;v < a.length;v++) {
+            var h = t[a[v]];h.category = Object.keys(n[a[v]]).join(","), f.push(h)
+          } for (var g = function() {
+            for (var e = F(), t = [], a = 0;a < e.length;a++)if (e[a] && e[a].streamUrl) {
+              var n = {};for (var r in e[a])Object.prototype.hasOwnProperty.call(e[a], r) && (n[r] = e[a][r]);n.category = "demo", n.portal = !1, t.push(n)
+            } return t
+          }(), m = 0;m < g.length;m++)f.push(g[m]);f.length && q(f, "portal", !0)
         }
-      }
-      safety = setTimeout(finish, 6500);
-      for (var k = 0;k < y.length;k++)!function(r) {
-        var i = function(t) {
-          z("home", {
-            root: r
-          }, function(o, l) {
-            if (!o && l && !1 !== l.returnValue && l.items && l.items.length) {
-              e[r] = l.items, m.roots++, a = !0;if (!done && u.length < 120)commit(), $();return void (--pending <= 0 && finish())
-            } if (t < 1)return setTimeout(function() {
-              i(t+1)
-            }, 450);o && (m.error = o), --pending <= 0 && finish()
-          })
-        };
-        i(1)
-      }(y[k])
+      })(e)
     }
+    function scheduleRetry(ms) {
+      if (m.retryTimer) return;
+      m.retryTimer = setTimeout(function() {
+        m.retryTimer = null, j()
+      }, ms)
+    }
+    function settle() {
+      if (settled) return;
+      settled = !0, m.refreshing = !1, m.lastSync = Date.now(), m.roots = Object.keys(e).length, commit(), $();
+      if (!m.roots && !u.length)_loadPortalSnapshot(function(err, snap) {
+        var t = snap ? C(snap): [];t.length && !u.length && (m.error = null, q(t, "portal-snapshot", !0), $())
+      });
+      if (failed.length) {
+        if (m.roots)return void scheduleRetry(8e3);
+        m.error = m.error || "El portal de Jixen no respondió desde tu red", en("El portal de Jixen no respondió. Reintentando en 20 segundos…"), scheduleRetry(2e4)
+      } else m.retryTimer && (clearTimeout(m.retryTimer), m.retryTimer = null)
+    }
+    function load(root, attempt) {
+      z("home", {
+        root: root
+      }, function(o, l) {
+        if (!o && l && !1 !== l.returnValue && l.items && l.items.length) {
+          e[root] = l.items, m.roots = Object.keys(e).length, commit(), $();
+          return void (--pending <= 0 && settle())
+        }
+        if (attempt < 2)return void setTimeout(function() {
+          load(root, attempt+1)
+        }, 450);
+        failed.push(root), o && !m.roots && (m.error = o), --pending <= 0 && settle()
+      })
+    }
+    for (var k = 0;k < y.length;k++)load(y[k], 1)
   }
   function W(e, t) {
     return q(F(), e || "bundled") ? (t && (g.error = t), $(), !0): (g.error = t || "No hay catálogo local ni remoto", $(), !1)

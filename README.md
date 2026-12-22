@@ -178,7 +178,7 @@ Runtime adapters (`js/boot.js`, `js/platform-bridge.js`, `js/native-player.js`, 
 
 ## Auto-Sync Pipeline
 
-1. **Scheduled Workflow (`.github/workflows/auto-sync.yml`):** Updates seeds, protocol parameters, `jixen_core.wasm`, and publishes `Jixen-unsigned.wgt`, `Jixen.ipk`, and `Jixen.apk` to Releases every 6 hours.
+1. **Scheduled Workflow (`.github/workflows/auto-sync.yml`):** Updates seeds, protocol parameters, the full offline catalog snapshot (`data/portal.json`, all 7 content roots), `jixen_core.wasm`, and publishes `Jixen-unsigned.wgt`, `Jixen.ipk`, and `Jixen.apk` to Releases every 6 hours.
 2. **Hot Remote Config (`service/remote-config.js`):** Pulls updated endpoint parameters on launch and every 6 hours without requiring app reinstallation.
 3. **Silent App Refresh (`js/platform-bridge.js`):** Refreshes configuration and catalog data automatically in the background while idle.
 

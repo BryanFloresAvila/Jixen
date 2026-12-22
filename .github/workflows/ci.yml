@@ -27,6 +27,9 @@ jobs:
       - name: Run Jixen CI checks (syntax, CSS, security, brand hygiene, SSRF, Origin, TS indexer, Android Clean Architecture)
         run: node scripts/test_ci.js
 
+      - name: Run catalog sync resilience test
+        run: node scripts/test_catalog_sync.js
+
       - name: Run Rust WASM parity & benchmarks
         run: node scripts/test_wasm_and_service.js
 
