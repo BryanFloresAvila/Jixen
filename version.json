@@ -1,15 +1,15 @@
 {
   "version": "1.0.0",
-  "upstreamVersion": "3.1.147",
+  "upstreamVersion": "3.1.149",
   "name": "Jixen",
   "packageId": "JixenTV001",
   "appId": "JixenTV001.Jixen",
-  "updatedAt": "2026-12-21T18:09:10Z",
+  "updatedAt": "2026-12-22T00:19:14Z",
   "wgtUrl": "https://github.com/BryanFloresAvila/xuper-tizen-tv/releases/download/v1.0.0/Jixen-unsigned.wgt",
-  "wgtSha256": "5eaf21928fbc3070dbf3e1e8612833540996666808017344aab3629e4e3a0060",
-  "changelog": "v3.1.147: (1) Nueva Identidad ahora limpia treeCache, liveCategoriesCache y liveChannelCache en magis.js para que, al cambiar de identidad, no siga mostrando el catalogo cacheado de respaldo MovieZone. (2) Sube el margen de homeHedge de 15 s a 28 s antes de caer a MovieZone, dando tiempo a que el portal cargue los 905 titulos completos en redes lentas (~21 s). Mantiene v3.1.146 y anteriores.",
+  "wgtSha256": "330ddc54e40db1969c0a24ea6ad93a6c0232768b7519c2fe84f4fa101a6f89fd",
+  "changelog": "v3.1.149: (1) El diagnóstico comprueba las URLs de TV en vivo con GET y Range mínimo y ya no marca HTTP 4xx como OK. (2) El proxy conserva las respuestas de error de manifiestos HLS sin reescribirlas como playlists inválidas.",
   "ipkUrl": "https://github.com/BryanFloresAvila/xuper-tizen-tv/releases/download/v1.0.0/Jixen.ipk",
-  "ipkSha256": "1dcb7b6019db2d2a78c56980dd43f2422d11c54896d04fba75a17989b924c780",
+  "ipkSha256": "3814c2c6f227706b9932db56d21596ab7b095d341089bd20ed935684b4ee0c31",
   "apkUrl": "https://github.com/BryanFloresAvila/xuper-tizen-tv/releases/download/v1.0.0/Jixen.apk",
-  "apkSha256": "632bd5b157f236ba2d7bb7895e22ad30662c303e74d3c251dc7d5c99d9747283"
+  "apkSha256": "ca852bff3a71319816449d6666c112402e8eb6d4cf5595deeb5b875addf42411"
 }
