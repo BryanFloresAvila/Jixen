@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22T18:09:34Z",
-  "upstreamVersion": "3.1.158",
-  "source": "https://github.com/cristianco7/XUPER-HYDRA-PORT-WEBOS/releases/download/v3.1.158/com.webosflux.xuptertv.fidelity_3.1.158_all.ipk",
+  "updatedAt": "2026-12-23T00:18:57Z",
+  "upstreamVersion": "3.1.169",
+  "source": "https://github.com/cristianco7/XUPER-HYDRA-PORT-WEBOS/releases/download/v3.1.169/com.webosflux.xuptertv.fidelity_3.1.169_all.ipk",
   "keyHex": "db5ddfdb869cff5e1beffe1cd37fdadb4f7fdfcdde69dd5b",
   "hosts": [
     "edastu.udigkkrc.com",
