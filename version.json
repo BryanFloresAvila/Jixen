@@ -1,15 +1,15 @@
 {
   "version": "1.0.0",
-  "upstreamVersion": "3.1.169",
+  "upstreamVersion": "3.1.174",
   "name": "Jixen",
   "packageId": "JixenTV001",
   "appId": "JixenTV001.Jixen",
-  "updatedAt": "2026-12-23T00:18:57Z",
+  "updatedAt": "2026-12-23T06:13:16Z",
   "wgtUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen-unsigned.wgt",
-  "wgtSha256": "d641615891f7e20b259e8505aa7e970af26943badf9b391e900c0c81b97dc468",
-  "changelog": "v3.1.169: en TVs hasta webOS 5 el formato de pantalla ofrece solo Completa y Original, porque 16:9 y 4:3 no tenían efecto; todo empieza en Original y Completa vale solo para lo que se está viendo. La renovación del Modo Dev usa el DNS seguro de la app y el diagnóstico muestra el motivo si falla. El diagnóstico ya no marca como error un portal que funciona.",
+  "wgtSha256": "2abb2938cd0dac8dfc1b883ddce1ef90db7f91af87a71889f9d3a11195ab8f83",
+  "changelog": "v3.1.174: Al enviar un reporte desde Diagnóstico, la app pregunta qué te pasó para que podamos ayudarte mejor. El reporte incluye ahora los eventos más recientes de TV en vivo.",
   "ipkUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen.ipk",
-  "ipkSha256": "3fb1a111090f85b8b7c90bf6ba529c7587770745ee58ae1ea985da215fef4027",
+  "ipkSha256": "cb286e3124236cd02c83136049d3003ea94a731d6f35839fc55cbe4219ab5c03",
   "apkUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen.apk",
-  "apkSha256": "38747f446f90758607d09c94304afe31833478f8a7e94399fe780e174e2323eb"
+  "apkSha256": "d9a57bd9214eeac10214769a863d88c3533863282f28972751dc29bf981051d8"
 }
