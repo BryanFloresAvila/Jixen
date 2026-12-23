@@ -1,15 +1,15 @@
 {
   "version": "1.0.0",
-  "upstreamVersion": "3.1.174",
+  "upstreamVersion": "3.1.176",
   "name": "Jixen",
   "packageId": "JixenTV001",
   "appId": "JixenTV001.Jixen",
-  "updatedAt": "2026-12-23T12:11:18Z",
+  "updatedAt": "2026-12-23T18:09:32Z",
   "wgtUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen-unsigned.wgt",
-  "wgtSha256": "6564495a9f1cdb6fa2d49f49ae397303fa5cf7367b15d30458f647a2bc5f9f0e",
-  "changelog": "v3.1.174: Al enviar un reporte desde Diagnóstico, la app pregunta qué te pasó para que podamos ayudarte mejor. El reporte incluye ahora los eventos más recientes de TV en vivo.",
+  "wgtSha256": "c9353d5530da20f87a89677e9f04e803746cfa9b93a7a3b6e32a8f997d8c7aee",
+  "changelog": "v3.1.176: Si activas o desactivas Modo Fluido en la ficha con el título en pausa, ahora sí se aplica al darle Reproducir y sigue en el mismo minuto. En Modo Normal, si el televisor salta a otro minuto después de una pausa, la app vuelve a donde estabas.",
   "ipkUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen.ipk",
-  "ipkSha256": "cfbaa51d5a6589961904129a81dae336c1457ee121767af170dfb70da766cb97",
+  "ipkSha256": "f133299577ddbbf48572bfbd87382ad35c8d1e682fbe6f4dc2e26714a96eb92a",
   "apkUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen.apk",
-  "apkSha256": "b889c3ad5da7a73eb165a00f65ddf2b8e19f4dedf00e2def03e8e2558dbbec0e"
+  "apkSha256": "ee27d7fa04a715657341a05b1c59660a53422dd2c2c48dde09554913e1981655"
 }
