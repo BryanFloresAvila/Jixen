@@ -4,12 +4,12 @@
   "name": "Jixen",
   "packageId": "JixenTV001",
   "appId": "JixenTV001.Jixen",
-  "updatedAt": "2026-12-23T06:13:16Z",
+  "updatedAt": "2026-12-23T12:11:18Z",
   "wgtUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen-unsigned.wgt",
-  "wgtSha256": "2abb2938cd0dac8dfc1b883ddce1ef90db7f91af87a71889f9d3a11195ab8f83",
+  "wgtSha256": "6564495a9f1cdb6fa2d49f49ae397303fa5cf7367b15d30458f647a2bc5f9f0e",
   "changelog": "v3.1.174: Al enviar un reporte desde Diagnóstico, la app pregunta qué te pasó para que podamos ayudarte mejor. El reporte incluye ahora los eventos más recientes de TV en vivo.",
   "ipkUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen.ipk",
-  "ipkSha256": "cb286e3124236cd02c83136049d3003ea94a731d6f35839fc55cbe4219ab5c03",
+  "ipkSha256": "cfbaa51d5a6589961904129a81dae336c1457ee121767af170dfb70da766cb97",
   "apkUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen.apk",
-  "apkSha256": "d9a57bd9214eeac10214769a863d88c3533863282f28972751dc29bf981051d8"
+  "apkSha256": "b889c3ad5da7a73eb165a00f65ddf2b8e19f4dedf00e2def03e8e2558dbbec0e"
 }
