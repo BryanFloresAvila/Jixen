@@ -472,6 +472,16 @@ function rescueSeed(e, r) {
   i && i.unref && i.unref()
 }();
 var sessionStarting = !1, sessionActTries = 0, sessionWaiters = [];
+/* Tras una activación anónima nueva, reclamar la prueba gratuita de 3 días.
+   El portal entrega una cuenta nueva por identidad; sin este paso la cuenta
+   queda con "Membresía ha vencido" y remainingDays=0. */
+function claimTrialAfterActivation(e, r) {
+  e && e.userId && e.userToken && !e.usesSeed && !e.isShared ? call("v2/getFree", {}, {
+    _sessionRetried: !0, _seedTries: SEED_RESCUE_ROUNDS, _sharedRetried: !0
+  }, function(t, n) {
+    t ? console.log("[jixen-provider] prueba gratuita no reclamada: " + (t.message || t)): console.log("[jixen-provider] prueba gratuita reclamada: " + (n && n.authDays || 0) + " días (userId=" + e.userId + ")"), r()
+  }) : r()
+}
 function ensureSession(e) {
   e = e || function() {};
   var r = Date.now();
@@ -491,7 +501,7 @@ function ensureSession(e) {
       }, {
         baseFields: !1, urgent: !0
       }, function(e, r) {
-        return e ? s(e, "v8/active"): (sessionActTries = 0, session.userId = trim(r && r.userId), session.userToken = trim(r && r.userToken), session.userToken ? (session.ready = !0, session.seed = null, session.usesSeed = !1, session.at = Date.now(), session.lastError = "", saveStoredSession(), void o(null, session)): i(new Error("el portal no activó el dispositivo")))
+        return e ? s(e, "v8/active"): (sessionActTries = 0, session.userId = trim(r && r.userId), session.userToken = trim(r && r.userToken), session.userToken ? (session.ready = !0, session.seed = null, session.usesSeed = !1, session.at = Date.now(), session.lastError = "", saveStoredSession(), void claimTrialAfterActivation(session, function() { o(null, session) })): i(new Error("el portal no activó el dispositivo")))
       })
     })
   }
