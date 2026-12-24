@@ -169,6 +169,7 @@ class PortalCatalogRepository(
                 .put("pageNum", page)
                 .put("pageSize", 60)
                 .put("version", ""),
+            urgent = true,
         )
         val items = itemsFromTree(resp, root)
         val key = "$root:$page"
@@ -533,6 +534,7 @@ class PortalCatalogRepository(
                 .put("pageNum", 1)
                 .put("pageSize", 200)
                 .put("version", ""),
+            urgent = true,
         )
         val rec = resp.optJSONArray("recommendList") ?: JSONArray()
         val list = ArrayList<LiveCategory>()

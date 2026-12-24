@@ -212,7 +212,8 @@ function post(e, r, t) {
   }()
 }
 function call(e, r, t, n) {
-  "function" == typeof t && (n = t, t = {}), enqueue(function(s) {
+  "function" == typeof t && (n = t, t = {});
+  var run = function(s) {
     var o, i = {}; !1 !== t.baseFields && (i.portalCode = PORTAL_CODE, i.userId = session.userId, i.userToken = session.userToken);var a = deviceDict();for (o in a)Object.prototype.hasOwnProperty.call(a, o) && (i[o] = a[o]);for (o in r)Object.prototype.hasOwnProperty.call(r, o) && (i[o] = r[o]);post(e, i, function(o, i) {
       s();var a = o && o.portalCode, u = a && SESSION_DEAD[a], l = "portal200001" === a || /200001|版本已停止使用/i.test(o && o.message || ""), d = o && /未登录|sesi[oó]n|login|token.*expir|invalid.*sn/i.test(o.message || "");if (o && !1 !== t.baseFields && !l && ("aaa100028" === a || "aaa100027" === a || u || d) && !t._sessionRetried)return console.log("[jixen-provider] sesión no iniciada ("+(a || o.message)+")."+(session.usesSeed ? " La semilla prestada caducó: reintentando activación real...": " Renovando sesión limpia...")), SESSION_DEAD[a] && session.usesSeed && session.seed && markSeedDead(session.seed), session.ready = !1, session.userId = "", session.userToken = "", session.snToken = "", session.seed = null, session.usesSeed = !1, session.at = 0, ensureSession(function(s) {
         if (s)return n(o);t._sessionRetried = !0, call(e, r, t, n)
@@ -224,7 +225,9 @@ function call(e, r, t, n) {
         })
       } o && (l || u) && (session.usesSeed || session.ready) && (session.ready = !1, session.userId = "", session.userToken = "", session.snToken = "", session.seed = null, session.usesSeed = !1, session.at = 0, clearStoredSession()), n(o, i)
     })
-  }, (t = t || {}).urgent)
+  };
+  if ((t = t || {}).parallel) return void run(function() {});
+  enqueue(run, t.urgent);
 }
 var seedPool = [], seedsAt = 0, seedInflight = !1, seedWaiters = [], lastSeedFailure = 0, lastSeedError = "", deadSeeds = {};
 function writeJsonSafe(e, r) {
@@ -232,7 +235,7 @@ function writeJsonSafe(e, r) {
     fs.writeFileSync(e, JSON.stringify(r))
   } catch (e) {}
 }
-var SESSION_FILE = path.join(DATA_DIR, "jixen-session.json"), SESSION_FILE_MS = 54e5;
+var SESSION_FILE = path.join(DATA_DIR, "jixen-session.json"), SESSION_FILE_MS = 216e5;
 function saveStoredSession() {
   session.userId && session.userToken && (session.usesSeed || writeJsonSafe(SESSION_FILE, {
     sn: session.sn, userId: session.userId, userToken: session.userToken, snToken: session.snToken, isShared: !!session.isShared, at: session.at || Date.now()
@@ -622,6 +625,8 @@ function fetchHomeFresh(e, r, t) {
   ensureSession(function(n) {
     if (n)return t(n);call("getNextColumns", {
       columnCode: ROOT_CODES[e], pageNum: r, pageSize: 60, version: ""
+    }, {
+      parallel: !0
     }, function(n, s) {
       if (n)return t(n);var o = itemsFromTree(s, e), key = e+":"+r;if (o && o.length) {
         treeCache[key] = {

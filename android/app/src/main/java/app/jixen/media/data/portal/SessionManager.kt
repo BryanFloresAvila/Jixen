@@ -1,5 +1,6 @@
 package app.jixen.media.data.portal
 
+import android.util.Log
 import app.jixen.media.data.config.PortalConfigStore
 import app.jixen.media.data.config.SeedStore
 import app.jixen.media.data.diagnostics.ErrorRingBuffer
@@ -109,7 +110,8 @@ class SessionManager(
                 activationTries = 0
                 session = activated
                 saveStoredSession()
-                return@withLock activated
+                claimTrialAfterActivation()
+                return@withLock session
             } catch (e: PortalApiException) {
                 lastErr = e
                 recordSessionError(e)
@@ -336,6 +338,26 @@ class SessionManager(
         )
     }
 
+    /**
+     * Tras v8/active, reclamar la prueba gratuita de 3 días de la cuenta nueva.
+     * Mismo paso que hace el provider JS; no debe tumbar la sesión si falla.
+     */
+    private suspend fun claimTrialAfterActivation() {
+        try {
+            val resp = apiClient.post(
+                "v2/getFree",
+                buildRequestBody(JSONObject(), baseFields = true),
+                urgent = true,
+            )
+            val days = resp.optInt("authDays", 0)
+            if (days > 0) {
+                Log.i("JixenSession", "prueba gratuita reclamada: $days días (userId=${session.userId})")
+            }
+        } catch (t: Throwable) {
+            errorRing.record("provider.session", "getFree: ${t.message ?: t.javaClass.simpleName}")
+        }
+    }
+
     private suspend fun performSharedLogin(): PortalSession {
         val passHash = PortalCipher.md5Hex(SHARED_PASSWORD_RAW + SHARED_PASSWORD_SALT)
         val payload = JSONObject()
@@ -419,7 +441,7 @@ class SessionManager(
 
     companion object {
         private const val SESSION_FILE = "jixen-session.json"
-        private const val SESSION_FILE_MS = 5_400_000L
+        private const val SESSION_FILE_MS = 21_600_000L
         private const val SESSION_MAX_AGE_MS = 21_600_000L
         private const val SEED_RESCUE_ROUNDS = 3
         private const val GEO_BLOCKED = "portal100024"
