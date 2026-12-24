@@ -1,15 +1,15 @@
 {
   "version": "1.0.0",
-  "upstreamVersion": "3.1.176",
+  "upstreamVersion": "3.1.177",
   "name": "Jixen",
   "packageId": "JixenTV001",
   "appId": "JixenTV001.Jixen",
-  "updatedAt": "2026-12-24T12:11:32Z",
+  "updatedAt": "2026-12-24T18:09:31Z",
   "wgtUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen-unsigned.wgt",
-  "wgtSha256": "67001815bc433ccb9fbb78bb178ba0204782f4535696931e6e0ab67c3880e87e",
-  "changelog": "v3.1.176: Si activas o desactivas Modo Fluido en la ficha con el título en pausa, ahora sí se aplica al darle Reproducir y sigue en el mismo minuto. En Modo Normal, si el televisor salta a otro minuto después de una pausa, la app vuelve a donde estabas.",
+  "wgtSha256": "6da275e05569cc5ff6c80d7f424f11ba003f404d12fa6ae0e30405b6d420a71d",
+  "changelog": "v3.1.177: Si un canal en vivo no está disponible, la app avisa en segundos en lugar de quedarse cargando. El botón Avisos de las series ahora funciona: al abrir la app te muestra los capítulos nuevos y sus portadas llevan la marca Nuevo. Al abrir, la vista previa de TV ya no se queda en otro canal distinto al que indica el nombre. La ficha de películas y series está más ordenada: nada se pisa y los títulos se leen completos. En Normal, al adelantar, retomar o cambiar de calidad la TV ya no cae lejos del minuto pedido. La calidad automática elige la mayor disponible y el menú muestra solo las que existen.",
   "ipkUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen.ipk",
-  "ipkSha256": "174045dc77dc9b9f46fb8674304cac8effa27b57159acd25d4e205a591c17209",
+  "ipkSha256": "200aa745a9f98389185fe817fb04d42eb6b817faff51116851d0c29753297761",
   "apkUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen.apk",
-  "apkSha256": "2a4e6de77bc3995d71300b1deef2bda868d7758ed3e6001405ea0fbe49ca4705"
+  "apkSha256": "883d49df85502aa4e411de0bbdb90b38ab76e40ed04f79a074fb9de99173b95a"
 }
