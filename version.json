@@ -4,12 +4,12 @@
   "name": "Jixen",
   "packageId": "JixenTV001",
   "appId": "JixenTV001.Jixen",
-  "updatedAt": "2026-12-23T18:09:32Z",
+  "updatedAt": "2026-12-24T00:18:55Z",
   "wgtUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen-unsigned.wgt",
-  "wgtSha256": "c9353d5530da20f87a89677e9f04e803746cfa9b93a7a3b6e32a8f997d8c7aee",
+  "wgtSha256": "6562351b97a6a420fa98c381d2019ea4881685a4b327866242b7c62c0cb9e5f7",
   "changelog": "v3.1.176: Si activas o desactivas Modo Fluido en la ficha con el título en pausa, ahora sí se aplica al darle Reproducir y sigue en el mismo minuto. En Modo Normal, si el televisor salta a otro minuto después de una pausa, la app vuelve a donde estabas.",
   "ipkUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen.ipk",
-  "ipkSha256": "f133299577ddbbf48572bfbd87382ad35c8d1e682fbe6f4dc2e26714a96eb92a",
+  "ipkSha256": "8daeac813838b17b0e9fea46fab119956fb754f9f927671a2af98478d2febb9e",
   "apkUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen.apk",
-  "apkSha256": "ee27d7fa04a715657341a05b1c59660a53422dd2c2c48dde09554913e1981655"
+  "apkSha256": "d9e144a27cdcdd3a856c2e34c2d3d67ff32b70933f57cd653293ec2b36d32723"
 }
