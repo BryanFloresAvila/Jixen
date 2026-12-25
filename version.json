@@ -1,15 +1,15 @@
 {
   "version": "1.0.0",
-  "upstreamVersion": "3.1.177",
+  "upstreamVersion": "3.1.179",
   "name": "Jixen",
   "packageId": "JixenTV001",
   "appId": "JixenTV001.Jixen",
-  "updatedAt": "2026-12-24T18:09:31Z",
+  "updatedAt": "2026-12-25T00:19:13Z",
   "wgtUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen-unsigned.wgt",
-  "wgtSha256": "6da275e05569cc5ff6c80d7f424f11ba003f404d12fa6ae0e30405b6d420a71d",
-  "changelog": "v3.1.177: Si un canal en vivo no está disponible, la app avisa en segundos en lugar de quedarse cargando. El botón Avisos de las series ahora funciona: al abrir la app te muestra los capítulos nuevos y sus portadas llevan la marca Nuevo. Al abrir, la vista previa de TV ya no se queda en otro canal distinto al que indica el nombre. La ficha de películas y series está más ordenada: nada se pisa y los títulos se leen completos. En Normal, al adelantar, retomar o cambiar de calidad la TV ya no cae lejos del minuto pedido. La calidad automática elige la mayor disponible y el menú muestra solo las que existen.",
+  "wgtSha256": "5ac5b08b84fcd36b8d7695ed1724d1d46be535cdf34912906acdcd9ea8b6c46d",
+  "changelog": "v3.1.179: La TV en vivo y la barra superior tienen nuevo diseño. El reproductor muestra el canal, la calidad real y la hora; la flecha derecha vuelve al canal anterior y los números del control llevan directo a un canal. La lista muestra más canales con su número y los recientes a mano, las categorías están ordenadas por grupos y se puede buscar por nombre o número. Además, si una película o serie se congela después de adelantar, la app la reabre sola en el mismo minuto.",
   "ipkUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen.ipk",
-  "ipkSha256": "200aa745a9f98389185fe817fb04d42eb6b817faff51116851d0c29753297761",
+  "ipkSha256": "762100839f2d5ff9b9aa3ea00fb184f66478423c7b5ca4137db7d43e87fd85e5",
   "apkUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen.apk",
-  "apkSha256": "883d49df85502aa4e411de0bbdb90b38ab76e40ed04f79a074fb9de99173b95a"
+  "apkSha256": "c6c2438b4ec7094942b85adaa355e6259ca01bdfda882f2de3aea41cafaf9ce6"
 }
