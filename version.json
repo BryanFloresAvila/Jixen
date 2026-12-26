@@ -1,15 +1,15 @@
 {
   "version": "1.0.0",
-  "upstreamVersion": "3.1.179",
+  "upstreamVersion": "3.1.181",
   "name": "Jixen",
   "packageId": "JixenTV001",
   "appId": "JixenTV001.Jixen",
-  "updatedAt": "2026-12-25T18:09:09Z",
+  "updatedAt": "2026-12-26T00:18:49Z",
   "wgtUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen-unsigned.wgt",
-  "wgtSha256": "2e74ec64fe995274222e85bd00c465396a06d3cdaaec0c392ab1a68f1cadfa96",
-  "changelog": "v3.1.179: La TV en vivo y la barra superior tienen nuevo diseño. El reproductor muestra el canal, la calidad real y la hora; la flecha derecha vuelve al canal anterior y los números del control llevan directo a un canal. La lista muestra más canales con su número y los recientes a mano, las categorías están ordenadas por grupos y se puede buscar por nombre o número. Además, si una película o serie se congela después de adelantar, la app la reabre sola en el mismo minuto.",
+  "wgtSha256": "b934033c747d6f29f0f9fdcd11d42626b242908f07ba747334e0fab4de51ed64",
+  "changelog": "v3.1.181: Búsqueda nueva: teclado más simple con letras y números a la vista, resultados con carátula y título completo que siguen al bajar, y encuentra las palabras en cualquier orden (piedra harry). Las carátulas ahora cargan también al moverte con la rueda del control.",
   "ipkUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen.ipk",
-  "ipkSha256": "1f75bcd96f7e8747aea3a2c1d300500ac4340e32fbe38de877f914fac49ae259",
+  "ipkSha256": "f1965c46c290b6c28153bb34982ad4386edc6108aa117d5f99324eb81948448a",
   "apkUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen.apk",
-  "apkSha256": "a90ac1092aa429d44669cd4fdf30c36f208969e2fe909ce747d48b6c96de9af5"
+  "apkSha256": "48855c5251bf4a84f4e25dfa661171e48aef2157e73abb4030e99db57f546f6e"
 }

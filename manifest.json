@@ -3,14 +3,14 @@
   "appId": "JixenTV001.Jixen",
   "name": "Jixen",
   "version": "1.0.0",
-  "upstreamVersion": "3.1.179",
-  "updatedAt": "2026-12-25T18:09:09Z",
+  "upstreamVersion": "3.1.181",
+  "updatedAt": "2026-12-26T00:18:49Z",
   "downloadUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen-unsigned.wgt",
-  "sha256": "2e74ec64fe995274222e85bd00c465396a06d3cdaaec0c392ab1a68f1cadfa96",
+  "sha256": "b934033c747d6f29f0f9fdcd11d42626b242908f07ba747334e0fab4de51ed64",
   "remoteConfigUrl": "https://raw.githubusercontent.com/BryanFloresAvila/Jixen/main/remote-config.json",
   "seedsUrl": "https://raw.githubusercontent.com/BryanFloresAvila/Jixen/main/seeds.json",
   "ipkUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen.ipk",
-  "ipkSha256": "1f75bcd96f7e8747aea3a2c1d300500ac4340e32fbe38de877f914fac49ae259",
+  "ipkSha256": "f1965c46c290b6c28153bb34982ad4386edc6108aa117d5f99324eb81948448a",
   "apkUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen.apk",
-  "apkSha256": "a90ac1092aa429d44669cd4fdf30c36f208969e2fe909ce747d48b6c96de9af5"
+  "apkSha256": "48855c5251bf4a84f4e25dfa661171e48aef2157e73abb4030e99db57f546f6e"
 }
