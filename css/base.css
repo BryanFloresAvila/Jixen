@@ -147,3 +147,12 @@ body,
 .history-grid {
   -webkit-overflow-scrolling: touch;
 }
+
+/* Pointer input modes: mouse/trackpad hover uses .is-focused; touch gets smooth swipes */
+html.is-touch-input {
+  -webkit-tap-highlight-color: transparent;
+}
+html.is-touch-input body {
+  overscroll-behavior: none;
+  touch-action: manipulation;
+}

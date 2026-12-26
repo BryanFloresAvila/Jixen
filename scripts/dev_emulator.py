@@ -1405,6 +1405,8 @@ PLATFORM_MOCK_JS = r"""(function () {
     if (typeof rawUrl !== "string") return rawUrl;
     var m = LOCAL_URL_PREFIX_RE.exec(rawUrl);
     if (!m) return rawUrl;
+    /* URL del propio emulador (p.ej. /__dev/hls/...): no envolverla en /__proxy/8080, que no está permitido. */
+    try { if (new URL(rawUrl).origin === location.origin) return rawUrl; } catch (_e) {}
     var port = m[1];
     var rest = m[2] || "/";
     if (rest.charAt(0) !== "/") rest = "/" + rest;

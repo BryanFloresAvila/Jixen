@@ -125,7 +125,28 @@ function checkPortalSnapshot() {
   assert(!fs.existsSync(pJs), "deprecated data/portal.js should not exist");
   const parsed = JSON.parse(fs.readFileSync(pJson, "utf8"));
   assert(Array.isArray(parsed.items) && parsed.items.length > 0, "data/portal.json has empty items");
+  assert(
+    parsed.roots && parsed.roots.masnew_explorar && parsed.roots.masnew_explorar.added > 0,
+    "data/portal.json must include the masnew_explorar root"
+  );
   pass(`Portal snapshot valid (${parsed.items.length} items, lazy JSON, data/portal.js removed)`);
+}
+
+function checkCatalogCoverage() {
+  const providerSrc = fs.readFileSync(path.join(ROOT, "service/provider.js"), "utf8");
+  assert(
+    providerSrc.includes('explore: "masnew_explorar"') && providerSrc.includes('explore: "explorar"'),
+    "provider must expose the explore root and its category"
+  );
+  const apiSrc = fs.readFileSync(path.join(ROOT, "config/api.js"), "utf8");
+  assert(apiSrc.includes('"explore"'), "config/api.js roots must include explore");
+  const appSrc = fs.readFileSync(path.join(ROOT, "js/app.js"), "utf8");
+  assert(
+    appSrc.includes("Array.isArray(v.roots)") && appSrc.includes("scheduleRetry(8e3)"),
+    "app catalog sync must use configured roots and retry missing roots"
+  );
+  assert(!appSrc.includes("setTimeout(finish, 6500)"), "app must not abandon catalog roots after 6.5s");
+  pass("Catalog coverage checks passed (explore root + missing-root retry)");
 }
 
 async function checkProxySsrf() {
@@ -533,6 +554,7 @@ function checkAndroidSupport() {
   checkNoLegacyUrlRequire();
   checkBrandAndVersion();
   checkPortalSnapshot();
+  checkCatalogCoverage();
   checkUrlCompat();
   checkErrorRing();
   checkZeroDeprecations();

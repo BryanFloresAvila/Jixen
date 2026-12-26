@@ -20,9 +20,9 @@ try {
 var KEY_HEX = "db5ddfdb869cff5e1beffe1cd37fdadb4f7fdfcdde69dd5b", HOSTS = ["edastu.udigkkrc.com", "brkhzs.udigkkrc.com", "mptec.dhkrxuzcy.com", "ftmrmy.jdfey0cd.com", "fuxok.nguvmqhpk.com", "eajmnp.hcgv1dt8.com", "hinumz.a878kkoyc.com", "krdwvd.swcaw7qx.com", "osuhk.m3x8o50te.com", "oogoy.f30c96w8.com"], PORTAL_CODE = "masnew", APP_ID = "com.android.msandroid", APK_VERSION = "49920", SPKG_VER = "2024-12-06 10:43:45_33_13_", APK_VER_HEADER = "49920", CLIENT_META_SALT = "213f24ac-14b7-4c03-a209-383ead1b014f", USER_AGENT = "okhttp/3.12.12", CONTENT_TYPE = "application/json;charset=utf-8", SNTOKEN_SALT = "ntFT65w6itH!lHCPw7D=@qnsFC5adD28", FIXED_MAC = "02:00:00:00:00:00", FIXED_RESERVE1 = "583442714b345572434a4d5769637461545a735936413d3d", FIXED_DRM_ID = "0iSGEyv2EqiS/nqI/I3hqdu12irw5Q3/uqrWvRFx9bM=", UA_CDN = "Ranger/4.9.4-17294ac0", RATE_MS = 120, TREE_TTL = 6e5, SEARCH_TTL = 18e4, SLB_TTL = 3e5, KINO_SEED_URL = "https://x.xkplugins.site/seed", KINO_BEARER_DEFAULT = "UPdTgzYTsjit9K1MvT_KbCMnXOLOXeeWn3fYzluESfY", KINO_BEARER_FILE = path.join(DATA_DIR, "jixen-bearer.json"), SEED_URLS = ["https://raw.githubusercontent.com/BryanFloresAvila/xuper-tizen-tv/main/seeds.json", "https://cdn.jsdelivr.net/gh/BryanFloresAvila/xuper-tizen-tv@main/seeds.json", Buffer.from("aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2NyaXN0aWFuY283L1hVUEVSLUhZRFJBLVBPUlQtV0VCT1Mvc2VlZHMvc2VlZHMuanNvbg==","base64").toString("utf8")], SEED_URL = SEED_URLS[0], SEED_FILE = path.join(DATA_DIR, "jixen-seeds.json"), SEED_DEAD_FILE = path.join(DATA_DIR, "jixen-seeds-dead.json"), SHARED_EMAIL = "kinoplayer@outlook.es", SHARED_PASSWORD_SALT = "cloudstream", SHARED_PASSWORD_RAW = "Cris2337677", SEED_MAX = 200, SEED_MIN_LIFE_MS = 3e5, SEED_RESCUE_ROUNDS = 3, SEED_LOW_POOL = 10, SEED_POOL_FRESH_MS = 6e5, SEED_REFRESH_COOLDOWN_MS = 1e4, SEED_FAILED_COOLDOWN_MS = 3e4, DEAD_SEED_MS = 216e5, GEO_BLOCKED = "portal100024", SESSION_DEAD = {
   aaa100027: 1, aaa100028: 1, aaa100080: 1, aaa100082: 1, aaa100083: 1, portal200001: 1
 }, SESSION_MAX_AGE_MS = 216e5, ROOT_CODES = {
-  featured: "masnew_featured", movies: "masnew_movies", series: "masnew_series", anime: "masnew_anime", kids: "masnew_kids", free: "masnew_free"
+  featured: "masnew_featured", movies: "masnew_movies", series: "masnew_series", anime: "masnew_anime", kids: "masnew_kids", free: "masnew_free", explore: "masnew_explorar"
 }, ROOT_CATEGORY = {
-  featured: "destacado", movies: "pelicula", series: "serie", anime: "anime", kids: "infantil", free: "gratis"
+  featured: "destacado", movies: "pelicula", series: "serie", anime: "anime", kids: "infantil", free: "gratis", explore: "explorar"
 }, DEVICE_FIXED = {
   loginType: "2", appLanguage: "en", hardwareInfo: "ranchu", model: "sdk_gphone64_arm64", product: "sdk_gphone64_arm64", cpu: "arm64-v8a", B29: "", reserve1: FIXED_RESERVE1, deviceToken: "", drmId: FIXED_DRM_ID, sdkVer: 33
 }, FINGERPRINT_FIXED = {
@@ -212,7 +212,8 @@ function post(e, r, t) {
   }()
 }
 function call(e, r, t, n) {
-  "function" == typeof t && (n = t, t = {}), enqueue(function(s) {
+  "function" == typeof t && (n = t, t = {});
+  var run = function(s) {
     var o, i = {}; !1 !== t.baseFields && (i.portalCode = PORTAL_CODE, i.userId = session.userId, i.userToken = session.userToken);var a = deviceDict();for (o in a)Object.prototype.hasOwnProperty.call(a, o) && (i[o] = a[o]);for (o in r)Object.prototype.hasOwnProperty.call(r, o) && (i[o] = r[o]);post(e, i, function(o, i) {
       s();var a = o && o.portalCode, u = a && SESSION_DEAD[a], l = "portal200001" === a || /200001|版本已停止使用/i.test(o && o.message || ""), d = o && /未登录|sesi[oó]n|login|token.*expir|invalid.*sn/i.test(o.message || "");if (o && !1 !== t.baseFields && !l && ("aaa100028" === a || "aaa100027" === a || u || d) && !t._sessionRetried)return console.log("[jixen-provider] sesión no iniciada ("+(a || o.message)+")."+(session.usesSeed ? " La semilla prestada caducó: reintentando activación real...": " Renovando sesión limpia...")), SESSION_DEAD[a] && session.usesSeed && session.seed && markSeedDead(session.seed), session.ready = !1, session.userId = "", session.userToken = "", session.snToken = "", session.seed = null, session.usesSeed = !1, session.at = 0, ensureSession(function(s) {
         if (s)return n(o);t._sessionRetried = !0, call(e, r, t, n)
@@ -224,7 +225,9 @@ function call(e, r, t, n) {
         })
       } o && (l || u) && (session.usesSeed || session.ready) && (session.ready = !1, session.userId = "", session.userToken = "", session.snToken = "", session.seed = null, session.usesSeed = !1, session.at = 0, clearStoredSession()), n(o, i)
     })
-  }, (t = t || {}).urgent)
+  };
+  if ((t = t || {}).parallel) return void run(function() {});
+  enqueue(run, t.urgent);
 }
 var seedPool = [], seedsAt = 0, seedInflight = !1, seedWaiters = [], lastSeedFailure = 0, lastSeedError = "", deadSeeds = {};
 function writeJsonSafe(e, r) {
@@ -232,7 +235,7 @@ function writeJsonSafe(e, r) {
     fs.writeFileSync(e, JSON.stringify(r))
   } catch (e) {}
 }
-var SESSION_FILE = path.join(DATA_DIR, "jixen-session.json"), SESSION_FILE_MS = 54e5;
+var SESSION_FILE = path.join(DATA_DIR, "jixen-session.json"), SESSION_FILE_MS = 216e5;
 function saveStoredSession() {
   session.userId && session.userToken && (session.usesSeed || writeJsonSafe(SESSION_FILE, {
     sn: session.sn, userId: session.userId, userToken: session.userToken, snToken: session.snToken, isShared: !!session.isShared, at: session.at || Date.now()
@@ -472,6 +475,16 @@ function rescueSeed(e, r) {
   i && i.unref && i.unref()
 }();
 var sessionStarting = !1, sessionActTries = 0, sessionWaiters = [];
+/* Tras una activación anónima nueva, reclamar la prueba gratuita de 3 días.
+   El portal entrega una cuenta nueva por identidad; sin este paso la cuenta
+   queda con "Membresía ha vencido" y remainingDays=0. */
+function claimTrialAfterActivation(e, r) {
+  e && e.userId && e.userToken && !e.usesSeed && !e.isShared ? call("v2/getFree", {}, {
+    _sessionRetried: !0, _seedTries: SEED_RESCUE_ROUNDS, _sharedRetried: !0
+  }, function(t, n) {
+    t ? console.log("[jixen-provider] prueba gratuita no reclamada: " + (t.message || t)): console.log("[jixen-provider] prueba gratuita reclamada: " + (n && n.authDays || 0) + " días (userId=" + e.userId + ")"), r()
+  }) : r()
+}
 function ensureSession(e) {
   e = e || function() {};
   var r = Date.now();
@@ -491,7 +504,7 @@ function ensureSession(e) {
       }, {
         baseFields: !1, urgent: !0
       }, function(e, r) {
-        return e ? s(e, "v8/active"): (sessionActTries = 0, session.userId = trim(r && r.userId), session.userToken = trim(r && r.userToken), session.userToken ? (session.ready = !0, session.seed = null, session.usesSeed = !1, session.at = Date.now(), session.lastError = "", saveStoredSession(), void o(null, session)): i(new Error("el portal no activó el dispositivo")))
+        return e ? s(e, "v8/active"): (sessionActTries = 0, session.userId = trim(r && r.userId), session.userToken = trim(r && r.userToken), session.userToken ? (session.ready = !0, session.seed = null, session.usesSeed = !1, session.at = Date.now(), session.lastError = "", saveStoredSession(), void claimTrialAfterActivation(session, function() { o(null, session) })): i(new Error("el portal no activó el dispositivo")))
       })
     })
   }
@@ -612,31 +625,33 @@ function fetchHomeFresh(e, r, t) {
   ensureSession(function(n) {
     if (n)return t(n);call("getNextColumns", {
       columnCode: ROOT_CODES[e], pageNum: r, pageSize: 60, version: ""
+    }, {
+      parallel: !0
     }, function(n, s) {
       if (n)return t(n);var o = itemsFromTree(s, e), key = e+":"+r;if (o && o.length) {
         treeCache[key] = {
           at: Date.now(), items: o
-        }, pruneCache(treeCache, 16, SWR_STALE_TTL), scheduleSwrSave(), t(null, {
+        }, pruneCache(treeCache, 32, SWR_STALE_TTL), scheduleSwrSave(), t(null, {
           root: e, pageNum: r, items: o, cached: !1
         });if (!enrichRunning[key]) {
           enrichRunning[key] = !0, enrichCatalog(e, o, function(t2) {
             enrichRunning[key] = !1, t2 && t2.length >= o.length && (treeCache[key] = {
               at: Date.now(), items: t2
-            }, pruneCache(treeCache, 16, SWR_STALE_TTL), scheduleSwrSave())
+            }, pruneCache(treeCache, 32, SWR_STALE_TTL), scheduleSwrSave())
           })
         } return
       } if (moviezone)return moviezone.home(e, r, function(n, s) {
         if (!n && s && s.items && s.items.length)return t(null, s);enrichCatalog(e, o, function(t2) {
           treeCache[key] = {
             at: Date.now(), items: t2
-          }, pruneCache(treeCache, 16, SWR_STALE_TTL), scheduleSwrSave(), t(null, {
+          }, pruneCache(treeCache, 32, SWR_STALE_TTL), scheduleSwrSave(), t(null, {
             root: e, pageNum: r, items: t2, cached: !1
           })
         })
       });enrichCatalog(e, o, function(t2) {
         treeCache[key] = {
           at: Date.now(), items: t2
-        }, pruneCache(treeCache, 16, SWR_STALE_TTL), scheduleSwrSave(), t(null, {
+        }, pruneCache(treeCache, 32, SWR_STALE_TTL), scheduleSwrSave(), t(null, {
           root: e, pageNum: r, items: t2, cached: !1
         })
       })
@@ -657,7 +672,7 @@ function home(e, r, t) {
   var o = !1, i = function(e2, r2) {
     o || (o = !0, l && (clearTimeout(l), l = null), r2 && r2.items && r2.items.length && (treeCache[n] = {
       at: Date.now(), items: r2.items
-    }, pruneCache(treeCache, 16, SWR_STALE_TTL), scheduleSwrSave()), t(e2, r2))
+    }, pruneCache(treeCache, 32, SWR_STALE_TTL), scheduleSwrSave()), t(e2, r2))
   }, a = function(t2) {
     if (moviezone)return moviezone.home(e, r, function(r2, n2) {
       if (!r2 && n2 && n2.items && n2.items.length)return console.log("[jixen-provider] usando respaldo MovieZone para "+e), i(null, n2);i(t2)

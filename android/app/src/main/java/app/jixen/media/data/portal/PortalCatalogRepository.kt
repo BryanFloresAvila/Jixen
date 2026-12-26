@@ -169,12 +169,13 @@ class PortalCatalogRepository(
                 .put("pageNum", page)
                 .put("pageSize", 60)
                 .put("version", ""),
+            urgent = true,
         )
         val items = itemsFromTree(resp, root)
         val key = "$root:$page"
         if (items.isNotEmpty()) {
             treeCache[key] = TreeEntry(System.currentTimeMillis(), items)
-            pruneMap(treeCache, 16) { it.at }
+            pruneMap(treeCache, 32) { it.at }
             saveSwrCacheAsync()
             bgScope.launch {
                 try {
@@ -533,6 +534,7 @@ class PortalCatalogRepository(
                 .put("pageNum", 1)
                 .put("pageSize", 200)
                 .put("version", ""),
+            urgent = true,
         )
         val rec = resp.optJSONArray("recommendList") ?: JSONArray()
         val list = ArrayList<LiveCategory>()
@@ -1253,7 +1255,7 @@ class PortalCatalogRepository(
         private const val LIVE_RESOLVE_CACHE_MS = 120_000L
         private const val SWR_STALE_TTL_MS = 86_400_000L
         private const val M3U_CACHE_TTL_MS = 3_600_000L
-        private const val HOME_RACE_MS = 4_500L
+        private const val HOME_RACE_MS = 12_000L
 
         private val ROOT_SEEDS = mapOf(
             "movies" to listOf("2026" to "Novedades 2026", "2025" to "Novedades 2025", "disney" to "Disney Movie", "marvel" to "Colección de Marvel"),

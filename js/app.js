@@ -86,7 +86,7 @@ function _esc(v) {
     loading: !1, source: "demo", error: null
   }, m = {
     refreshing: !1, lastSync: 0, roots: 0, error: null
-  }, y = ["featured", "movies", "series", "anime", "kids", "free"], b = {
+  }, y = (Array.isArray(v.roots) && v.roots.length ? v.roots.slice(): ["featured", "movies", "series", "anime", "kids", "free", "explore"]), b = {
     at: 0, total: 0, moviezone: 0
   };
   function C(e) {
@@ -343,53 +343,60 @@ function _esc(v) {
     }, null), !0): (d("El servicio Jixen no está disponible", null), !1)
   }
   function j() {
-    if (!m.refreshing) {
-      m.refreshing = !0, m.error = null, $();
-      var e = {}, a = !1, pending = y.length, done = !1, safety = null;
-      function commit() {
-        !(function(e) {
-          var t = {}, a = [], n = {};function r(e) {
-            if (e && e.id) {
-              var r = String(e.id);if (t[r]) {
-                var i = t[r];for (var o in e)Object.prototype.hasOwnProperty.call(e, o) && "row" !== o && "" !== e[o] && "—" !== e[o] && null !== e[o] && void 0 !== e[o] && (i[o] = e[o])
-              } else t[r] = e, a.push(r);var l = String(e.category || "").split(",");n[r] = n[r] || {};for (var s = 0;s < l.length;s++)l[s] && (n[r][l[s]] = !0)
-            }
-          } for (var i = 0;i < y.length;i++)for (var o = e[y[i]] || [], l = 0;l < o.length;l++)o[l].portal = !0, r(o[l]);for (var s = 0, d = 0, c = 0;c < y.length;c++)for (var u = e[y[c]] || [], p = 0;p < u.length;p++)s++, "moviezone" === u[p].source && d++;if (s && (b.at = Date.now(), b.total = s, b.moviezone = d), a.length) {
-            for (var f = [], v = 0;v < a.length;v++) {
-              var h = t[a[v]];h.category = Object.keys(n[a[v]]).join(","), f.push(h)
-            } for (var g = function() {
-              for (var e = F(), t = [], a = 0;a < e.length;a++)if (e[a] && e[a].streamUrl) {
-                var n = {};for (var r in e[a])Object.prototype.hasOwnProperty.call(e[a], r) && (n[r] = e[a][r]);n.category = "demo", n.portal = !1, t.push(n)
-              } return t
-            }(), m = 0;m < g.length;m++)f.push(g[m]);f.length && q(f, "portal", !0)
+    if (m.refreshing) return;
+    m.refreshing = !0, m.error = null, $();
+    var e = {}, pending = y.length, failed = [], settled = !1;
+    function commit() {
+      !(function(e) {
+        var t = {}, a = [], n = {};function r(e) {
+          if (e && e.id) {
+            var r = String(e.id);if (t[r]) {
+              var i = t[r];for (var o in e)Object.prototype.hasOwnProperty.call(e, o) && "row" !== o && "" !== e[o] && "—" !== e[o] && null !== e[o] && void 0 !== e[o] && (i[o] = e[o])
+            } else t[r] = e, a.push(r);var l = String(e.category || "").split(",");n[r] = n[r] || {};for (var s = 0;s < l.length;s++)l[s] && (n[r][l[s]] = !0)
           }
-        })(e)
-      }
-      function finish() {
-        if (!done) {
-          done = !0, safety && (clearTimeout(safety), safety = null), m.refreshing = !1, m.lastSync = Date.now(), commit(), $(), a && m.retryTimer && (clearTimeout(m.retryTimer), m.retryTimer = null), a || u.length || _loadPortalSnapshot(function(err, snap) {
-            var t = snap ? C(snap): [];t.length && !u.length && (m.error = null, q(t, "portal-snapshot", !0), $())
-          }), a || m.retryTimer || (m.error = m.error || "El portal de Jixen no respondió desde tu red", en("El portal de Jixen no respondió. Reintentando en 20 segundos…"), m.retryTimer = setTimeout(function() {
-            m.retryTimer = null, j()
-          }, 2e4))
+        } for (var i = 0;i < y.length;i++)for (var o = e[y[i]] || [], l = 0;l < o.length;l++)o[l].portal = !0, r(o[l]);for (var s = 0, d = 0, c = 0;c < y.length;c++)for (var u = e[y[c]] || [], p = 0;p < u.length;p++)s++, "moviezone" === u[p].source && d++;if (s && (b.at = Date.now(), b.total = s, b.moviezone = d), a.length) {
+          for (var f = [], v = 0;v < a.length;v++) {
+            var h = t[a[v]];h.category = Object.keys(n[a[v]]).join(","), f.push(h)
+          } for (var g = function() {
+            for (var e = F(), t = [], a = 0;a < e.length;a++)if (e[a] && e[a].streamUrl) {
+              var n = {};for (var r in e[a])Object.prototype.hasOwnProperty.call(e[a], r) && (n[r] = e[a][r]);n.category = "demo", n.portal = !1, t.push(n)
+            } return t
+          }(), m = 0;m < g.length;m++)f.push(g[m]);f.length && q(f, "portal", !0)
         }
-      }
-      safety = setTimeout(finish, 6500);
-      for (var k = 0;k < y.length;k++)!function(r) {
-        var i = function(t) {
-          z("home", {
-            root: r
-          }, function(o, l) {
-            if (!o && l && !1 !== l.returnValue && l.items && l.items.length) {
-              e[r] = l.items, m.roots++, a = !0;if (!done && u.length < 120)commit(), $();return void (--pending <= 0 && finish())
-            } if (t < 1)return setTimeout(function() {
-              i(t+1)
-            }, 450);o && (m.error = o), --pending <= 0 && finish()
-          })
-        };
-        i(1)
-      }(y[k])
+      })(e)
     }
+    function scheduleRetry(ms) {
+      if (m.retryTimer) return;
+      m.retryTimer = setTimeout(function() {
+        m.retryTimer = null, j()
+      }, ms)
+    }
+    function settle() {
+      if (settled) return;
+      settled = !0, m.refreshing = !1, m.lastSync = Date.now(), m.roots = Object.keys(e).length, commit(), $();
+      if (!m.roots && !u.length)_loadPortalSnapshot(function(err, snap) {
+        var t = snap ? C(snap): [];t.length && !u.length && (m.error = null, q(t, "portal-snapshot", !0), $())
+      });
+      if (failed.length) {
+        if (m.roots)return void scheduleRetry(8e3);
+        m.error = m.error || "El portal de Jixen no respondió desde tu red", en("El portal de Jixen no respondió. Reintentando en 20 segundos…"), scheduleRetry(2e4)
+      } else m.retryTimer && (clearTimeout(m.retryTimer), m.retryTimer = null)
+    }
+    function load(root, attempt) {
+      z("home", {
+        root: root
+      }, function(o, l) {
+        if (!o && l && !1 !== l.returnValue && l.items && l.items.length) {
+          e[root] = l.items, m.roots = Object.keys(e).length, commit(), $();
+          return void (--pending <= 0 && settle())
+        }
+        if (attempt < 2)return void setTimeout(function() {
+          load(root, attempt+1)
+        }, 450);
+        failed.push(root), o && !m.roots && (m.error = o), --pending <= 0 && settle()
+      })
+    }
+    for (var k = 0;k < y.length;k++)load(y[k], 1)
   }
   function W(e, t) {
     return q(F(), e || "bundled") ? (t && (g.error = t), $(), !0): (g.error = t || "No hay catálogo local ni remoto", $(), !1)
@@ -6716,8 +6723,10 @@ function _esc(v) {
       try {
         (Ve.currentSrc || Ve.getAttribute("src")) && (Ve.pause(), Ve.removeAttribute("src"), Ve.load())
       } catch (e) {}
-      var _isHevc = /hevc|h\.?265|hev1|hvc1/i.test(String(te.playerItem && te.playerItem.streamCodec || "")+" "+String(o || "")), _nativeHls = !!(Ve.canPlayType && (Ve.canPlayType("application/vnd.apple.mpegurl") || Ve.canPlayType("application/x-mpegurl")));
-      if (!_isNativeHost && l && window.JixenHLS && window.JixenHLS.isSupported() && !a && !(_nativeHls && _isHevc)) {
+      var _isHevc = /hevc|h\.?265|hev1|hvc1/i.test(String(te.playerItem && te.playerItem.streamCodec || "")+" "+String(o || "")), _hlsCanPlay = Ve.canPlayType ? (Ve.canPlayType("application/vnd.apple.mpegurl") || Ve.canPlayType("application/x-mpegurl")) : "", _nativeHlsStrong = "probably" === _hlsCanPlay;
+      /* Chromium devuelve "maybe" para HLS aunque no sepa reproducirlo (p.ej. H.265 nativo).
+         Solo preferimos el HLS nativo si lo declara "probably"; si no, hls.js/MSE. */
+      if (!_isNativeHost && l && window.JixenHLS && window.JixenHLS.isSupported() && !a && !(_nativeHlsStrong && _isHevc)) {
         for (;Ve.firstChild; )Ve.removeChild(Ve.firstChild);
         return Ve.removeAttribute("src"), Ve.classList.add("is-active"), Re && (Re.style.display = "none"), void window.JixenHLS.attach(Ve, e, {
           isLive: "live" === te.playerMode,
@@ -7144,6 +7153,65 @@ function _esc(v) {
       else if (t && t.classList && t.classList.contains("pc-list"))_expandPcListOnScroll(t);
       _onScrollHydrate()
     }, !0);
+    /* === POINTER INPUT: mouse/trackpad hover + touch swipe === */
+    try {
+      var _jxPointer = "", _jxTouchScroll = null, _jxSuppressClickUntil = 0;
+      var _jxSetPointer = function(mode) {
+        if (_jxPointer === mode) return;
+        _jxPointer = mode;
+        document.documentElement.classList.toggle("is-touch-input", "touch" === mode);
+        document.documentElement.classList.toggle("is-mouse-input", "mouse" === mode);
+      };
+      try {
+        if (window.matchMedia) {
+          if (window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(hover: none)").matches) _jxSetPointer("touch");
+          else if (window.matchMedia("(pointer: fine)").matches) _jxSetPointer("mouse");
+        }
+      } catch (e) {}
+      document.addEventListener("pointerdown", function(e) {
+        var touch = "touch" === e.pointerType || "pen" === e.pointerType;
+        _jxSetPointer(touch ? "touch" : "mouse");
+        if (touch) {
+          var f = o(e.target, ".focusable");
+          if (f && "INPUT" !== f.tagName && "TEXTAREA" !== f.tagName && wt(f)) kt(f, true);
+        }
+      }, true);
+      document.addEventListener("pointermove", function(e) {
+        if ("mouse" === e.pointerType) _jxSetPointer("mouse");
+      }, { passive: true });
+      document.addEventListener("touchstart", function(e) {
+        if (!e.touches || 1 !== e.touches.length) return;
+        var tag = e.target && e.target.tagName;
+        if ("INPUT" === tag || "TEXTAREA" === tag || "SELECT" === tag) return;
+        var t = e.touches[0], v = l(e.target, false), h = l(e.target, true);
+        _jxTouchScroll = (v || h) ? {
+          x: t.clientX, y: t.clientY, v: v, h: h,
+          sl: v ? v.scrollLeft : 0, st: v ? v.scrollTop : 0, moved: false
+        } : null;
+      }, { passive: true });
+      document.addEventListener("touchmove", function(e) {
+        var s = _jxTouchScroll;
+        if (!s || !e.touches || 1 !== e.touches.length) return;
+        var t = e.touches[0], dx = t.clientX - s.x, dy = t.clientY - s.y;
+        if (Math.abs(dx) + Math.abs(dy) > 8) s.moved = true;
+        if (!s.moved) return;
+        if (s.v && Math.abs(dy) >= Math.abs(dx)) s.v.scrollTop = s.st - dy;
+        else if (s.h && Math.abs(dx) > Math.abs(dy)) s.h.scrollLeft = s.sl - dx;
+        else return;
+        if (e.cancelable) e.preventDefault();
+      }, { passive: false });
+      document.addEventListener("touchend", function() {
+        var s = _jxTouchScroll;
+        _jxTouchScroll = null;
+        if (s && s.moved) _jxSuppressClickUntil = Date.now() + 400;
+      }, { passive: true });
+      document.addEventListener("click", function(e) {
+        if (Date.now() < _jxSuppressClickUntil) {
+          if (e.preventDefault) e.preventDefault();
+          if (e.stopPropagation) e.stopPropagation();
+        }
+      }, true);
+    } catch (e) {}
     try {
       mr()
     } catch (a) {
