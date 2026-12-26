@@ -1,15 +1,15 @@
 {
   "version": "1.0.0",
-  "upstreamVersion": "3.1.181",
+  "upstreamVersion": "3.1.182",
   "name": "Jixen",
   "packageId": "JixenTV001",
   "appId": "JixenTV001.Jixen",
-  "updatedAt": "2026-12-26T00:18:49Z",
+  "updatedAt": "2026-12-26T06:11:50Z",
   "wgtUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen-unsigned.wgt",
-  "wgtSha256": "b934033c747d6f29f0f9fdcd11d42626b242908f07ba747334e0fab4de51ed64",
-  "changelog": "v3.1.181: Búsqueda nueva: teclado más simple con letras y números a la vista, resultados con carátula y título completo que siguen al bajar, y encuentra las palabras en cualquier orden (piedra harry). Las carátulas ahora cargan también al moverte con la rueda del control.",
+  "wgtSha256": "1492edcd64adeb6bd5cd77906f6a5b5ae8a1234c284b171b75c84afaea3ebe1c",
+  "changelog": "v3.1.182: TV en vivo más estable: menos cortes y saltos hacia atrás en canales como WIN Sports+ y DAZN F1.",
   "ipkUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen.ipk",
-  "ipkSha256": "f1965c46c290b6c28153bb34982ad4386edc6108aa117d5f99324eb81948448a",
+  "ipkSha256": "9a2e9a2e8c806d1d82a97122bb18df36f00c3f210ea9c1efd7cf3f92d855ed18",
   "apkUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen.apk",
-  "apkSha256": "48855c5251bf4a84f4e25dfa661171e48aef2157e73abb4030e99db57f546f6e"
+  "apkSha256": "f8a16cff1dc5bc24e0a425c00c7610ceb5e1f6167d9c603bb8fc2aa271da4a3c"
 }
