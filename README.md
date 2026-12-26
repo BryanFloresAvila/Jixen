@@ -187,3 +187,9 @@ Runtime adapters (`js/boot.js`, `js/platform-bridge.js`, `js/native-player.js`, 
 <p align="center">
   <sub><strong>jixen</strong> • Media Player • Built by <strong>JeedX</strong> • v1.0.0</sub>
 </p>
+
+### Mouse, trackpad y tablet
+
+- **Mouse/trackpad:** al mover el puntero sobre una tarjeta se enfoca (sin hacer scroll); clic activa; rueda/trackpad desplaza listas horizontales y verticales.
+- **Táctil:** un toque enfoca y activa; arrastrar desplaza el riel/lista en el eje del gesto (horizontal en carruseles, vertical en listas). Si hubo arrastre, el clic sintético se suprime para no abrir una tarjeta por accidente. Los campos de texto conservan el comportamiento nativo.
+- El modo se detecta con `pointerdown`/`pointerType` y `matchMedia`; añade `html.is-touch-input` / `html.is-mouse-input` para los estilos.

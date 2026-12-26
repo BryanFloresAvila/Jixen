@@ -7153,6 +7153,65 @@ function _esc(v) {
       else if (t && t.classList && t.classList.contains("pc-list"))_expandPcListOnScroll(t);
       _onScrollHydrate()
     }, !0);
+    /* === POINTER INPUT: mouse/trackpad hover + touch swipe === */
+    try {
+      var _jxPointer = "", _jxTouchScroll = null, _jxSuppressClickUntil = 0;
+      var _jxSetPointer = function(mode) {
+        if (_jxPointer === mode) return;
+        _jxPointer = mode;
+        document.documentElement.classList.toggle("is-touch-input", "touch" === mode);
+        document.documentElement.classList.toggle("is-mouse-input", "mouse" === mode);
+      };
+      try {
+        if (window.matchMedia) {
+          if (window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(hover: none)").matches) _jxSetPointer("touch");
+          else if (window.matchMedia("(pointer: fine)").matches) _jxSetPointer("mouse");
+        }
+      } catch (e) {}
+      document.addEventListener("pointerdown", function(e) {
+        var touch = "touch" === e.pointerType || "pen" === e.pointerType;
+        _jxSetPointer(touch ? "touch" : "mouse");
+        if (touch) {
+          var f = o(e.target, ".focusable");
+          if (f && "INPUT" !== f.tagName && "TEXTAREA" !== f.tagName && wt(f)) kt(f, true);
+        }
+      }, true);
+      document.addEventListener("pointermove", function(e) {
+        if ("mouse" === e.pointerType) _jxSetPointer("mouse");
+      }, { passive: true });
+      document.addEventListener("touchstart", function(e) {
+        if (!e.touches || 1 !== e.touches.length) return;
+        var tag = e.target && e.target.tagName;
+        if ("INPUT" === tag || "TEXTAREA" === tag || "SELECT" === tag) return;
+        var t = e.touches[0], v = l(e.target, false), h = l(e.target, true);
+        _jxTouchScroll = (v || h) ? {
+          x: t.clientX, y: t.clientY, v: v, h: h,
+          sl: v ? v.scrollLeft : 0, st: v ? v.scrollTop : 0, moved: false
+        } : null;
+      }, { passive: true });
+      document.addEventListener("touchmove", function(e) {
+        var s = _jxTouchScroll;
+        if (!s || !e.touches || 1 !== e.touches.length) return;
+        var t = e.touches[0], dx = t.clientX - s.x, dy = t.clientY - s.y;
+        if (Math.abs(dx) + Math.abs(dy) > 8) s.moved = true;
+        if (!s.moved) return;
+        if (s.v && Math.abs(dy) >= Math.abs(dx)) s.v.scrollTop = s.st - dy;
+        else if (s.h && Math.abs(dx) > Math.abs(dy)) s.h.scrollLeft = s.sl - dx;
+        else return;
+        if (e.cancelable) e.preventDefault();
+      }, { passive: false });
+      document.addEventListener("touchend", function() {
+        var s = _jxTouchScroll;
+        _jxTouchScroll = null;
+        if (s && s.moved) _jxSuppressClickUntil = Date.now() + 400;
+      }, { passive: true });
+      document.addEventListener("click", function(e) {
+        if (Date.now() < _jxSuppressClickUntil) {
+          if (e.preventDefault) e.preventDefault();
+          if (e.stopPropagation) e.stopPropagation();
+        }
+      }, true);
+    } catch (e) {}
     try {
       mr()
     } catch (a) {
