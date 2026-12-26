@@ -34,6 +34,9 @@
       maxMaxBufferLength: isLive ? 16 : 20,
       backBufferLength: isLive ? 4 : 6,
       startFragPrefetch: true,
+      /* En VOD, un playlist EVENT en construcción parece "live" para hls.js.
+         Forzamos el inicio al segundo 0 para no saltar al borde del directo. */
+      startPosition: isLive ? -1 : 0,
       manifestLoadingTimeOut: 12000,
       fragLoadingTimeOut: 15000
     });

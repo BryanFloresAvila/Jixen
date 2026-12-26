@@ -6723,8 +6723,10 @@ function _esc(v) {
       try {
         (Ve.currentSrc || Ve.getAttribute("src")) && (Ve.pause(), Ve.removeAttribute("src"), Ve.load())
       } catch (e) {}
-      var _isHevc = /hevc|h\.?265|hev1|hvc1/i.test(String(te.playerItem && te.playerItem.streamCodec || "")+" "+String(o || "")), _nativeHls = !!(Ve.canPlayType && (Ve.canPlayType("application/vnd.apple.mpegurl") || Ve.canPlayType("application/x-mpegurl")));
-      if (!_isNativeHost && l && window.JixenHLS && window.JixenHLS.isSupported() && !a && !(_nativeHls && _isHevc)) {
+      var _isHevc = /hevc|h\.?265|hev1|hvc1/i.test(String(te.playerItem && te.playerItem.streamCodec || "")+" "+String(o || "")), _hlsCanPlay = Ve.canPlayType ? (Ve.canPlayType("application/vnd.apple.mpegurl") || Ve.canPlayType("application/x-mpegurl")) : "", _nativeHlsStrong = "probably" === _hlsCanPlay;
+      /* Chromium devuelve "maybe" para HLS aunque no sepa reproducirlo (p.ej. H.265 nativo).
+         Solo preferimos el HLS nativo si lo declara "probably"; si no, hls.js/MSE. */
+      if (!_isNativeHost && l && window.JixenHLS && window.JixenHLS.isSupported() && !a && !(_nativeHlsStrong && _isHevc)) {
         for (;Ve.firstChild; )Ve.removeChild(Ve.firstChild);
         return Ve.removeAttribute("src"), Ve.classList.add("is-active"), Re && (Re.style.display = "none"), void window.JixenHLS.attach(Ve, e, {
           isLive: "live" === te.playerMode,
