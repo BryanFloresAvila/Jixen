@@ -4,12 +4,12 @@
   "name": "Jixen",
   "packageId": "JixenTV001",
   "appId": "JixenTV001.Jixen",
-  "updatedAt": "2026-12-27T00:20:32Z",
+  "updatedAt": "2026-12-27T06:11:43Z",
   "wgtUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen-unsigned.wgt",
-  "wgtSha256": "f7af27ac4b28a6fbf82f1671f52a9b4f52dae716c84ccff0c954de6ca74a76d6",
+  "wgtSha256": "f0e895c2fa4482401469703524275b06c66b85f461535a1a9b87a03da40fc3ed",
   "changelog": "v3.1.183: TV en vivo: corrige canales que se congelaban o repetían video viejo cuando el servidor se atrasaba, y cambiar de canal genera menos pedidos de más.",
   "ipkUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen.ipk",
-  "ipkSha256": "0a26deee349d321fb145a8ac46bcaa64296341335e5a502e32a83938b0c8ec61",
+  "ipkSha256": "86f836d89d38b628454019ad658cad2430b806ad74815464ee22132070455bb8",
   "apkUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen.apk",
-  "apkSha256": "1eda0085e17f171b9f28efc5d6bb9bba0bd1e2edefc0f73144559e4862e5b8c0"
+  "apkSha256": "6bed7a730546e9e5ea2d77dd6e4c055c948664e3f9430c807d596a83677ffd6a"
 }
