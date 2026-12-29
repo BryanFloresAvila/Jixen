@@ -4,12 +4,12 @@
   "name": "Jixen",
   "packageId": "JixenTV001",
   "appId": "JixenTV001.Jixen",
-  "updatedAt": "2026-12-29T06:13:30Z",
+  "updatedAt": "2026-12-29T12:11:21Z",
   "wgtUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen-unsigned.wgt",
-  "wgtSha256": "52273eca984845ebea30cff17f2d1e7e850e3fed57e46266f97910278db1cc59",
+  "wgtSha256": "dd8efec3c38c7589155db34241cb99c3b77b4297ca9cd880d4064970f968fb64",
   "changelog": "v3.1.186: Al actualizar, XuperTV avisa que se va a cerrar y vuelve a abrirse sola; si algo falla, muestra el motivo. En Mi lista ya puedes quitar títulos del historial o borrarlo completo. Si el servidor de video rechaza la conexión en todos los canales, la app prueba con una sesión nueva. Antes de enviar un reporte también avisa si no se registró ningún corte.",
   "ipkUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen.ipk",
-  "ipkSha256": "3f44e5bb544542865a74151538660347c6310b1bfab83abc8ae71d1cf53ed835",
+  "ipkSha256": "d02986f4bf5733b4520bebd08c56498561b323d900e648a9362bfa28f685cf2c",
   "apkUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen.apk",
-  "apkSha256": "9a6e4b439278103f98e6ee64333e565939c4a33809cc91ce0456899987cf3776"
+  "apkSha256": "fed18e86d70b3989fca3074087ea2196c382212de1e4afc1e79b1daca9880404"
 }
