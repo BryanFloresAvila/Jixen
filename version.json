@@ -4,12 +4,12 @@
   "name": "Jixen",
   "packageId": "JixenTV001",
   "appId": "JixenTV001.Jixen",
-  "updatedAt": "2027-01-02T00:17:32Z",
+  "updatedAt": "2027-01-02T06:11:35Z",
   "wgtUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen-unsigned.wgt",
-  "wgtSha256": "1bea4f9cdbf3413ee118ce2e93ec8389952b66d3ce1c36aa1d6c829559319b01",
+  "wgtSha256": "b280744a088123fcef211b71abf07c5a6a5f14d2b0c648d93bad63d36542c252",
   "changelog": "v3.1.188: El destacado conserva la portada visible hasta cargar la siguiente, descarta respuestas antiguas y no pide dos veces la misma portada; al cerrar pantallas se liberan las portadas ocultas. Si elegiste \"Más tarde\" para actualizar, el aviso no vuelve a aparecer al prender la TV para esa misma versión.",
   "ipkUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen.ipk",
-  "ipkSha256": "5b964ef181da47af34da7c53b4f790f67ff968a0339fe54c046af02f99722524",
+  "ipkSha256": "b88acd7b3fc3edaaf13348324a684e24e2ca934c6813e468ccf866503e4092a7",
   "apkUrl": "https://github.com/BryanFloresAvila/Jixen/releases/download/v1.0.0/Jixen.apk",
-  "apkSha256": "e9bbada3c8c914408c0a8743a59235b2f95e864eb9d43b41d70ab37f9010f850"
+  "apkSha256": "dd2bb93b7003e39a8c11b1a4ce0cbb59c3065485757a6d23ba4063d8a783acd3"
 }
